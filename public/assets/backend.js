@@ -4,7 +4,7 @@ import { FRANKIFLOW_CONFIG } from './config.js';
 
 const neon=createClient({
   auth:{adapter:SupabaseAuthAdapter(),url:`${location.origin}/neon-auth`,allowAnonymous:true},
-  dataApi:{url:FRANKIFLOW_CONFIG.neonDataUrl}
+  dataApi:{url:FRANKIFLOW_CONFIG.neonDataUrl,options:{global:{fetch:async(input,init)=>{let who='none';try{const c=JSON.parse(atob(new Headers(init?.headers).get('authorization').split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));who=c.role+' sub='+String(c.sub).slice(0,8)}catch{who='unreadable'}const r=await fetch(input,init);const t=await r.clone().text();console.info('ffdbg req',String(input).split('/rest/v1/')[1]?.slice(0,30),r.status,who,t.length);return r}}}}
 });
 
 const encodePath=path=>String(path).split('/').map(encodeURIComponent).join('/');
