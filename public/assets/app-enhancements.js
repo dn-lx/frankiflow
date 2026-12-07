@@ -152,8 +152,8 @@ async function sendEnquiry(e){
   if(btn){btn.disabled=false;btn.innerHTML=old||tr('Anfrage senden','Send Enquiry')}
   if(error){notice.innerHTML=tr(`Die Online-Anfrage konnte nicht gesendet werden. Schreiben Sie uns bitte direkt an <a href="mailto:${FRANKIFLOW_CONFIG.defaultEmail}">${FRANKIFLOW_CONFIG.defaultEmail}</a>.`,`The Online Enquiry could not be sent. Please email us directly at <a href="mailto:${FRANKIFLOW_CONFIG.defaultEmail}">${FRANKIFLOW_CONFIG.defaultEmail}</a>.`);notice.className='notice error';return}
   try{
-    const endpoint=`${FRANKIFLOW_CONFIG.supabaseUrl}/functions/v1/frankiflow-email`;
-    const headers={'Content-Type':'application/json','apikey':FRANKIFLOW_CONFIG.supabasePublishableKey};
+    const endpoint='/.netlify/functions/frankiflow-email';
+    const headers={'Content-Type':'application/json'};
     const common={quote_request_id:quoteId,customer_email:payload.customer_email,language:getLanguage()};
     const results=await Promise.allSettled([
       fetch(endpoint,{method:'POST',headers,body:JSON.stringify({event_type:'admin_enquiry',source:'website',...common})}),

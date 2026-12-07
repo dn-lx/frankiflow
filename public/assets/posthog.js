@@ -1,6 +1,5 @@
-import { FRANKIFLOW_CONFIG } from './config.js';
-
-const endpoint=`${FRANKIFLOW_CONFIG.supabaseUrl}/functions/v1/frankiflow-analytics`;
+// Page statistics still run on Supabase; no database content is involved.
+const endpoint='https://bdeajozhylypiidrldka.supabase.co/functions/v1/frankiflow-analytics';
 const distinctId=crypto.randomUUID();
 const customEvents=new Map([
   ['enquiry_submitted',new Set(['source','service_key','language'])],
@@ -33,8 +32,7 @@ async function send(event,properties={}){
       method:'POST',
       keepalive:true,
       headers:{
-        'Content-Type':'application/json',
-        'apikey':FRANKIFLOW_CONFIG.supabasePublishableKey
+        'Content-Type':'application/json'
       },
       body:JSON.stringify(payload)
     });

@@ -1,4 +1,4 @@
-import { FRANKIFLOW_CONFIG } from './config.js';
+import { publicSelect } from './public-rest.js';
 
 const DEFAULT_WIDTH=90;
 const PUBLIC_LOGO_SCALE=1.5;
@@ -49,10 +49,9 @@ export function applyHeaderLogoWidth(value){
 }
 
 export async function loadHeaderLogoWidth(){
-  const base=FRANKIFLOW_CONFIG.supabaseUrl.replace(/\/$/,'');
   const query=new URLSearchParams({id:'eq.1',select:'header_logo_width_px,header_height_px',limit:'1'});
   try{
-    const response=await fetch(`${base}/rest/v1/frankiflow_site_settings?${query.toString()}`,{headers:{apikey:FRANKIFLOW_CONFIG.supabasePublishableKey,Authorization:`Bearer ${FRANKIFLOW_CONFIG.supabasePublishableKey}`}});
+    const response=await publicSelect('frankiflow_site_settings',query);
     if(!response.ok)return applyHeaderSettings(publicHeaderLogoWidth(DEFAULT_WIDTH),DEFAULT_HEADER_HEIGHT).width;
     const rows=await response.json();
     const settings=applyHeaderSettings(publicHeaderLogoWidth(rows?.[0]?.header_logo_width_px??DEFAULT_WIDTH),rows?.[0]?.header_height_px??DEFAULT_HEADER_HEIGHT);

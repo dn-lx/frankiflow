@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+import { supabase } from './backend.js';
 import { FRANKIFLOW_CONFIG } from './config.js?v=20260914-calcfix3';
 import { calculatePricing } from './calculator-engine.js?v=20260914-calcfix3';
 import { applyChecklistRows, localizeChecklistSections } from './checklists.js';
@@ -37,7 +37,7 @@ const freqEnglish={once:'One-time',monthly:'1× per month',biweekly:'Every 2 wee
 
 let cfg=clone(fallback);
 let lastResult=null;
-const supabase=createClient(FRANKIFLOW_CONFIG.supabaseUrl,FRANKIFLOW_CONFIG.supabasePublishableKey);
+
 
 function language(){
   if($('.language-switch [data-lang="en"]')?.classList.contains('active'))return 'en';

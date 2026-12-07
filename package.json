@@ -14,5 +14,10 @@
     "@axe-core/playwright": "4.13.0",
     "@lhci/cli": "0.15.1",
     "@playwright/test": "1.63.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@netlify/blobs": "^11.1.12",
+    "pdf-lib": "^1.17.1"
   }
 }

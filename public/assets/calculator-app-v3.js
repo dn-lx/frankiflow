@@ -1,11 +1,11 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+import { supabase } from './backend.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
 import { applyChecklistRows, localizeChecklistSections } from './checklists.js';
 import { calculatePricing } from './calculator-engine.js';
 
 const $=(s,p=document)=>p.querySelector(s);
 const $$=(s,p=document)=>[...p.querySelectorAll(s)];
-const supabase=createClient(FRANKIFLOW_CONFIG.supabaseUrl,FRANKIFLOW_CONFIG.supabasePublishableKey);
+
 const clone=v=>JSON.parse(JSON.stringify(v));
 const round2=v=>Math.round((Number(v||0)+Number.EPSILON)*100)/100;
 
@@ -417,8 +417,8 @@ async function submitServiceRequest(){
   const button=$('#submitServiceRequest'),old=button.textContent;button.disabled=true;button.textContent=lang==='de'?'Wird gesendet …':'Sending …';
   try{
     const payload={service_key:calc.serviceKey,frequency_key:calc.freq?.key||$('#frequency').value,area_sqm:calc.area||null,contract_months:calc.months||null,window_sqm:calc.windowArea||0,equipment_by_frankiflow:!!calc.equipment,deep_cleaning:!!calc.deep,estimated_monthly:round2(calc.monthly),customer_name:name,customer_email:email,customer_phone:phone,postcode:'',company_name:$('#customerCompany')?.value.trim()||'',message:$('#requestMessage')?.value.trim()||'',privacy_accepted:true,status:'new'};
-    const {data,error}=await supabase.from('frankiflow_quote_requests').insert(payload).select('id').single();if(error)throw error;
-    const common={quote_request_id:data.id,customer_email:email,language:lang};
+    const id=crypto.randomUUID();const {error}=await supabase.from('frankiflow_quote_requests').insert({id,...payload});if(error)throw error;
+    const common={quote_request_id:id,customer_email:email,language:lang};
     const [admin,customer]=await Promise.allSettled([supabase.functions.invoke('frankiflow-email',{body:{event_type:'admin_enquiry',...common,attach_quote:true,quote_snapshot:quoteSnapshot()}}),supabase.functions.invoke('frankiflow-email',{body:{event_type:'enquiry_received',...common}})]);
     const adminFailed=admin.status==='rejected'||admin.value?.error;if(adminFailed)throw new Error(lang==='de'?'Anfrage gespeichert, aber Admin-E-Mail fehlgeschlagen.':'Enquiry saved, but admin email failed.');
     window.frankiflowAnalytics?.capture('enquiry_submitted',{source:'calculator',service_key:calc.serviceKey,language:lang});notice.textContent=lang==='de'?'Gesendet. FrankiFlow hat Ihre Kostenschätzung und Kontaktdaten erhalten. Wir melden uns zur Abstimmung des Vor-Ort-Termins.':'Sent. FrankiFlow received your estimate and contact details. We will contact you to arrange the on-site visit.';notice.className='request-notice success';setTimeout(closeServiceRequest,1500);
@@ -427,9 +427,9 @@ async function submitServiceRequest(){
   finally{button.disabled=false;button.textContent=old;}
 }
 
-async function callAdmin(action){const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error(lang==='de'?'Bitte im Admin anmelden.':'Please sign in as admin.');const r=await fetch(`${FRANKIFLOW_CONFIG.supabaseUrl}/functions/v1/pricing-admin`,{method:'POST',headers:{'Content-Type':'application/json','apikey':FRANKIFLOW_CONFIG.supabasePublishableKey,'Authorization':`Bearer ${session.access_token}`},body:JSON.stringify({action})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Admin request failed');return j;}
+async function callAdmin(name){const {data,error}=await supabase.rpc(name);if(error)throw error;return data;}
 async function detectAdmin(){if(!new URLSearchParams(location.search).has('admin'))return;const {data:{session}}=await supabase.auth.getSession();if(!session)return;const {data}=await supabase.from('pricing_admin_users').select('role,active').eq('user_id',session.user.id).eq('active',true).maybeSingle();if(data?.role==='admin'){isAdmin=true;$('#printInvoice')?.classList.remove('hidden');$('#serviceDateWrap')?.classList.remove('hidden');}}
-async function createInvoice(){if(!isAdmin)return alert(lang==='de'?'Bitte im FrankiFlow Admin anmelden.':'Please sign in through FrankiFlow admin.');if(!$('#customerName').value.trim()||!$('#customerAddress').value.trim())return alert(lang==='de'?'Bitte Name und Adresse eintragen.':'Please enter customer name and address.');const button=$('#printInvoice'),old=button.textContent;button.disabled=true;try{const billing=await callAdmin('get_private_billing');const number=await callAdmin('reserve_invoice_number');await printDoc('invoice',billing.billing,number.invoice_number);}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent=old;}}
+async function createInvoice(){if(!isAdmin)return alert(lang==='de'?'Bitte im FrankiFlow Admin anmelden.':'Please sign in through FrankiFlow admin.');if(!$('#customerName').value.trim()||!$('#customerAddress').value.trim())return alert(lang==='de'?'Bitte Name und Adresse eintragen.':'Please enter customer name and address.');const button=$('#printInvoice'),old=button.textContent;button.disabled=true;try{const billing=await callAdmin('frankiflow_private_billing');const number=await callAdmin('reserve_invoice_number');await printDoc('invoice',billing,number);}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent=old;}}
 
 function refreshPricingUi(){
   renderServices();

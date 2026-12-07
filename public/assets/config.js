@@ -12,8 +12,7 @@ if(typeof document!=='undefined'){
 }
 
 export const FRANKIFLOW_CONFIG = Object.freeze({
-  supabaseUrl: 'https://bdeajozhylypiidrldka.supabase.co',
-  supabasePublishableKey: 'sb_publishable_FX7QKUBZQmwykGcgv8SdfQ_lGRZF8n2',
+  neonDataUrl: 'https://ep-super-sunset-bgdj28zd.apirest.c-9.eu-central-1.aws.neon.tech/frankiflow/rest/v1',
   mediaBucket: 'frankiflow-media',
   defaultPhone: '+49 176 62493041',
   defaultEmail: 'info@frankiflow.de',
