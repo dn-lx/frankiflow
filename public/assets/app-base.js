@@ -1,3 +1,4 @@
+import { onReturn } from './on-return.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
 import { supabase } from './pricing.js';
 import { getLanguage, initI18n, mountLanguageSwitch, translateDom } from './site-i18n.js';
@@ -74,21 +75,5 @@ async function loadSite(){
 mountLanguageSwitch($('.nav-actions'),{prepend:true});initI18n();
 window.addEventListener('frankiflow:language',()=>{applySiteLanguage();applyPromotionBindings(document)});
 window.addEventListener('frankiflow:shell-content-mounted',()=>{applySiteLanguage();applyPromotionBindings(document)});
-window.addEventListener('focus',()=>{void loadSite()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void loadSite()});
-try {
-  supabase.channel('frankiflow-public-pricing')
-    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'pricing_config',filter:'key=eq.promotion_settings'},payload=>{
-      if(payload?.new?.value){
-        promotionSettings=normalizePromotion(payload.new.value);
-        applyPromotionBindings(document);
-        applySiteLanguage();
-      }
-    })
-    .on('postgres_changes',{event:'*',schema:'public',table:'frankiflow_site_settings'},()=>{
-      void loadSite();
-      window.dispatchEvent(new CustomEvent('frankiflow:site-settings-changed'));
-    })
-    .subscribe();
-} catch (error) { console.warn('FrankiFlow realtime unavailable', error); }
+onReturn(()=>{void loadSite();window.dispatchEvent(new CustomEvent('frankiflow:site-settings-changed'))});
 await Promise.allSettled([loadSite(),loadHeaderLogoWidth()]);applyPromotionBindings(document);applySiteLanguage();

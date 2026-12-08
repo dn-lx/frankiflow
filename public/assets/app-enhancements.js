@@ -1,3 +1,4 @@
+import { onReturn } from './on-return.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
 import { supabase } from './pricing.js';
 import { getLanguage, normalizeEnglishUi, translations, tr } from './site-i18n.js';
@@ -199,14 +200,6 @@ removeLegacyHomepageSections();
 setupServiceCards();
 const quote=$('#quoteForm');if(quote)quote.addEventListener('submit',sendEnquiry);
 window.addEventListener('frankiflow:language',()=>setTimeout(()=>{applyManagedHomepage();replaceExactCopy(document)},0));
-window.addEventListener('focus',queueManagedHomepageRefresh);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')queueManagedHomepageRefresh()});
-try {
-  supabase.channel('frankiflow-homepage-admin-sync')
-    .on('postgres_changes',{event:'*',schema:'public',table:'frankiflow_site_settings'},queueManagedHomepageRefresh)
-    .on('postgres_changes',{event:'*',schema:'public',table:'frankiflow_gallery'},queueManagedHomepageRefresh)
-    .on('postgres_changes',{event:'*',schema:'public',table:'frankiflow_copy'},queueManagedHomepageRefresh)
-    .subscribe();
-} catch (error) { console.warn('FrankiFlow realtime unavailable', error); }
+onReturn(queueManagedHomepageRefresh);
 await refreshManagedHomepage();
 applyManagedHomepage();

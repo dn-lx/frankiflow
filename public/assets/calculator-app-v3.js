@@ -1,3 +1,4 @@
+import { onReturn } from './on-return.js';
 import { supabase } from './backend.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
 import { applyChecklistRows, localizeChecklistSections } from './checklists.js';
@@ -473,17 +474,5 @@ function bind(){
 }
 
 cfg=clone(FALLBACK);renderServices();renderSelects();updateDynamicLabels();syncMobilePriceBarLanguage();applyLanguage();bind();await detectAdmin();recalculate();updateChecklistUi();
-let remoteRefreshTimer=null;
-function queueRemoteRefresh(){
-  clearTimeout(remoteRefreshTimer);
-  remoteRefreshTimer=setTimeout(()=>{void loadRemote()},120);
-}
-try {
-  supabase.channel('frankiflow-calculator-pricing')
-    .on('postgres_changes',{event:'*',schema:'public',table:'pricing_config'},queueRemoteRefresh)
-    .on('postgres_changes',{event:'*',schema:'public',table:'frankiflow_checklists'},queueRemoteRefresh)
-    .subscribe();
-} catch (error) { console.warn('FrankiFlow realtime unavailable', error); }
-window.addEventListener('focus',()=>{void loadRemote()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void loadRemote()});
+onReturn(()=>{void loadRemote()});
 void loadRemote();

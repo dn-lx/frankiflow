@@ -28,23 +28,10 @@ const media={
   }
 };
 
-// Neon has no change feed: reload when the visitor returns to the tab instead.
-function channel(){
-  const callbacks=[];
-  const subscription={
-    on(_type,_filter,callback){callbacks.push(callback);return subscription},
-    subscribe(){document.addEventListener('visibilitychange',()=>{if(!document.hidden)callbacks.forEach(callback=>callback({}))});return subscription},
-    unsubscribe(){callbacks.length=0}
-  };
-  return subscription;
-}
-
 export const supabase={
   auth:neon.auth,
   from:table=>neon.from(table),
   rpc:(name,args)=>neon.rpc(name,args),
   storage:{from:()=>media},
-  channel,
-  removeChannel:subscription=>subscription.unsubscribe(),
   functions:{invoke:(name,{body}={})=>request(`/.netlify/functions/${name}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
 };
