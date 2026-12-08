@@ -244,9 +244,9 @@ test('Admin promotion settings are the public source of truth',()=>{
 
   assert.match(admin,/from\('pricing_config'\)\.upsert\(payload,\{onConflict:'key'\}\)/);
   assert.match(app,/from\('pricing_config'\)\.select\('value'\)\.eq\('key','promotion_settings'\)/);
-  assert.match(app,/onReturn(()=>{void loadSite()/);
+  assert.match(app,/onReturn.*loadSite/);
   assert.match(app,/data-promo-percent/);
-  assert.match(calc,/onReturn(()=>{void loadRemote()/);
+  assert.match(calc,/onReturn.*loadRemote/);
   assert.match(calc,/applyPricingRow/);
   assert.match(calc,/first_month_discount_pct:20/);
 
