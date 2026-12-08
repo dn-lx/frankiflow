@@ -12,7 +12,7 @@ if(typeof document!=='undefined'){
 }
 
 export const FRANKIFLOW_CONFIG = Object.freeze({
-  neonDataUrl: 'https://ep-super-sunset-bgdj28zd.apirest.c-9.eu-central-1.aws.neon.tech/frankiflow/rest/v1',
+  neonDataUrl: '', // filled in by scripts/inject-config.mjs during the Netlify build
   mediaBucket: 'frankiflow-media',
   defaultPhone: '+49 176 62493041',
   defaultEmail: 'info@frankiflow.de',

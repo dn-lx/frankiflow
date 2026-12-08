@@ -1,6 +1,6 @@
-// Public Neon endpoints of the db-migration database branch.
+// Neon endpoints of the database branch that belongs to this deploy.
 export const AUTH_URL = process.env.NEON_AUTH_URL; // Netlify variable, per branch
-export const DATA_URL = 'https://ep-super-sunset-bgdj28zd.apirest.c-9.eu-central-1.aws.neon.tech/frankiflow/rest/v1';
+export const DATA_URL = process.env.NEXT_PUBLIC_NEON_DATA_API_URL; // Netlify variable, per branch
 
 // The database decides who is an admin; the caller's own token is passed on.
 export async function isAdmin(request) {
