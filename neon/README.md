@@ -1,6 +1,6 @@
-# Neon database (branch `db-migration`)
+# Neon database (branch `develop`)
 
-Neon project `frankiflow`, database branch `db-migration` (a copy; the Neon `main` branch and Supabase are untouched).
+Neon project `frankiflow`, database branch `develop` (a copy; the Neon `main` branch and Supabase are untouched).
 
 | Was (Supabase) | Now |
 | --- | --- |
@@ -14,9 +14,9 @@ Neon project `frankiflow`, database branch `db-migration` (a copy; the Neon `mai
 
 ## To finish before testing everything
 
-1. Netlify environment variables, for the `db-migration` branch only: `DATABASE_URL` (owner connection string of the
-   Neon `db-migration` branch) and `RESEND_API_KEY`. Without them enquiries are saved but no email is sent.
-2. Create the admin user in Neon Console > Auth (branch `db-migration`), then run `neon/link-admin.sql -v email=...`.
+1. Netlify environment variables, for the `develop` branch only: `DATABASE_URL` (owner connection string of the
+   Neon `develop` branch) and `RESEND_API_KEY`. Without them enquiries are saved but no email is sent.
+2. Create the admin user in Neon Console > Auth (branch `develop`), then run `neon/link-admin.sql -v email=...`.
 
 ## Before this reaches production
 
