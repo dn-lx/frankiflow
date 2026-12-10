@@ -14,10 +14,9 @@ test('Homepage and Calculator mount one shared public navigation',()=>{
     assert.match(html,/shared-site-header\.css\?v=/);
     assert.doesNotMatch(html,/calculator-site-header|header-nav\.js/);
   }
-  assert.match(shared,/navOrder=\['home','services','about','calculator','calcpura','stay','faq','contact'\]/);
+  assert.match(shared,/navOrder=\['home','services','about','calculator','faq','contact'\]/);
   assert.match(shared,/calculator:\[en\?'Calculator':'Preisrechner','\/calculator\/'/);
-  assert.match(shared,/calcpura\.frankiflow\.de/);
-  assert.match(shared,/stay\.frankiflow\.de/);
+  assert.doesNotMatch(shared,/calcpura|frankiholz|stay\.frankiflow/i);
   assert.match(css,/grid-template-columns:minmax\(170px,1fr\) auto minmax\(170px,1fr\)/);
 });
 
@@ -35,15 +34,13 @@ test('calculator page retains mobile live-price island',()=>{const html=read('pu
 test('calculator controller syncs the V2 mobile live-price rail',()=>{const app=read('public/assets/calculator-app-v3.js'),html=read('public/calculator/index.html');assert.match(html,/id="mobileVisitPrice"/);assert.match(html,/id="mobileMonthPrice"/);assert.match(app,/mobileVisitPrice/);assert.match(app,/mobileMonthPrice/);assert.match(app,/money\(result\.visitTotal\)/);assert.match(app,/money\(result\.monthly\)/)});
 test('config does not auto-start stale calculator side-effect modules',()=>{const cfg=read('public/assets/config.js');assert.doesNotMatch(cfg,/calculator-overrides|calculator-mobile-island|calculator-header-revert/)});
 
-test('shared header has route navigation while CalcPura sales CTA stays below the calculator',()=>{
+test('shared header has route navigation without CalcPura or FrankiHolz links',()=>{
   const calc=read('public/calculator/index.html');
   const shared=read('public/assets/shared-site-header.js');
   assert.doesNotMatch(shared,/calc-nav-price|Buy calculator for your business|Preisrechner für Ihr Unternehmen kaufen/);
   assert.match(shared,/home:\[en\?'Home':'Startseite'/);
   assert.match(shared,/calculator:\[en\?'Calculator':'Preisrechner','\/calculator\/'/);
-  assert.match(calc,/class="calc-business-cta"/);
-  assert.match(calc,/CalcPura für Ihr Unternehmen entdecken/);
-  assert.match(calc,/https:\/\/calcpura\.frankiflow\.de\//);
+  assert.doesNotMatch(calc,/calcpura|frankiholz|stay\.frankiflow/i);
 });
 
 test('quotation includes property area and supports direct PDF download',()=>{
@@ -107,11 +104,7 @@ test('shared public header supplies balanced product navigation everywhere',()=>
     assert.match(html,/shared-site-header\.js\?v=/);
   }
   assert.match(shared,/data-shared-nav/);
-  assert.match(shared,/nav-calcpura/);
-  assert.match(shared,/nav-frankiholz/);
-  assert.match(css,/content:attr\(data-nav-tooltip\)/);
   assert.match(css,/@media\(max-width:1120px\)/);
-  assert.match(calc,/class="calc-business-cta"/);
 });
 
 test('Homepage and Calculator use the same V2 content rail',()=>{
@@ -122,15 +115,6 @@ test('Homepage and Calculator use the same V2 content rail',()=>{
   assert.match(shared,/\.site-header \.nav\{/);
 });
 
-
-test('shared header exposes localized product tooltips and accessible names',()=>{
-  const shared=read('public/assets/shared-site-header.js');
-  assert.match(shared,/Pricing software for service businesses/);
-  assert.match(shared,/Preissoftware für Dienstleistungsunternehmen/);
-  assert.match(shared,/FrankiFlow accommodation & room booking/);
-  assert.match(shared,/FrankiFlow Unterkunft & Zimmerbuchung/);
-  assert.match(shared,/setAttribute\('aria-label',label\+' — '\+tooltip\)/);
-});
 
 test('homepage binds navigation before awaiting remote content',()=>{const js=read('public/assets/app-base.js');const enhanced=read('public/assets/app-enhancements.js');const bind=js.lastIndexOf("mountLanguageSwitch($('.nav-actions'),{prepend:true});initI18n();");const wait=js.lastIndexOf('await Promise.allSettled([loadSite(),loadHeaderLogoWidth()])');assert.ok(bind>=0);assert.ok(wait>=0);assert.ok(bind<wait);assert.match(enhanced,/const quote=\$\('#quoteForm'\);if\(quote\)quote\.addEventListener\('submit',sendEnquiry\);/);});
 
