@@ -25,7 +25,7 @@ Object.assign(translations,{
   '6. Ihre Rechte':'6. Your Rights',
   '7. Kontakt zum Datenschutz':'7. Privacy Contact',
   'Importiert nur bekannte Website-/Preisfelder. Vorhandene Fotos und Kundendaten werden nicht gelöscht.':'Imports only known Website/Pricing Fields. Existing Photos and Customer Data are not deleted.',
-  'Diese Vorlage muss vor dem endgültigen Launch anhand der tatsächlich aktivierten Netlify-, Supabase-, Analyse-, Cookie- und sonstigen Drittanbieterfunktionen rechtlich geprüft und vervollständigt werden.':'Before final Launch, this Template must be legally reviewed and completed based on the Netlify, Supabase, Analytics, Cookie and other Third-Party Features actually enabled.',
+  'Diese Vorlage muss vor dem endgültigen Launch anhand der tatsächlich aktivierten Netlify-, Neon-, Resend-, Supabase-, Analyse-, Cookie- und sonstigen Drittanbieterfunktionen rechtlich geprüft und vervollständigt werden.':'Before final Launch, this Template must be legally reviewed and completed based on the Netlify, Neon, Resend, Supabase, Analytics, Cookie and other Third-Party Features actually enabled.',
   'Über uns':'About Us',
   'Bereiche, Über uns & FAQ':'Sections, About Us & FAQ',
   'Bereiche sichtbar / ausblenden':'Show / Hide Sections',
