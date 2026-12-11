@@ -90,13 +90,11 @@ test('public navigation aligns and matches across homepage and calculator', asyn
       text:a.textContent.trim(),
       href:a.getAttribute('href')
     })));
-    const expectedText=path==='/en/'?['Home','Services','About Us','Calculator','CalcPura','FrankiHolz','FAQ','Contact']:null;
+    const expectedText=path==='/en/'?['Home','Services','About Us','Calculator','FAQ','Contact']:null;
     if(expectedText)expect(navItems.map(x=>x.text)).toEqual(expectedText);
     expect(navItems[3].href).toBe('/calculator/');
-    expect(navItems[4].text).toBe('CalcPura');
-    expect(navItems[5].text).toBe('FrankiHolz');
-    expect(navItems[6].text).toBe('FAQ');
-    expect(navItems[7].text).toMatch(/Contact|Kontakt/);
+    expect(navItems[4].text).toBe('FAQ');
+    expect(navItems[5].text).toMatch(/Contact|Kontakt/);
     await expect(header.locator('.nav-actions a[href="/calculator/"]')).toHaveCount(0);
     await expect(header.locator('.calc-nav-price')).toHaveCount(0);
 
@@ -126,37 +124,18 @@ test('public navigation aligns and matches across homepage and calculator', asyn
       expect(rails.brandLeft).toBeGreaterThanOrEqual(rails.navLeft-1);
       expect(rails.actionsRight).toBeLessThanOrEqual(rails.navRight+1);
     }
-
-    const calcPura=header.locator('.nav-calcpura');
-    await expect(calcPura).toHaveAttribute('aria-label',/CalcPura.+/);
-    if(desktop){
-      await calcPura.hover();
-      await expect.poll(async()=>Number(await calcPura.evaluate(el=>getComputedStyle(el,'::after').opacity))).toBeGreaterThan(.9);
-      const tooltipContent=await calcPura.evaluate(el=>getComputedStyle(el,'::after').content);
-      expect(tooltipContent).not.toBe('none');
-    }else{
-      await header.locator('.menu-btn').click();
-      await expect(header.locator('.nav-links')).toHaveClass(/open/);
-      await expect(calcPura).toBeVisible();
-      const tooltip=await calcPura.evaluate(el=>({
-        content:getComputedStyle(el,'::after').content,
-        opacity:Number(getComputedStyle(el,'::after').opacity)
-      }));
-      expect(tooltip.content).not.toBe('none');
-      expect(tooltip.opacity).toBeGreaterThan(.9);
-    }
   }
 });
 
-test('calculator presents CalcPura business CTA below the calculator', async ({ page }) => {
-  await page.goto('/calculator/',{waitUntil:'domcontentloaded'});
-  const cta=page.locator('.calc-business-cta');
-  await expect(cta).toBeVisible();
-  await expect(cta.getByRole('link',{name:/CalcPura/i})).toHaveAttribute('href','https://calcpura.frankiflow.de/');
+test('no CalcPura or FrankiHolz links on the public pages', async ({ page }) => {
+  for (const path of ['/','/en/','/calculator/','/impressum/']) {
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('a[href*="calcpura"],a[href*="stay.frankiflow"]')).toHaveCount(0);
+  }
 });
 
 
-test('print media excludes the live Calculator and CalcPura CTA', async ({ page }) => {
+test('print media excludes the live Calculator', async ({ page }) => {
   await page.goto('/calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#printSheet').evaluate(sheet => {
     sheet.setAttribute('aria-hidden','false');

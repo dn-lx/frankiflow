@@ -1,7 +1,7 @@
 import { FRANKIFLOW_CONFIG } from './config.js';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+import { supabase } from './backend.js';
 
-const supabase = createClient(FRANKIFLOW_CONFIG.supabaseUrl, FRANKIFLOW_CONFIG.supabasePublishableKey);
+
 
 export const FALLBACK_PRICING = {
   contract_settings:{months:[1,3,6,9,12,24],base_reduction_pct:{1:0,3:2,6:4,9:6,12:8,24:10}},

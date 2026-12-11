@@ -21,8 +21,6 @@ function labels(lang){
     services:[en?'Services':'Leistungen',home+'#leistungen',''],
     about:[en?'About Us':'Über uns',home+'#about',''],
     calculator:[en?'Calculator':'Preisrechner','/calculator/',''],
-    calcpura:['CalcPura','https://calcpura.frankiflow.de/',en?'Pricing software for service businesses':'Preissoftware für Dienstleistungsunternehmen'],
-    stay:['FrankiHolz','https://stay.frankiflow.de/',en?'FrankiFlow accommodation & room booking':'FrankiFlow Unterkunft & Zimmerbuchung'],
     faq:['FAQ',home+'#faq',''],
     contact:[en?'Contact':'Kontakt',home+'#kontakt','']
   };
@@ -31,16 +29,12 @@ function labels(lang){
 function headerMarkup(lang,page){
   const en=lang==='en';
   const items=labels(lang);
-  const navOrder=['home','services','about','calculator','calcpura','stay','faq','contact'];
+  const navOrder=['home','services','about','calculator','faq','contact'];
   const links=navOrder.map(key=>{
     const [label,href,tooltip]=items[key];
-    const product=key==='calcpura'||key==='stay';
     const active=(page==='calculator'&&key==='calculator')||(page!=='calculator'&&key==='home');
     const cls=[
       'nav-route',
-      product?'nav-product':'',
-      key==='calcpura'?'nav-calcpura':'',
-      key==='stay'?'nav-frankiholz':'',
       active?'is-active':''
     ].filter(Boolean).join(' ');
     const tooltipAttrs=tooltip?' data-nav-tooltip="'+tooltip+'" aria-label="'+label+' — '+tooltip+'"':'';
@@ -91,7 +85,6 @@ function footerMarkup(lang){
       '<div><h4>FrankiFlow</h4><div class="footer-links">'+
         '<a href="'+home+'#about">'+(en?'About Us':'Über uns')+'</a>'+
         '<a href="'+home+'#kontakt">'+(en?'Request a quote':'Angebot anfragen')+'</a>'+
-        '<a class="frankiholz-link" href="https://stay.frankiflow.de/">'+(en?'FrankiHolz Accommodation ↗':'FrankiHolz Unterkunft ↗')+'</a>'+
         '<a data-whatsapp href="'+WHATSAPP_URL+'" rel="noopener" target="_blank">WhatsApp</a>'+
       '</div></div>'+
       '<div><h4>'+(en?'Contact & legal':'Kontakt & Rechtliches')+'</h4><div class="footer-links">'+

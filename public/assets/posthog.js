@@ -1,6 +1,5 @@
-import { FRANKIFLOW_CONFIG } from './config.js';
-
-const endpoint=`${FRANKIFLOW_CONFIG.supabaseUrl}/functions/v1/frankiflow-analytics`;
+// Page statistics still run on Supabase; no database content is involved.
+const endpoint='https://bdeajozhylypiidrldka.supabase.co/functions/v1/frankiflow-analytics';
 const distinctId=crypto.randomUUID();
 const customEvents=new Map([
   ['enquiry_submitted',new Set(['source','service_key','language'])],
@@ -33,8 +32,7 @@ async function send(event,properties={}){
       method:'POST',
       keepalive:true,
       headers:{
-        'Content-Type':'application/json',
-        'apikey':FRANKIFLOW_CONFIG.supabasePublishableKey
+        'Content-Type':'application/json'
       },
       body:JSON.stringify(payload)
     });
@@ -49,16 +47,19 @@ function pageview(){void send('$pageview')}
 window.frankiflowAnalytics=Object.freeze({capture});
 pageview();
 
-const originalPush=history.pushState.bind(history);
-history.pushState=(...args)=>{
-  const value=originalPush(...args);
-  queueMicrotask(pageview);
-  return value;
-};
-const originalReplace=history.replaceState.bind(history);
-history.replaceState=(...args)=>{
-  const value=originalReplace(...args);
-  queueMicrotask(pageview);
-  return value;
-};
-window.addEventListener('popstate',()=>queueMicrotask(pageview));
+if(!window.__frankiflowAnalyticsBound){
+  window.__frankiflowAnalyticsBound=true;
+  const originalPush=history.pushState.bind(history);
+  history.pushState=(...args)=>{
+    const value=originalPush(...args);
+    queueMicrotask(pageview);
+    return value;
+  };
+  const originalReplace=history.replaceState.bind(history);
+  history.replaceState=(...args)=>{
+    const value=originalReplace(...args);
+    queueMicrotask(pageview);
+    return value;
+  };
+  window.addEventListener('popstate',()=>queueMicrotask(pageview));
+}

@@ -14,10 +14,9 @@ test('Homepage and Calculator mount one shared public navigation',()=>{
     assert.match(html,/shared-site-header\.css\?v=/);
     assert.doesNotMatch(html,/calculator-site-header|header-nav\.js/);
   }
-  assert.match(shared,/navOrder=\['home','services','about','calculator','calcpura','stay','faq','contact'\]/);
+  assert.match(shared,/navOrder=\['home','services','about','calculator','faq','contact'\]/);
   assert.match(shared,/calculator:\[en\?'Calculator':'Preisrechner','\/calculator\/'/);
-  assert.match(shared,/calcpura\.frankiflow\.de/);
-  assert.match(shared,/stay\.frankiflow\.de/);
+  assert.doesNotMatch(shared,/calcpura|frankiholz|stay\.frankiflow/i);
   assert.match(css,/grid-template-columns:minmax\(170px,1fr\) auto minmax\(170px,1fr\)/);
 });
 
@@ -35,15 +34,13 @@ test('calculator page retains mobile live-price island',()=>{const html=read('pu
 test('calculator controller syncs the V2 mobile live-price rail',()=>{const app=read('public/assets/calculator-app-v3.js'),html=read('public/calculator/index.html');assert.match(html,/id="mobileVisitPrice"/);assert.match(html,/id="mobileMonthPrice"/);assert.match(app,/mobileVisitPrice/);assert.match(app,/mobileMonthPrice/);assert.match(app,/money\(result\.visitTotal\)/);assert.match(app,/money\(result\.monthly\)/)});
 test('config does not auto-start stale calculator side-effect modules',()=>{const cfg=read('public/assets/config.js');assert.doesNotMatch(cfg,/calculator-overrides|calculator-mobile-island|calculator-header-revert/)});
 
-test('shared header has route navigation while CalcPura sales CTA stays below the calculator',()=>{
+test('shared header has route navigation without CalcPura or FrankiHolz links',()=>{
   const calc=read('public/calculator/index.html');
   const shared=read('public/assets/shared-site-header.js');
   assert.doesNotMatch(shared,/calc-nav-price|Buy calculator for your business|Preisrechner für Ihr Unternehmen kaufen/);
   assert.match(shared,/home:\[en\?'Home':'Startseite'/);
   assert.match(shared,/calculator:\[en\?'Calculator':'Preisrechner','\/calculator\/'/);
-  assert.match(calc,/class="calc-business-cta"/);
-  assert.match(calc,/CalcPura für Ihr Unternehmen entdecken/);
-  assert.match(calc,/https:\/\/calcpura\.frankiflow\.de\//);
+  assert.doesNotMatch(calc,/calcpura|frankiholz|stay\.frankiflow/i);
 });
 
 test('quotation includes property area and supports direct PDF download',()=>{
@@ -107,11 +104,7 @@ test('shared public header supplies balanced product navigation everywhere',()=>
     assert.match(html,/shared-site-header\.js\?v=/);
   }
   assert.match(shared,/data-shared-nav/);
-  assert.match(shared,/nav-calcpura/);
-  assert.match(shared,/nav-frankiholz/);
-  assert.match(css,/content:attr\(data-nav-tooltip\)/);
   assert.match(css,/@media\(max-width:1120px\)/);
-  assert.match(calc,/class="calc-business-cta"/);
 });
 
 test('Homepage and Calculator use the same V2 content rail',()=>{
@@ -123,16 +116,7 @@ test('Homepage and Calculator use the same V2 content rail',()=>{
 });
 
 
-test('shared header exposes localized product tooltips and accessible names',()=>{
-  const shared=read('public/assets/shared-site-header.js');
-  assert.match(shared,/Pricing software for service businesses/);
-  assert.match(shared,/Preissoftware für Dienstleistungsunternehmen/);
-  assert.match(shared,/FrankiFlow accommodation & room booking/);
-  assert.match(shared,/FrankiFlow Unterkunft & Zimmerbuchung/);
-  assert.match(shared,/setAttribute\('aria-label',label\+' — '\+tooltip\)/);
-});
-
-test('homepage binds navigation before awaiting remote content',()=>{const js=read('public/assets/app-base.js');const bind=js.lastIndexOf('initI18n();bindUI();');const wait=js.lastIndexOf('await Promise.allSettled([loadSite(),loadGallery(),loadAboutMain(),loadHeaderLogoWidth()])');assert.ok(bind>=0);assert.ok(wait>=0);assert.ok(bind<wait);});
+test('homepage binds navigation before awaiting remote content',()=>{const js=read('public/assets/app-base.js');const enhanced=read('public/assets/app-enhancements.js');const bind=js.lastIndexOf("mountLanguageSwitch($('.nav-actions'),{prepend:true});initI18n();");const wait=js.lastIndexOf('await Promise.allSettled([loadSite(),loadHeaderLogoWidth()])');assert.ok(bind>=0);assert.ok(wait>=0);assert.ok(bind<wait);assert.match(enhanced,/const quote=\$\('#quoteForm'\);if\(quote\)quote\.addEventListener\('submit',sendEnquiry\);/);});
 
 
 test('shared mobile navigation is local and loaded before page controllers',()=>{
@@ -244,9 +228,9 @@ test('Admin promotion settings are the public source of truth',()=>{
 
   assert.match(admin,/from\('pricing_config'\)\.upsert\(payload,\{onConflict:'key'\}\)/);
   assert.match(app,/from\('pricing_config'\)\.select\('value'\)\.eq\('key','promotion_settings'\)/);
-  assert.match(app,/frankiflow-public-pricing/);
+  assert.match(app,/onReturn.*loadSite/);
   assert.match(app,/data-promo-percent/);
-  assert.match(calc,/frankiflow-calculator-pricing/);
+  assert.match(calc,/onReturn.*loadRemote/);
   assert.match(calc,/applyPricingRow/);
   assert.match(calc,/first_month_discount_pct:20/);
 
@@ -277,12 +261,10 @@ test('Calculator numeric inputs default to zero',()=>{
 
 test('current HWK Betriebsnummer is used in public legal and generated documents',()=>{
   const app=read('public/assets/calculator-app-v3.js');
-  const legacy=read('public/assets/calculator.js');
   const footer=read('public/assets/shared-site-header.js');
   const legal=read('public/impressum/index.html');
-  for(const src of [app,legacy,footer,legal])assert.match(src,/4323852/);
+  for(const src of [app,footer,legal])assert.match(src,/4323852/);
   assert.doesNotMatch(app,/69471447/);
-  assert.doesNotMatch(legacy,/69471447/);
 });
 
 test('PostHog and Firecrawl workflows are available to FrankiFlow agents',()=>{
@@ -317,29 +299,27 @@ test('PostHog runtime is privacy-minimized and non-authoritative',()=>{
 });
 
 test('enquiry success requires the admin notification email',()=>{
-  const base=read('public/assets/app-base.js');
   const enhanced=read('public/assets/app-enhancements.js');
   const calc=read('public/assets/calculator-app-v3.js');
-  for(const src of [base,enhanced,calc]){
+  for(const src of [enhanced,calc]){
     assert.match(src,/admin_enquiry/);
     assert.match(src,/adminFailed/);
+    assert.match(src,/info@frankiflow\.de/);
   }
-  assert.match(base,/info@frankiflow\.de/);
-  assert.match(enhanced,/info@frankiflow\.de/);
 });
 
 test('custom analytics events carry only allowlisted non-PII context',()=>{
   const analytics=read('public/assets/posthog.js');
-  const base=read('public/assets/app-base.js');
+  const enhanced=read('public/assets/app-enhancements.js');
   const calc=read('public/assets/calculator-app-v3.js');
   for(const event of ['enquiry_submitted','estimate_pdf_downloaded','estimate_print_started','estimate_request_opened']){
     assert.match(analytics,new RegExp(event));
   }
-  assert.match(base,/enquiry_submitted/);
+  assert.match(enhanced,/enquiry_submitted/);
   assert.match(calc,/estimate_pdf_downloaded/);
   assert.match(calc,/estimate_print_started/);
   assert.match(calc,/estimate_request_opened/);
-  assert.match(base,/capture\('enquiry_submitted',\{source:'homepage',service_key:payload\.service_key,language:getLanguage\(\)\}\)/);
+  assert.match(enhanced,/capture\('enquiry_submitted',\{source:'homepage',service_key:payload\.service_key,language:getLanguage\(\)\}\)/);
   assert.match(calc,/capture\('enquiry_submitted',\{source:'calculator',service_key:calc\.serviceKey,language:lang\}\)/);
   assert.doesNotMatch(analytics,/customer_email|customer_phone|customer_name|message|address/i);
 });

@@ -386,10 +386,6 @@ export default function SitePage({ lang }: { lang: Lang }) {
             <a href="https://frankiflow.de/impressum/">{isDe ? "Impressum" : "Legal notice"}</a>
             <a href="https://frankiflow.de/datenschutz/">{isDe ? "Datenschutz" : "Privacy"}</a>
           </div>
-          <div className="footer-products">
-            <a href="https://calcpura.frankiflow.de/">CalcPura <Arrow /></a>
-            <a href="https://stay.frankiflow.de/">FrankiHolz <Arrow /></a>
-          </div>
         </div>
         <div className="page-wrap footer-bottom">
           <span>© 2026 FrankiFlow</span>
