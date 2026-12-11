@@ -227,14 +227,7 @@ flowchart TD
   Main --> Back["backend.js: connection to Neon"]
   Main -.->|"only when the PDF button is pressed"| PDF["jsPDF library from esm.sh"]
 
-  subgraph Dead["NOT loaded by any page: old fix files"]
-    F1["calculator-runtime-fix.js"]
-    F2["calculator-overrides.js"]
-    F3["calculator-header-revert.js: undoes a style from calculator-overrides"]
-  end
 ```
-
-The "NOT loaded" box is important. Those three files look like they matter. **They do nothing.** An agent that edits them will see no change on the website.
 
 ### 4.5 Shared helper files
 
@@ -612,16 +605,6 @@ All paths start in the project folder.
 | `preisrechner-redirect.js` | Sends the old `/preisrechner/` address to `/calculator/`. |
 | `posthog.js` | Anonymous page statistics. Sends to a Supabase function despite its name. |
 
-### JavaScript that is NOT used (leftovers)
-
-| File | In one line |
-| --- | --- |
-| `calculator-runtime-fix.js` | Old emergency copy of calculator logic. No page loads it. |
-| `calculator-overrides.js` | Old patches for the calculator. No page loads it. |
-| `calculator-header-revert.js` | Undid a style from the file above. No page loads it. |
-| `header-nav.js` | Old mobile menu. Replaced by `shared-site-header.js`. |
-| `preisrechner-page.js` | Script of the old calculator page. No page loads it. |
-
 ### CSS
 
 | File | In one line |
@@ -648,12 +631,8 @@ All paths start in the project folder.
 | `frankiflow-hero.png` | Large picture at the top of pages. |
 | `frankiflow-favicon-32.png` | Tiny icon in the browser tab. |
 | `whatsapp.svg` | WhatsApp icon. |
-| `frankiflow-favicon.svg` | Icon file that nothing uses. |
-| `logo.svg` | Logo file that nothing uses. |
 | `brand/frankiflow-full-dark-transparent.svg` | Logo in the footer. |
 | `brand/frankiflow-full-transparent-1024.png` | Logo on printed and PDF quotes. |
-| `brand/frankiflow-full-navy-512.png` | Logo variant, not used by any page. |
-| `brand/frankiflow-icon-navy-192.png` | Square icon, not used by any page. |
 
 ## 11. How to run and test it
 
@@ -753,4 +732,4 @@ Copy, adjust and send. Good prompts say **what**, **where**, **what must not cha
    > The contact form on the home page shows an error after I press send. Find the cause. Follow the path from `app-enhancements.js` to the database and the email function. Explain it in simple words before fixing. Do not print any secret values.
 
 5. **Safe cleanup**
-   > Check that `calculator-runtime-fix.js`, `calculator-overrides.js`, `calculator-header-revert.js`, `header-nav.js` and `preisrechner-page.js` are not loaded anywhere. If so, delete them, run `npm run check` and `npm test`, and tell me the result. One commit on `develop`, nothing else.
+   > Find files in `public/assets` that no page or script loads. Show me the proof, delete them, run `npm run check` and `npm test`, and tell me the result.
