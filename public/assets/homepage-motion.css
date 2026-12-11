@@ -1,0 +1,189 @@
+/* FrankiFlow homepage motion layer.
+   Presentation only; existing navigation, enquiry, calculator and CMS behavior stays in place. */
+
+.ff-homepage .hero {
+  --ff-pointer-x: 50%;
+  --ff-pointer-y: 50%;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(420px circle at var(--ff-pointer-x) var(--ff-pointer-y), rgba(25,185,174,.11), transparent 76%),
+    radial-gradient(circle at 79% 14%,rgba(25,185,174,.13),transparent 25%),
+    radial-gradient(circle at 18% 82%,rgba(7,29,47,.055),transparent 28%),
+    linear-gradient(180deg,#fff 0%,#f7faf9 74%,#f4f8f7 100%)!important;
+  transition: background-position .25s ease;
+}
+
+.ff-homepage .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(rgba(7,29,47,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(7,29,47,.035) 1px,transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(180deg,#000 0%,transparent 86%);
+}
+
+.ff-homepage .hero-orb-one { animation: ff-orb-breathe 10s ease-in-out infinite alternate; }
+.ff-homepage .hero-orb-two { animation: ff-orb-breathe 13s ease-in-out -4s infinite alternate-reverse; }
+.ff-homepage .hero-kicker { animation: ff-enter .72s .08s both cubic-bezier(.2,.8,.2,1); }
+.ff-homepage .hero h1 { animation: ff-enter .86s .16s both cubic-bezier(.2,.8,.2,1); }
+.ff-homepage .hero h1 em::after { transform: scaleX(0); transform-origin: left; animation: ff-underline .72s .86s both cubic-bezier(.22,1,.36,1); }
+.ff-homepage .hero-copy .lead { animation: ff-enter .8s .28s both cubic-bezier(.2,.8,.2,1); }
+.ff-homepage .hero-ctas { animation: ff-enter .8s .38s both cubic-bezier(.2,.8,.2,1); }
+.ff-homepage .trust-row { animation: ff-enter .8s .48s both cubic-bezier(.2,.8,.2,1); }
+.ff-homepage .hero-visual { transform-style: preserve-3d; }
+.ff-homepage .hero-photo { animation: ff-photo-breathe 14s ease-in-out infinite alternate; will-change: transform; }
+.ff-homepage .hero-dashboard { transform-style: preserve-3d; transition: transform .38s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.ff-homepage .floating-offer { animation: ff-float 5.6s ease-in-out -1.6s infinite; }
+.ff-homepage .floating-trust { animation: ff-float 6.4s ease-in-out -3.2s infinite; }
+.ff-homepage .pulse-dot { position: relative; }
+.ff-homepage .pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .38;
+  animation: ff-pulse-ring 2.4s ease-out infinite;
+}
+
+.ff-homepage .dashboard-price-card { position: relative; isolation: isolate; overflow: hidden; }
+.ff-homepage .dashboard-price-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60% auto -60% -55%;
+  width: 35%;
+  transform: rotate(22deg) translateX(-220%);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  pointer-events: none;
+  animation: ff-sheen 7s 1.4s ease-in-out infinite;
+}
+.ff-homepage .dashboard-price-card a { transition: transform .24s ease, box-shadow .24s ease, filter .24s ease!important; }
+.ff-homepage .dashboard-price-card a:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 10px 24px rgba(25,185,174,.2); }
+
+.ff-homepage .signal-strip::after { animation: ff-glow-drift 11s ease-in-out infinite alternate; }
+.ff-homepage .signal-grid strong { transition: color .25s ease, text-shadow .25s ease; }
+.ff-homepage .signal-grid > div:hover strong { color: #a4fff3!important; text-shadow: 0 0 22px rgba(117,221,213,.38); }
+
+.ff-homepage .service-card {
+  --ff-tilt-x: 0deg;
+  --ff-tilt-y: 0deg;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease!important;
+  will-change: transform;
+}
+.ff-homepage .service-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(300px circle at var(--ff-card-x,50%) var(--ff-card-y,50%),rgba(25,185,174,.13),transparent 72%);
+  transition: opacity .32s ease;
+}
+.ff-homepage .service-card:hover::before { opacity: 1; }
+.ff-homepage .service-card > * { position: relative; z-index: 1; }
+.ff-homepage .service-card:hover {
+  transform: perspective(1000px) rotateX(var(--ff-tilt-x)) rotateY(var(--ff-tilt-y)) translateY(-7px)!important;
+}
+.ff-homepage .service-number { display: inline-block; transition: transform .35s cubic-bezier(.2,.8,.2,1), color .25s ease; }
+.ff-homepage .service-card:hover .service-number { transform: translateX(5px); color: var(--v2-teal)!important; }
+.ff-homepage .service-icon { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.ff-homepage .service-card:hover .service-icon { transform: translateY(-3px) rotate(-5deg) scale(1.06); box-shadow: 0 10px 24px rgba(10,163,154,.16); }
+.ff-homepage .service-card .card-link span { display: inline-block; transition: transform .25s ease; }
+.ff-homepage .service-card:hover .card-link span { transform: translateX(5px); }
+
+.ff-homepage .calculator-preview {
+  transform-origin: center;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease!important;
+  animation: ff-preview-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+.ff-homepage .calculator-preview:hover {
+  transform: perspective(1000px) rotateX(var(--ff-preview-x,0deg)) rotateY(var(--ff-preview-y,0deg)) translateY(-7px)!important;
+  box-shadow: 0 38px 78px rgba(0,0,0,.28)!important;
+}
+.ff-homepage .preview-bars i { transform-origin: left center; animation: ff-bar-breathe 4s ease-in-out infinite alternate; }
+.ff-homepage .preview-bars i:nth-child(2) { animation-delay: -.8s; }
+.ff-homepage .preview-bars i:nth-child(3) { animation-delay: -1.6s; }
+
+.ff-homepage .faq-grid details { transition: transform .24s ease, background .24s ease, border-color .24s ease!important; }
+.ff-homepage .faq-grid details[open] { transform: translateX(4px); }
+.ff-homepage .faq-grid summary::marker { color: var(--v2-teal); }
+.ff-homepage .field input, .ff-homepage .field select, .ff-homepage .field textarea { transition: border-color .22s ease, box-shadow .22s ease, background .22s ease!important; }
+.ff-homepage .field input:focus, .ff-homepage .field select:focus, .ff-homepage .field textarea:focus { background: #fff!important; box-shadow: 0 0 0 4px rgba(10,163,154,.11),0 8px 22px rgba(7,29,47,.05)!important; }
+.ff-homepage .contact-form .btn { position: relative; isolation: isolate; overflow: hidden; }
+.ff-homepage .contact-form .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -45%;
+  width: 35%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  pointer-events: none;
+  transition: left .65s cubic-bezier(.22,1,.36,1);
+}
+.ff-homepage .contact-form .btn:hover::after { left: 120%; }
+
+.ff-homepage .site-header { position: sticky; }
+.ff-homepage .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: var(--ff-scroll-progress,0%);
+  height: 2px;
+  background: linear-gradient(90deg,#19b9ae,#79e3d8);
+  box-shadow: 0 0 12px rgba(25,185,174,.35);
+  transition: width .08s linear;
+}
+
+@keyframes ff-enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ff-underline { to { transform: scaleX(1); } }
+@keyframes ff-orb-breathe { from { transform: translate3d(-12px,8px,0) scale(.94); opacity: .55; } to { transform: translate3d(20px,-16px,0) scale(1.08); opacity: .9; } }
+@keyframes ff-photo-breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
+@keyframes ff-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes ff-pulse-ring { 0% { transform: scale(.72); opacity: .45; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes ff-sheen { 0%,48% { transform: rotate(22deg) translateX(-220%); } 72%,100% { transform: rotate(22deg) translateX(480%); } }
+@keyframes ff-glow-drift { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(-70px,12px,0) scale(1.12); } }
+@keyframes ff-preview-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes ff-bar-breathe { from { filter: saturate(.88); } to { filter: saturate(1.28); } }
+
+@media (max-width: 900px) {
+  .ff-homepage .hero { background-position: center,center,center,center!important; }
+  .ff-homepage .hero::after { background-size: 44px 44px; opacity: .14; }
+  .ff-homepage .hero-dashboard { transition: none; }
+  .ff-homepage .calculator-preview { animation-duration: 9s; }
+}
+
+@media (max-width: 680px) {
+  .ff-homepage .hero::after { opacity: .1; }
+  .ff-homepage .floating-offer { animation-duration: 7s; }
+  .ff-homepage .service-card:hover { transform: translateY(-3px)!important; }
+  .ff-homepage .calculator-preview, .ff-homepage .hero-photo { animation: none; }
+  .ff-homepage .signal-grid > div:hover strong { text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-homepage *, .ff-homepage *::before, .ff-homepage *::after {
+    animation-duration: .01ms!important;
+    animation-iteration-count: 1!important;
+    scroll-behavior: auto!important;
+    transition-duration: .01ms!important;
+  }
+  .ff-homepage .hero h1 em::after { transform: scaleX(1); }
+  .ff-homepage .hero-dashboard, .ff-homepage .service-card, .ff-homepage .calculator-preview { transform: none!important; }
+}
+
+@media print {
+  .ff-homepage .site-header::after { display: none; }
+  .ff-homepage .hero *, .ff-homepage .signal-strip *, .ff-homepage .service-card *, .ff-homepage .calculator-preview * { animation: none!important; }
+}
