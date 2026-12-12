@@ -46,17 +46,20 @@
     }
   }
 
+  // Links are added in document order, which keeps the cascade, and load in parallel.
   async function ensureStyles(doc){
     const hrefs=[...doc.querySelectorAll('link[rel="stylesheet"][href]')].map(x=>x.getAttribute('href')).filter(Boolean);
+    const loading=[];
     for(const href of hrefs){
       const absolute=new URL(href,location.origin).href;
       if([...document.styleSheets].some(s=>s.href===absolute)||document.querySelector('link[data-shell-style="'+CSS.escape(href)+'"]'))continue;
-      await new Promise(resolve=>{
+      loading.push(new Promise(resolve=>{
         const link=document.createElement('link');
         link.rel='stylesheet';link.href=href;link.dataset.shellStyle=href;
         link.onload=resolve;link.onerror=resolve;document.head.append(link);
-      });
+      }));
     }
+    await Promise.all(loading);
   }
 
   function loadScript(src,type,defer){
