@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { blockExternalNetwork } from './helpers.mjs';
 
-const SUPABASE_STUB_MODULE = `
+const NEON_STUB_MODULE = `
 const offlineResult = { data: null, error: { message: 'offline test' } };
 
 function createQueryBuilder() {
@@ -26,19 +26,14 @@ function createQueryBuilder() {
   return builder;
 }
 
+export function SupabaseAuthAdapter() {
+  return {};
+}
+
 export function createClient() {
   return {
     from: () => createQueryBuilder(),
-    channel: () => {
-      const ch = {
-        on: () => ch,
-        subscribe: () => {
-          new WebSocket('wss://example.invalid/realtime');
-          return ch;
-        },
-      };
-      return ch;
-    },
+    rpc: () => Promise.resolve(offlineResult),
     functions: {
       invoke: () => Promise.resolve(offlineResult),
     },
@@ -52,8 +47,6 @@ export function createClient() {
       getUser: () => Promise.resolve({ data: { session: null, user: null }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
     },
-    removeChannel: () => {},
-    removeAllChannels: () => {},
   };
 }
 `;
@@ -61,24 +54,19 @@ export function createClient() {
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
   await page.route('https://esm.sh/**', async route => {
-    if (route.request().url().includes('@supabase/supabase-js')) {
+    if (route.request().url().includes('@neondatabase/neon-js')) {
       await route.fulfill({
         status: 200,
         contentType: 'text/javascript',
-        body: SUPABASE_STUB_MODULE,
+        body: NEON_STUB_MODULE,
       });
     } else {
       await route.abort();
     }
   });
-  await page.addInitScript(() => {
-    window.WebSocket = function () {
-      throw new Error('WebSocket not available: The operation is insecure.');
-    };
-  });
 });
 
-test('homepage contact form still works when realtime is unavailable', async ({ page }) => {
+test('homepage contact form still works when the backend is unavailable', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', err => pageErrors.push(err));
 
@@ -95,13 +83,14 @@ test('homepage contact form still works when realtime is unavailable', async ({ 
 
   const notice = page.locator('#quoteNotice');
   await expect(notice).toBeVisible();
-  await expect(notice).toContainText(/\S/);
+  // The visitor must learn it failed and get another way to reach us.
+  await expect(notice).toHaveClass(/error/);
+  await expect(notice.locator('a[href^="mailto:"]')).toBeVisible();
 
-  const unexpectedErrors = pageErrors.filter(err => !err.message.includes('WebSocket'));
-  expect(unexpectedErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
 });
 
-test('calculator still updates prices when realtime is unavailable', async ({ page }) => {
+test('calculator still updates prices when the backend is unavailable', async ({ page }) => {
   await page.goto('/calculator/', { waitUntil: 'domcontentloaded' });
 
   const monthlyPrice = page.locator('#monthlyPrice');

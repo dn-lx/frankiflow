@@ -14,6 +14,7 @@ Follow the root AGENTS.md branch and simplicity rules. Verify the current source
 - `public/assets/app.js` imports `app-base.js`, then awaits enhancements, homepage refinements and about navigation in order. `admin.js` similarly layers `admin-base.js`, enhancements, logo settings, CMS and unified UI. Preserve these existing loading relationships.
 - `public/calculator/index.html` loads `calculator-app-v3.js` as its primary controller. Pricing arithmetic lives in `calculator-engine.js`; `calculator-mobile-island.js` supplies the mobile summary. Do not reconnect the obsolete calculator controllers merely because their files exist.
 - `pricing.js` owns the shared Supabase client and pricing fallback; `site-i18n.js` extends `site-i18n-base.js`. Reuse them when applicable.
+- The homepage contact form (`contact-form.js`) and the calculator must work without esm.sh: visitor reads and writes go through `public-rest.js`. Do not import `backend.js` or `pricing.js` statically there; the calculator loads the client on demand for admin mode only.
 
 ## Preserve behavior and boundaries
 

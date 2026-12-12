@@ -170,6 +170,13 @@ test('Homepage and Preisrechner share the same footer shell', async ({ page }) =
 });
 
 
+// Phones and tablets keep the links behind the menu button.
+async function openRoute(page,key){
+  const menu=page.locator('.site-header .menu-btn');
+  if(await menu.isVisible())await menu.click();
+  await page.locator('[data-shared-nav="'+key+'"]').click();
+}
+
 test('header and footer stay mounted while route content swaps', async ({ page }) => {
   await page.goto('/',{waitUntil:'domcontentloaded'});
   const before=await page.evaluate(()=>{
@@ -181,7 +188,7 @@ test('header and footer stay mounted while route content swaps', async ({ page }
     return {height:hr.height,headerText:header.textContent};
   });
 
-  await page.locator('[data-shared-nav="calculator"]').click();
+  await openRoute(page,'calculator');
   await expect(page).toHaveURL(/\/calculator\/$/);
   await expect(page.locator('.site-header')).toHaveAttribute('data-persist-probe','header-stays');
   await expect(page.locator('.site-footer')).toHaveAttribute('data-persist-probe','footer-stays');
@@ -190,7 +197,7 @@ test('header and footer stay mounted while route content swaps', async ({ page }
   const after=await page.locator('.site-header').boundingBox();
   expect(Math.abs(after.height-before.height)).toBeLessThan(1);
 
-  await page.locator('[data-shared-nav="home"]').click();
+  await openRoute(page,'home');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.site-header')).toHaveAttribute('data-persist-probe','header-stays');
   await expect(page.locator('[data-shell-view="home"]:not([hidden])')).toBeVisible();

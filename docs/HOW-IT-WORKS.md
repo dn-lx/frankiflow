@@ -272,11 +272,11 @@ Which pages use which stack (top loads first, bottom wins):
 flowchart LR
   subgraph H["Home page"]
     direction TB
-    h1["styles.css and its 8 files"] --> h2["frontend-refresh.css"] --> h3["shared-site-header.css"] --> h4["v2-redesign.css: wins"]
+    h1["styles.css and its 8 files"] --> h2["frontend-refresh.css"] --> h3["shared-site-header.css + shell"] --> h4["v2-redesign*.css: wins"]
   end
   subgraph C["Calculator"]
     direction TB
-    k1["calculator.css"] --> k2["shared-site-header.css"] --> k3["frontend-refresh.css"] --> k4["v2-redesign.css: wins"]
+    k1["calculator.css"] --> k2["shared-site-header.css + shell"] --> k3["frontend-refresh*.css"] --> k4["v2-redesign*.css: wins"]
   end
   subgraph O["Admin, service and legal pages"]
     direction TB
@@ -284,7 +284,7 @@ flowchart LR
   end
 ```
 
-**Tip:** to change the look of the home page or calculator, check `v2-redesign.css` first. It has the last word.
+**Tip:** to change the look of the home page or calculator, check the three `v2-redesign*.css` files first. They have the last word.
 
 ### 4.7 Moving between home page and calculator
 
@@ -543,9 +543,9 @@ All paths start in the project folder.
 | **Prices** on the live site | No code. Sign in at `/admin/`, prices tab. |
 | How the price is **calculated** | `public/assets/calculator-engine.js` |
 | Backup prices (used if the database is unreachable) | `FALLBACK` in `public/assets/calculator-app-v3.js` and `FALLBACK_PRICING` in `public/assets/pricing.js` |
-| Words in the calculator | `TEXT` in `public/assets/calculator-app-v3.js` and `public/calculator/index.html` |
-| Calculator layout | `public/calculator/index.html`, `public/assets/calculator.css`, `public/assets/v2-redesign.css` |
-| The downloadable quote PDF | `downloadQuotePdf` in `public/assets/calculator-app-v3.js` |
+| Words in the calculator | `TEXT` in `public/assets/calculator-text.js` and `public/calculator/index.html` |
+| Calculator layout | `public/calculator/index.html`, `public/assets/calculator.css`, `public/assets/v2-redesign-calculator.css`, `public/assets/v2-redesign-phone.css` |
+| The downloadable quote PDF | `downloadQuotePdf` in `public/assets/calculator-pdf.js` |
 | Home page texts | First try `/admin/`. Otherwise `public/index.html` and `public/en/index.html` |
 | English translations | `public/assets/site-i18n-base.js` and `public/assets/site-i18n.js` |
 | FAQ and About Us | `/admin/`, homepage editor |
@@ -579,7 +579,11 @@ All paths start in the project folder.
 | `shared-site-header.js` | Builds the header and footer on home and calculator. |
 | `shared-shell-router.js` | Switches between home and calculator without a full reload. |
 | `v2-motion.js` | Gentle fade-in animations while scrolling. |
-| `calculator-app-v3.js` | The calculator: form, prices on screen, print, PDF, enquiry, admin invoice. |
+| `calculator-app-v3.js` | The calculator: form, prices on screen, checklist, enquiry, admin invoice. |
+| `calculator-text.js` | German and English wording of the calculator. |
+| `calculator-shared.js` | Current language and estimate, plus helpers for screen, print and PDF. |
+| `calculator-print.js` | Browser print of the estimate and invoice. |
+| `calculator-pdf.js` | Direct PDF download of the estimate. |
 | `calculator-engine.js` | Pure price maths. Has its own tests. |
 | `calculator-mobile-island.js` | Floating price bubble on phones. |
 | `checklists.js` | Backup service checklists in German and English. |
@@ -618,9 +622,9 @@ All paths start in the project folder.
 | `admin-unified-ui.css` | Consistent look for admin panels. |
 | `admin-logo-size.css` | Look of the logo size controls. |
 | `header-logo-2x.css` | Adjustable logo width and header height. |
-| `frontend-refresh.css` | A visual refresh layer on top. |
-| `v2-redesign.css` | The newest visual layer. Loaded last, so it wins. |
-| `shared-site-header.css` | Look of the shared header and footer. |
+| `frontend-refresh.css`, `frontend-refresh-calculator.css` | A visual refresh layer on top. |
+| `v2-redesign.css`, `v2-redesign-calculator.css`, `v2-redesign-phone.css` | The newest visual layer. Loaded last in this order, so later files win. |
+| `shared-site-header.css`, `shared-site-shell.css` | Look of the shared header, then footer and header size. |
 | `calculator.css` | Calculator layout and print layout. |
 
 ### Images
