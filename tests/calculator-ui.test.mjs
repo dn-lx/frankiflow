@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-const read=p=>readFileSync(p,'utf8');
+const read=p=>readFileSync(p,'utf8').replace(/\r\n/g,'\n');
 // Split files are asserted as one source, in load order.
 const CALCULATOR_JS=['app-v3','text','shared','print','pdf'].map(n=>`calculator-${n}.js`);
 const CSS_PARTS={

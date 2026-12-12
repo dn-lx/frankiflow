@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { blockExternalNetwork } from './helpers.mjs';
 
-const SUPABASE_STUB_MODULE = `
+const NEON_STUB_MODULE = `
 const offlineResult = { data: null, error: { message: 'offline test' } };
 
 function createQueryBuilder() {
@@ -26,9 +26,14 @@ function createQueryBuilder() {
   return builder;
 }
 
+export function SupabaseAuthAdapter() {
+  return {};
+}
+
 export function createClient() {
   return {
     from: () => createQueryBuilder(),
+    rpc: () => Promise.resolve(offlineResult),
     channel: () => {
       const ch = {
         on: () => ch,
@@ -61,11 +66,11 @@ export function createClient() {
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
   await page.route('https://esm.sh/**', async route => {
-    if (route.request().url().includes('@supabase/supabase-js')) {
+    if (route.request().url().includes('@neondatabase/neon-js')) {
       await route.fulfill({
         status: 200,
         contentType: 'text/javascript',
-        body: SUPABASE_STUB_MODULE,
+        body: NEON_STUB_MODULE,
       });
     } else {
       await route.abort();
