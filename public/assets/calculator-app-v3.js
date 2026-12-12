@@ -1,6 +1,6 @@
 // Main controller of /calculator/: form, live prices, checklist, enquiry dialog and admin invoice.
 import { onReturn } from './on-return.js';
-import { supabase } from './backend.js';
+import { publicSelect, publicInsert } from './public-rest.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
 import { applyChecklistRows } from './checklists.js';
 import { calculatePricing } from './calculator-engine.js';
@@ -35,6 +35,11 @@ const FALLBACK={
 
 let cfg=clone(FALLBACK);
 let isAdmin=false;
+
+// The database client comes from a CDN. Only admin mode needs it, so a visitor's page never waits for it.
+const adminClient=async()=>(await import('./backend.js')).supabase;
+const readRows=(table,query)=>publicSelect(table,query).then(r=>r.ok?r.json():[]);
+const sendMail=body=>fetch('/.netlify/functions/frankiflow-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(`Email request failed (${r.status})`)});
 
 function currentServiceKey(){return $('input[name="serviceKey"]:checked')?.value||'buero'}
 function frequencies(){const opts=cfg.frequency_settings?.options;return Array.isArray(opts)&&opts.length?opts:FALLBACK.frequency_settings.options}
@@ -144,20 +149,25 @@ async function submitServiceRequest(){
   if(!name||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice.textContent=lang==='de'?'Bitte geben Sie Name und eine gültige E-Mail-Adresse ein.':'Please enter your name and a valid email address.';notice.className='request-notice error';return;}
   if(!$('#requestPrivacy').checked){notice.textContent=lang==='de'?'Bitte stimmen Sie der Datenverarbeitung zu.':'Please accept the data-processing consent.';notice.className='request-notice error';return;}
   const button=$('#submitServiceRequest'),old=button.textContent;button.disabled=true;button.textContent=lang==='de'?'Wird gesendet …':'Sending …';
+  const mailto=`<a href="mailto:${FRANKIFLOW_CONFIG.defaultEmail}">${FRANKIFLOW_CONFIG.defaultEmail}</a>`;
+  const fail=(de,en)=>{notice.innerHTML=lang==='de'?`${de} ${mailto}.`:`${en} ${mailto}.`;notice.className='request-notice error';};
   try{
     const payload={service_key:calc.serviceKey,frequency_key:calc.freq?.key||$('#frequency').value,area_sqm:calc.area||null,contract_months:calc.months||null,window_sqm:calc.windowArea||0,equipment_by_frankiflow:!!calc.equipment,deep_cleaning:!!calc.deep,estimated_monthly:round2(calc.monthly),customer_name:name,customer_email:email,customer_phone:phone,postcode:'',company_name:$('#customerCompany')?.value.trim()||'',message:$('#requestMessage')?.value.trim()||'',privacy_accepted:true,status:'new'};
-    const id=crypto.randomUUID();const {error}=await supabase.from('frankiflow_quote_requests').insert({id,...payload});if(error)throw error;
+    const id=crypto.randomUUID();
+    const saved=await publicInsert('frankiflow_quote_requests',{id,...payload}).then(response=>response.ok,()=>false);
+    if(!saved){fail('Senden fehlgeschlagen. Schreiben Sie uns bitte direkt an','Could not send. Please email us directly at');return;}
     const common={quote_request_id:id,customer_email:email,language:lang};
-    const [admin,customer]=await Promise.allSettled([supabase.functions.invoke('frankiflow-email',{body:{event_type:'admin_enquiry',...common,attach_quote:true,quote_snapshot:quoteSnapshot()}}),supabase.functions.invoke('frankiflow-email',{body:{event_type:'enquiry_received',...common}})]);
-    const adminFailed=admin.status==='rejected'||admin.value?.error;if(adminFailed)throw new Error(lang==='de'?'Anfrage gespeichert, aber Admin-E-Mail fehlgeschlagen.':'Enquiry saved, but admin email failed.');
+    const [admin,customer]=await Promise.allSettled([sendMail({event_type:'admin_enquiry',...common,attach_quote:true,quote_snapshot:quoteSnapshot()}),sendMail({event_type:'enquiry_received',...common})]);
+    const adminFailed=admin.status==='rejected';
+    if(adminFailed){console.error('Quotation admin email failed',admin.reason);fail('Anfrage gespeichert, aber die E-Mail an FrankiFlow ist fehlgeschlagen. Bitte schreiben Sie uns zusätzlich an','Enquiry saved, but the email to FrankiFlow failed. Please also email');return;}
     window.frankiflowAnalytics?.capture('enquiry_submitted',{source:'calculator',service_key:calc.serviceKey,language:lang});notice.textContent=lang==='de'?'Gesendet. FrankiFlow hat Ihre Kostenschätzung und Kontaktdaten erhalten. Wir melden uns zur Abstimmung des Vor-Ort-Termins.':'Sent. FrankiFlow received your estimate and contact details. We will contact you to arrange the on-site visit.';notice.className='request-notice success';setTimeout(closeServiceRequest,1500);
-    if(customer.status==='rejected'||customer.value?.error)console.warn('Customer confirmation email failed',customer.reason||customer.value?.error);
-  }catch(error){console.error('Quotation request failed',error);notice.textContent=(lang==='de'?'Senden fehlgeschlagen: ':'Could not send: ')+(error?.message||'Unknown error');notice.className='request-notice error';}
+    if(customer.status==='rejected')console.warn('Customer confirmation email failed',customer.reason);
+  }catch(error){console.error('Quotation request failed',error);fail('Senden fehlgeschlagen. Schreiben Sie uns bitte direkt an','Could not send. Please email us directly at');}
   finally{button.disabled=false;button.textContent=old;}
 }
 
-async function callAdmin(name){const {data,error}=await supabase.rpc(name);if(error)throw error;return data;}
-async function detectAdmin(){if(!new URLSearchParams(location.search).has('admin'))return;const {data:{session}}=await supabase.auth.getSession();if(!session)return;const {data}=await supabase.from('pricing_admin_users').select('role,active').eq('user_id',session.user.id).eq('active',true).maybeSingle();if(data?.role==='admin'){isAdmin=true;$('#printInvoice')?.classList.remove('hidden');$('#serviceDateWrap')?.classList.remove('hidden');}}
+async function callAdmin(name){const {data,error}=await (await adminClient()).rpc(name);if(error)throw error;return data;}
+async function detectAdmin(){if(!new URLSearchParams(location.search).has('admin'))return;const supabase=await adminClient();const {data:{session}}=await supabase.auth.getSession();if(!session)return;const {data}=await supabase.from('pricing_admin_users').select('role,active').eq('user_id',session.user.id).eq('active',true).maybeSingle();if(data?.role==='admin'){isAdmin=true;$('#printInvoice')?.classList.remove('hidden');$('#serviceDateWrap')?.classList.remove('hidden');}}
 async function createInvoice(){if(!isAdmin)return alert(lang==='de'?'Bitte im FrankiFlow Admin anmelden.':'Please sign in through FrankiFlow admin.');if(!$('#customerName').value.trim()||!$('#customerAddress').value.trim())return alert(lang==='de'?'Bitte Name und Adresse eintragen.':'Please enter customer name and address.');const button=$('#printInvoice'),old=button.textContent;button.disabled=true;try{const billing=await callAdmin('frankiflow_private_billing');const number=await callAdmin('reserve_invoice_number');await printDoc('invoice',billing,number);}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent=old;}}
 
 function refreshPricingUi(){
@@ -178,14 +188,14 @@ function applyPricingRow(row){
 }
 
 async function loadRemote(){
-  const pricingPromise=supabase.from('pricing_config').select('key,value').eq('is_public',true);
-  const checklistPromise=supabase.from('frankiflow_checklists').select('service_key,label_de,label_en,sections');
+  const pricingPromise=readRows('pricing_config','select=key,value&is_public=eq.true');
+  const checklistPromise=readRows('frankiflow_checklists','select=service_key,label_de,label_en,sections');
   const [pricing,checklists]=await Promise.allSettled([pricingPromise,checklistPromise]);
-  if(pricing.status==='fulfilled'&&!pricing.value.error&&pricing.value.data?.length){
+  if(pricing.status==='fulfilled'&&pricing.value?.length){
     cfg=clone(FALLBACK);
-    for(const row of pricing.value.data)applyPricingRow({...row,is_public:true});
+    for(const row of pricing.value)applyPricingRow({...row,is_public:true});
   }
-  if(checklists.status==='fulfilled'&&!checklists.value.error&&checklists.value.data?.length)applyChecklistRows(checklists.value.data);
+  if(checklists.status==='fulfilled'&&checklists.value?.length)applyChecklistRows(checklists.value);
   refreshPricingUi();
 }
 
@@ -201,6 +211,6 @@ function bind(){
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#quoteRequestModal')?.classList.contains('hidden'))closeServiceRequest();});
 }
 
-cfg=clone(FALLBACK);renderServices();renderSelects();updateDynamicLabels();syncMobilePriceBarLanguage();applyLanguage();bind();await detectAdmin();recalculate();updateChecklistUi();
+cfg=clone(FALLBACK);renderServices();renderSelects();updateDynamicLabels();syncMobilePriceBarLanguage();applyLanguage();bind();await detectAdmin().catch(error=>console.warn('Admin mode unavailable',error));recalculate();updateChecklistUi();
 onReturn(()=>{void loadRemote()});
 void loadRemote();
