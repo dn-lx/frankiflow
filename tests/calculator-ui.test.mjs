@@ -127,7 +127,9 @@ test('Homepage and Calculator use the same V2 content rail',()=>{
 });
 
 
-test('homepage binds navigation before awaiting remote content',()=>{const js=read('public/assets/app-base.js');const enhanced=read('public/assets/app-enhancements.js');const bind=js.lastIndexOf("mountLanguageSwitch($('.nav-actions'),{prepend:true});initI18n();");const wait=js.lastIndexOf('await Promise.allSettled([loadSite(),loadHeaderLogoWidth()])');assert.ok(bind>=0);assert.ok(wait>=0);assert.ok(bind<wait);assert.match(enhanced,/const quote=\$\('#quoteForm'\);if\(quote\)quote\.addEventListener\('submit',sendEnquiry\);/);});
+test('homepage binds navigation before awaiting remote content',()=>{const js=read('public/assets/app-base.js');const enhanced=read('public/assets/app-enhancements.js');const bind=js.lastIndexOf("mountLanguageSwitch($('.nav-actions'),{prepend:true});initI18n();");const wait=js.lastIndexOf('await Promise.allSettled([loadSite(),loadHeaderLogoWidth()])');assert.ok(bind>=0);assert.ok(wait>=0);assert.ok(bind<wait);});
+
+test('contact form handler does not depend on the CDN database client',()=>{const form=read('public/assets/contact-form.js');assert.doesNotMatch(form,/pricing\.js|backend\.js|esm\.sh/);assert.match(form,/document\.addEventListener\('submit',sendEnquiry\);/);for(const path of ['public/index.html','public/en/index.html']){assert.match(read(path),/<form class="contact-form" id="quoteForm" method="post">/);assert.match(read(path),/\/assets\/contact-form\.js\?v=/);}});
 
 
 test('shared mobile navigation is local and loaded before page controllers',()=>{
@@ -310,7 +312,7 @@ test('PostHog runtime is privacy-minimized and non-authoritative',()=>{
 });
 
 test('enquiry success requires the admin notification email',()=>{
-  const enhanced=read('public/assets/app-enhancements.js');
+  const enhanced=read('public/assets/contact-form.js');
   const calc=calculatorJs();
   for(const src of [enhanced,calc]){
     assert.match(src,/admin_enquiry/);
@@ -321,7 +323,7 @@ test('enquiry success requires the admin notification email',()=>{
 
 test('custom analytics events carry only allowlisted non-PII context',()=>{
   const analytics=read('public/assets/posthog.js');
-  const enhanced=read('public/assets/app-enhancements.js');
+  const enhanced=read('public/assets/contact-form.js');
   const calc=calculatorJs();
   for(const event of ['enquiry_submitted','estimate_pdf_downloaded','estimate_print_started','estimate_request_opened']){
     assert.match(analytics,new RegExp(event));
