@@ -1,4 +1,4 @@
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { getLanguage } from './site-i18n.js';
 
 const $=(s,p=document)=>p.querySelector(s);
@@ -43,7 +43,7 @@ function renderAboutAccordion(){
 }
 
 async function loadAboutAccordion(){
-  const {data,error}=await supabase.from('frankiflow_site_settings').select('about_sections').eq('id',1).maybeSingle();
+  const {data,error}=await db.from('frankiflow_site_settings').select('about_sections').eq('id',1).maybeSingle();
   if(!error&&Array.isArray(data?.about_sections))aboutSections=data.about_sections;
   renderAboutAccordion();
 }

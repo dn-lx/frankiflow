@@ -55,7 +55,7 @@ The production APK/release workflow remains a post-merge production action and m
 
 Use Codex Security when available for changes involving:
 
-- Supabase RLS or authorization;
+- database RLS or authorization;
 - authentication/session handling;
 - tenant isolation;
 - payments or payment state;

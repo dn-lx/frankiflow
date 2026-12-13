@@ -1,6 +1,6 @@
 import { onReturn } from './on-return.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { getLanguage, initI18n, mountLanguageSwitch, translateDom } from './site-i18n.js';
 import { loadHeaderLogoWidth } from './header-logo-settings.js?v=20261006-logo-checkbox-v2';
 
@@ -53,8 +53,8 @@ function applyPromotionBindings(root=document){
 
 async function loadSite(){
   const [siteResult,promoResult]=await Promise.all([
-    supabase.from('frankiflow_site_settings').select('*').eq('id',1).maybeSingle(),
-    supabase.from('pricing_config').select('value').eq('key','promotion_settings').eq('is_public',true).maybeSingle()
+    db.from('frankiflow_site_settings').select('*').eq('id',1).maybeSingle(),
+    db.from('pricing_config').select('value').eq('key','promotion_settings').eq('is_public',true).maybeSingle()
   ]);
   const data=siteResult?.data;
   if(!promoResult?.error&&promoResult?.data?.value)promotionSettings=normalizePromotion(promoResult.data.value);
@@ -68,7 +68,7 @@ async function loadSite(){
   $$('[data-mail]').forEach(el=>{el.href=`mailto:${siteSettings.email}`;const strong=el.querySelector('strong');if(strong)strong.textContent=siteSettings.email;else el.textContent=siteSettings.email});
   $$('[data-phone]').forEach(el=>{el.href=`tel:${siteSettings.phone.replace(/\s/g,'')}`;const strong=el.querySelector('strong');if(strong)strong.textContent=siteSettings.phone;else el.textContent=siteSettings.phone});
   $$('[data-whatsapp]').forEach(el=>{el.href=siteSettings.whatsapp_url||FRANKIFLOW_CONFIG.defaultWhatsApp});
-  if(siteSettings.hero_image_path){const {data:urlData}=supabase.storage.from(FRANKIFLOW_CONFIG.mediaBucket).getPublicUrl(siteSettings.hero_image_path);const hero=$('.hero-photo');if(hero){hero.style.backgroundImage=`linear-gradient(135deg,rgba(8,29,45,.12),rgba(8,29,45,.02)),url("${urlData.publicUrl}")`;hero.classList.add('has-image')}}
+  if(siteSettings.hero_image_path){const {data:urlData}=db.storage.from(FRANKIFLOW_CONFIG.mediaBucket).getPublicUrl(siteSettings.hero_image_path);const hero=$('.hero-photo');if(hero){hero.style.backgroundImage=`linear-gradient(135deg,rgba(8,29,45,.12),rgba(8,29,45,.02)),url("${urlData.publicUrl}")`;hero.classList.add('has-image')}}
 }
 
 

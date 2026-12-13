@@ -295,7 +295,8 @@ test('PostHog runtime is privacy-minimized and non-authoritative',()=>{
   const analytics=read('public/assets/posthog.js');
   const netlify=read('netlify.toml');
   const privacy=read('public/datenschutz/index.html');
-  assert.match(analytics,/frankiflow-analytics/);
+  assert.match(analytics,/\/api\/analytics/);
+  assert.doesNotMatch(analytics,/supabase/);
   assert.match(analytics,/crypto\.randomUUID\(\)/);
   assert.match(analytics,/customEvents=new Map/);
   assert.match(analytics,/event==='\$pageview'/);

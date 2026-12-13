@@ -1,4 +1,4 @@
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { getLanguage, tr } from './site-i18n.js';
 
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
@@ -111,7 +111,7 @@ function addFaqV2(){const host=$('#faqAdminItemsV2');if(!host)return;$('.ff-cms-
 
 async function loadCmsV2(){
   const fields='section_visibility,about_eyebrow,about_title,about_eyebrow_en,about_title_en,about_sections,faq_eyebrow,faq_title,faq_intro,faq_eyebrow_en,faq_title_en,faq_intro_en,faq_items';
-  const {data,error}=await supabase.from('frankiflow_site_settings').select(fields).eq('id',1).maybeSingle();
+  const {data,error}=await db.from('frankiflow_site_settings').select(fields).eq('id',1).maybeSingle();
   if(error){$('#cmsV2State').textContent=`${tr('Fehler','Error')}: ${error.message}`;return}
   cmsData=data||{};renderVisibility();renderAbout();renderFaq();
 }
@@ -121,7 +121,7 @@ function collectFaqItems(){return $$('[data-faq-item]').map(el=>({question_de:$(
 function setState(message,isError=false){const state=$('#cmsV2State');if(!state)return;state.textContent=message;state.classList.toggle('error-text',isError)}
 
 async function saveCmsV2(){
-  const {data:{session}}=await supabase.auth.getSession();if(!session){setState(tr('Bitte erneut anmelden.','Please Sign In Again.'),true);return}
+  const {data:{session}}=await db.auth.getSession();if(!session){setState(tr('Bitte erneut anmelden.','Please Sign In Again.'),true);return}
   const aboutSections=collectAboutSections(),faqItems=collectFaqItems();
   if(aboutSections.some(s=>!s.heading_de||!s.heading_en||!s.body_de||!s.body_en)){setState(tr('Bitte füllen Sie jeden Über-uns-Abschnitt auf Deutsch und Englisch vollständig aus.','Please complete every About Us section in both German and English.'),true);activateTab('about');return}
   if(faqItems.some(x=>!x.question_de||!x.answer_de||!x.question_en||!x.answer_en)){setState(tr('Jeder FAQ-Eintrag benötigt Frage und Antwort auf Deutsch und Englisch.','Every FAQ item needs a question and answer in both German and English.'),true);activateTab('faq');return}
@@ -129,7 +129,7 @@ async function saveCmsV2(){
   const payload={section_visibility:{},about_sections:aboutSections,faq_items:faqItems,updated_at:new Date().toISOString(),updated_by:session.user.id};
   $$('[data-section-visible]').forEach(el=>payload.section_visibility[el.dataset.sectionVisible]=el.checked);
   $$('[data-cms-field]').forEach(el=>payload[el.dataset.cmsField]=el.value.trim());
-  const {error}=await supabase.from('frankiflow_site_settings').update(payload).eq('id',1);
+  const {error}=await db.from('frankiflow_site_settings').update(payload).eq('id',1);
   if(error){setState(`${tr('Fehler','Error')}: ${error.message}`,true);return}
   cmsData={...cmsData,...payload};setState(tr('Gespeichert ✓','Saved ✓'));setTimeout(()=>setState(tr('Bereit','Ready')),2200);
 }

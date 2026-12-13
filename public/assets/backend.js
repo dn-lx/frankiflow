@@ -1,4 +1,4 @@
-// One Neon client for the whole site, shaped like the Supabase client the pages already use.
+// One Neon client for the whole site, in the query style the pages already use.
 import { createClient, SupabaseAuthAdapter } from 'https://esm.sh/@neondatabase/neon-js@0.9.0-beta?bundle';
 import { FRANKIFLOW_CONFIG } from './config.js';
 
@@ -28,7 +28,7 @@ const media={
   }
 };
 
-export const supabase={
+export const db={
   auth:neon.auth,
   from:table=>neon.from(table),
   rpc:(name,args)=>neon.rpc(name,args),

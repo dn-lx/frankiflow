@@ -6,7 +6,7 @@ Production source for **FrankiFlow Gebäudereinigung & Objektbetreuung**.
 
 - Production: https://frankiflow.de
 - Frontend: static files in `public/`
-- Backend/data: Supabase
+- Backend/data: Neon (database, sign-in) and Netlify functions
 - Main public Calculator: `/calculator/`
 - Admin: `/admin/`
 
@@ -20,9 +20,9 @@ FrankiFlow does **not** use Stripe Checkout, an integrated payment system, or Ne
 
 ## Runtime architecture
 
-The website frontend is static. Browser-safe Supabase configuration lives in the public frontend and is used for database reads/writes permitted by Supabase RLS, authentication, storage, and existing Supabase Edge Functions where required.
+The website frontend is static. It reads and writes through the Neon Data API, protected by row-level security. Email, image upload and page statistics run as Netlify functions.
 
-Service-page hero photos are loaded directly from the public Supabase gallery. Quotation PDF output uses the browser print flow, where users can print or choose **Save as PDF**. No server-side PDF function is required.
+Service-page hero photos come from the website gallery. Quotation PDF output uses the browser print flow, where users can print or choose **Save as PDF**.
 
 ## Production deployment rule
 

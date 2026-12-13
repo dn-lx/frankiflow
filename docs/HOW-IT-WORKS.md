@@ -57,7 +57,7 @@ flowchart LR
 
   Resend["Resend: sends email"]
   ESM["esm.sh: delivers two code libraries"]
-  Stats["Supabase function: page statistics only"]
+  Stats["Netlify function: page statistics"]
 
   Static -->|"sends pages"| Pages
   Pages -->|"login and visitor token"| AuthFn
@@ -79,9 +79,8 @@ In words:
 - **Netlify** sends the pages to the browser. It also runs three small server programs, called **functions**.
 - The browser talks to the **Neon Data API** to read prices and texts, and to save enquiries.
 - The **database itself decides who may see what**. This is called row level security. The rules are in `neon/access.sql`.
-- The app **moved from Supabase to Neon**. One thing is still on Supabase: the page statistics (`posthog.js`).
+- The app **moved from Supabase to Neon** and Netlify functions. Nothing calls Supabase any more.
 
-> **Confusing name, important:** the code has a variable called `supabase`. It is really the **Neon** client. It is made in `public/assets/backend.js` and was given the old name so the rest of the code did not have to change.
 
 ### The three functions
 
@@ -153,7 +152,7 @@ Other important files in the top folder:
 | `netlify.toml` | Netlify settings: build command, redirects, security rules. |
 | `package.json` | List of commands (`npm test` and so on) and libraries. |
 | `AGENTS.md` | The rules every AI agent must read first. |
-| `README.md`, `DEPLOYMENT.md` | Older notes. Parts are out of date (they still say Supabase and "no functions"). |
+| `README.md`, `DEPLOYMENT.md` | Short setup and release notes. |
 
 ## 4. How pages load their files
 
@@ -594,7 +593,7 @@ All paths start in the project folder.
 | `admin-cms-v2.js` | Editor for section visibility, About Us and FAQ. |
 | `admin-unified-ui.js` | Rearranges admin panels so they look the same. |
 | `config.js` | Basic settings: phone, email, favicon. The database address is filled in at build time. |
-| `backend.js` | Creates the Neon connection (named `supabase`). Also photos and function calls. |
+| `backend.js` | Creates the Neon connection (named `db`). Also photos and function calls. |
 | `pricing.js` | Passes the connection on to other files. Its price functions are only used by an unused file. |
 | `public-rest.js` | Small read-only database access, so simple pages load faster. |
 | `retry-read.js` | Asks the database again if the answer is empty. |
@@ -607,7 +606,7 @@ All paths start in the project folder.
 | `legal-page.js` | Language switch for the privacy page. |
 | `en-lang.js` | Remembers that the visitor chose English. |
 | `preisrechner-redirect.js` | Sends the old `/preisrechner/` address to `/calculator/`. |
-| `posthog.js` | Anonymous page statistics. Sends to a Supabase function despite its name. |
+| `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which forwards to PostHog. |
 
 ### CSS
 
@@ -669,14 +668,9 @@ flowchart LR
 
 | Thing | What to know |
 | --- | --- |
-| The name `supabase` in code | It is the Neon connection. |
-| Words "Supabase" in admin screen texts and error messages | Old wording. |
 | `next-preview/` | A trial rebuild with Next.js (a framework). Netlify does not publish it. |
 | `migrations/` | Written for Supabase. History, not the current setup. |
-| `posthog.js` | The one part still using Supabase. |
-| `README.md` | Says the backend is Supabase and there are no functions. Out of date. |
 | `neon/README.md`, last section | Says to point two files at another database. Those files now read Netlify variables. |
-| `AGENTS.md` | Still says "keep the Supabase boundary". |
 | `github/` (without the dot) | A stray folder. GitHub only reads `.github/`. |
 | `preisrechner/` | Old address, only forwards. |
 | Payment emails in the email function | The website pages never ask for them, and there is no payment screen in this code. |

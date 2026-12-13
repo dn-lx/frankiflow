@@ -1,4 +1,4 @@
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { tr } from './site-i18n.js';
 import { effectiveHeaderHeight, normalizeHeaderHeight, normalizeHeaderLogoWidth } from './header-logo-settings.js';
 
@@ -50,7 +50,7 @@ function previewChange(widthValue,heightValue){
 }
 
 async function loadHeaderSettings(){
-  const {data,error}=await supabase.from('frankiflow_site_settings').select('header_logo_width_px,header_height_px').eq('id',1).maybeSingle();
+  const {data,error}=await db.from('frankiflow_site_settings').select('header_logo_width_px,header_height_px').eq('id',1).maybeSingle();
   if(error){setState(tr('Header-Einstellungen konnten nicht geladen werden.','Could Not Load Header Settings.'),true);return}
   syncHeaderControls(data?.header_logo_width_px??90,data?.header_height_px??100);
 }
@@ -59,9 +59,9 @@ async function saveHeaderSettings(){
   const values=currentValues();
   const synced=syncHeaderControls(values.width,values.height);
   setState(tr('Wird gespeichert …','Saving …'));
-  const {data:{session}}=await supabase.auth.getSession();
+  const {data:{session}}=await db.auth.getSession();
   if(!session){setState(tr('Bitte erneut anmelden.','Please Sign In Again.'),true);return false}
-  const {error}=await supabase.from('frankiflow_site_settings').update({
+  const {error}=await db.from('frankiflow_site_settings').update({
     header_logo_width_px:synced.width,
     header_height_px:synced.height,
     updated_at:new Date().toISOString(),

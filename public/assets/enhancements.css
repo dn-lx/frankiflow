@@ -23,7 +23,7 @@ input[type="file"]::file-selector-button:hover{background:#061a2a;transform:tran
 
 .ff-photo-help{margin:0 0 14px;padding:12px 14px;border-radius:13px;background:var(--aqua);border:1px solid #ccefeb;color:#436371;font-size:13px}
 
-/* Service-page photography is loaded directly from the public Supabase gallery by service-page-photo.js. */
+/* Service-page photography is loaded directly from the public gallery by service-page-photo.js. */
 .seo-page-hero{background-color:#071d2c;background-image:linear-gradient(110deg,rgba(7,29,44,.96),rgba(10,73,78,.82));background-position:center;background-size:cover;background-repeat:no-repeat}
 .seo-page-hero h1,.seo-page-hero .lead,.seo-page-hero .eyebrow{color:#fff}.seo-page-hero .eyebrow:before{background:#7ee0da}.seo-page-hero .btn-ghost{background:rgba(255,255,255,.96)}
 

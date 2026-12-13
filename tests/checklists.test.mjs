@@ -36,7 +36,7 @@ test('empty, null or non-array rows restore the fallback checklists',()=>{
   assert.equal(localizeChecklistSections('buero')[0].title,'Büroräume');
 });
 
-test('Supabase rows override one service and fill missing English text from German',()=>{
+test('Database rows override one service and fill missing English text from German',()=>{
   reset();
   applyChecklistRows([{service_key:'buero',sections:[
     {title_de:'Eigene Zone',title_en:'',items:[{de:'Staub wischen',en:''},{de:'Boden wischen'}]},

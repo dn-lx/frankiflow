@@ -1,5 +1,5 @@
-// Page statistics still run on Supabase; no database content is involved.
-const endpoint='https://bdeajozhylypiidrldka.supabase.co/functions/v1/frankiflow-analytics';
+// Page statistics go to our own Netlify function, which forwards them to PostHog.
+const endpoint='/api/analytics';
 const distinctId=crypto.randomUUID();
 const customEvents=new Map([
   ['enquiry_submitted',new Set(['source','service_key','language'])],

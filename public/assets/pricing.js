@@ -1,5 +1,5 @@
 import { FRANKIFLOW_CONFIG } from './config.js';
-import { supabase } from './backend.js';
+import { db } from './backend.js';
 
 
 
@@ -15,7 +15,7 @@ export const FALLBACK_PRICING = {
 };
 
 export async function loadPricing(){
-  const {data,error}=await supabase.from('pricing_config').select('key,value').eq('is_public',true);
+  const {data,error}=await db.from('pricing_config').select('key,value').eq('is_public',true);
   if(error||!data?.length) return structuredClone(FALLBACK_PRICING);
   const cfg=structuredClone(FALLBACK_PRICING);
   for(const row of data) cfg[row.key]=row.value;
@@ -45,4 +45,4 @@ export function calculateEstimate(cfg,input){
   return {visitPrice,monthly,firstMonth,reductionPct:reduction*100,firstMonthDiscountPct:firstMonthDiscount*100,vatRatePct:vatRate*100};
 }
 
-export {supabase};
+export {db};

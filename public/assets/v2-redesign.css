@@ -1,5 +1,5 @@
 /* FrankiFlow V2 visual layer — presentation only.
-   Loaded after the existing site styles. No pricing, enquiry, Supabase or print logic lives here. */
+   Loaded after the existing site styles. No pricing, enquiry, database or print logic lives here. */
 
 :root{
   --v2-navy:#071d2f;

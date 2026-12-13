@@ -37,7 +37,7 @@ let cfg=clone(FALLBACK);
 let isAdmin=false;
 
 // The database client comes from a CDN. Only admin mode needs it, so a visitor's page never waits for it.
-const adminClient=async()=>(await import('./backend.js')).supabase;
+const adminClient=async()=>(await import('./backend.js')).db;
 const readRows=(table,query)=>publicSelect(table,query).then(r=>r.ok?r.json():[]);
 const sendMail=body=>fetch('/.netlify/functions/frankiflow-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(`Email request failed (${r.status})`)});
 
@@ -167,7 +167,7 @@ async function submitServiceRequest(){
 }
 
 async function callAdmin(name){const {data,error}=await (await adminClient()).rpc(name);if(error)throw error;return data;}
-async function detectAdmin(){if(!new URLSearchParams(location.search).has('admin'))return;const supabase=await adminClient();const {data:{session}}=await supabase.auth.getSession();if(!session)return;const {data}=await supabase.from('pricing_admin_users').select('role,active').eq('user_id',session.user.id).eq('active',true).maybeSingle();if(data?.role==='admin'){isAdmin=true;$('#printInvoice')?.classList.remove('hidden');$('#serviceDateWrap')?.classList.remove('hidden');}}
+async function detectAdmin(){if(!new URLSearchParams(location.search).has('admin'))return;const db=await adminClient();const {data:{session}}=await db.auth.getSession();if(!session)return;const {data}=await db.from('pricing_admin_users').select('role,active').eq('user_id',session.user.id).eq('active',true).maybeSingle();if(data?.role==='admin'){isAdmin=true;$('#printInvoice')?.classList.remove('hidden');$('#serviceDateWrap')?.classList.remove('hidden');}}
 async function createInvoice(){if(!isAdmin)return alert(lang==='de'?'Bitte im FrankiFlow Admin anmelden.':'Please sign in through FrankiFlow admin.');if(!$('#customerName').value.trim()||!$('#customerAddress').value.trim())return alert(lang==='de'?'Bitte Name und Adresse eintragen.':'Please enter customer name and address.');const button=$('#printInvoice'),old=button.textContent;button.disabled=true;try{const billing=await callAdmin('frankiflow_private_billing');const number=await callAdmin('reserve_invoice_number');await printDoc('invoice',billing,number);}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent=old;}}
 
 function refreshPricingUi(){

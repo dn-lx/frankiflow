@@ -1,6 +1,6 @@
 import { onReturn } from './on-return.js';
 import { FRANKIFLOW_CONFIG } from './config.js';
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { getLanguage, normalizeEnglishUi, translations, tr } from './site-i18n.js';
 
 const $=(s,p=document)=>p.querySelector(s); const $$=(s,p=document)=>[...p.querySelectorAll(s)];
@@ -131,8 +131,8 @@ function replaceExactCopy(root=document){
 
 async function loadEnhancementSettings(){
   const [{data:settings},{data:rows}]=await Promise.all([
-    supabase.from('frankiflow_site_settings').select('hero_title_size_px,section_visibility,faq_items,about_eyebrow,about_title,about_body_1,about_body_2,about_eyebrow_en,about_title_en,about_body_1_en,about_body_2_en,faq_eyebrow,faq_title,faq_intro,faq_eyebrow_en,faq_title_en,faq_intro_en').eq('id',1).maybeSingle(),
-    supabase.from('frankiflow_copy').select('copy_key,text_de,text_en,sort_order').order('sort_order')
+    db.from('frankiflow_site_settings').select('hero_title_size_px,section_visibility,faq_items,about_eyebrow,about_title,about_body_1,about_body_2,about_eyebrow_en,about_title_en,about_body_1_en,about_body_2_en,faq_eyebrow,faq_title,faq_intro,faq_eyebrow_en,faq_title_en,faq_intro_en').eq('id',1).maybeSingle(),
+    db.from('frankiflow_copy').select('copy_key,text_de,text_en,sort_order').order('sort_order')
   ]);
   const size=Math.min(88,Math.max(34,Number(settings?.hero_title_size_px||64)));
   document.documentElement.style.setProperty('--ff-hero-title-size',`${size}px`);
@@ -144,9 +144,9 @@ async function loadEnhancementSettings(){
 
 async function renderHomepageGallery(){
   const wrap=$('#galleryGrid'),section=$('#gallerySection');if(!wrap||!section)return;
-  const {data,error}=await supabase.from('frankiflow_gallery').select('*').eq('active',true).eq('category','general').order('sort_order').order('created_at',{ascending:false}).limit(8);
+  const {data,error}=await db.from('frankiflow_gallery').select('*').eq('active',true).eq('category','general').order('sort_order').order('created_at',{ascending:false}).limit(8);
   if(error||!data?.length){section.classList.add('hidden');return}
-  wrap.innerHTML='';for(const item of data){const {data:url}=supabase.storage.from(FRANKIFLOW_CONFIG.mediaBucket).getPublicUrl(item.storage_path);const fig=document.createElement('figure');fig.innerHTML=`<img loading="lazy" src="${esc(url.publicUrl)}" alt="${esc(item.alt_text||item.title||'FrankiFlow Reinigung')}">${item.title?`<figcaption>${esc(item.title)}</figcaption>`:''}`;wrap.append(fig)}section.classList.remove('hidden');
+  wrap.innerHTML='';for(const item of data){const {data:url}=db.storage.from(FRANKIFLOW_CONFIG.mediaBucket).getPublicUrl(item.storage_path);const fig=document.createElement('figure');fig.innerHTML=`<img loading="lazy" src="${esc(url.publicUrl)}" alt="${esc(item.alt_text||item.title||'FrankiFlow Reinigung')}">${item.title?`<figcaption>${esc(item.title)}</figcaption>`:''}`;wrap.append(fig)}section.classList.remove('hidden');
   applySectionVisibility();
 }
 

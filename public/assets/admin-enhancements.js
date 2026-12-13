@@ -1,4 +1,4 @@
-import { supabase } from './pricing.js';
+import { db } from './pricing.js';
 import { tr } from './site-i18n.js';
 
 const $=(s,p=document)=>p.querySelector(s);
@@ -7,8 +7,8 @@ function ensureHeroSizeControl(){
   const form=$('#siteForm');if(!form||$('#heroTitleSize'))return;
   const submit=form.querySelector('button[type="submit"]');const box=document.createElement('div');box.className='ff-inline-setting';box.innerHTML=`<div class="ff-inline-setting-head"><strong>${tr('Hero-Titelgröße','Hero Title Size')}</strong><span><b id="heroTitleSizeValue">64</b> px</span></div><div class="ff-range-row"><input id="heroTitleSize" type="range" min="34" max="88" step="1" value="64"><input id="heroTitleSizeNumber" type="number" min="34" max="88" step="1" value="64"></div><div class="muted">${tr('Standard ist 64 px. Die Website begrenzt die Größe auf kleinen Bildschirmen automatisch.','Default is 64 px. The Website automatically limits the Size on small Screens.')}</div>`;submit?.before(box);
   const range=$('#heroTitleSize'),num=$('#heroTitleSizeNumber'),val=$('#heroTitleSizeValue');const sync=v=>{v=Math.min(88,Math.max(34,Number(v)||64));range.value=String(v);num.value=String(v);val.textContent=String(v)};range.oninput=()=>sync(range.value);num.oninput=()=>sync(num.value);
-  supabase.from('frankiflow_site_settings').select('hero_title_size_px').eq('id',1).maybeSingle().then(({data})=>sync(data?.hero_title_size_px||64));
-  form.addEventListener('submit',async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session)return;await supabase.from('frankiflow_site_settings').update({hero_title_size_px:Number(range.value),updated_at:new Date().toISOString(),updated_by:session.user.id}).eq('id',1)});
+  db.from('frankiflow_site_settings').select('hero_title_size_px').eq('id',1).maybeSingle().then(({data})=>sync(data?.hero_title_size_px||64));
+  form.addEventListener('submit',async()=>{const {data:{session}}=await db.auth.getSession();if(!session)return;await db.from('frankiflow_site_settings').update({hero_title_size_px:Number(range.value),updated_at:new Date().toISOString(),updated_by:session.user.id}).eq('id',1)});
 }
 
 function enhancePhotoControls(){

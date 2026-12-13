@@ -111,7 +111,7 @@
 }
 
 
-/* Persistent shell geometry — controlled by Admin/Supabase values. */
+/* Persistent shell geometry — controlled by Admin values. */
 :root{
   --ff-header-logo-width:135px;
   --ff-header-height:135px;
