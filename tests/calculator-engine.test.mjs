@@ -7,7 +7,7 @@ const cfg={
   deep_cleaning_settings:{enabled:true,surcharge_pct:34},
   equipment_settings:{enabled:true,base:5,gradient_per_sqm:.01},
   promotion_settings:{enabled:true,first_month_discount_pct:25},
-  service_settings:{services:{buero:{label:'Büroreinigung',base_1m:24,enabled:true},airbnb:{label:'Airbnb',base_1m:26,enabled:true},wohnung:{label:'Wohnung',base_1m:30,enabled:true},treppenhaus:{label:'Treppenhaus',base_1m:24,enabled:true}},gradient_per_sqm:.2304,minimum_cleaning_charge:30},
+  service_settings:{services:{buero:{label:'Büroreinigung',base_1m:24,enabled:true},airbnb:{label:'Airbnb',base_1m:26,enabled:true},treppenhaus:{label:'Treppenhaus',base_1m:24,enabled:true}},gradient_per_sqm:.2304,minimum_cleaning_charge:30},
   vat_settings:{enabled:true,rate_pct:19,customer_pays_default:false},
   window_settings:{base:5,enabled:true,minimum:35,gradient_per_sqm:3,contract_reduction_pct:{1:0,3:2,6:4,9:6,12:8,24:10}}
 };
@@ -111,7 +111,7 @@ test('all supported contract durations preserve non-negative finite prices',()=>
 });
 
 test('broad pricing matrix reconciles all visible totals to the cent',()=>{
-  const services=['buero','wohnung','airbnb','treppenhaus'];
+  const services=['buero','airbnb','treppenhaus'];
   const areas=[0,20,40,80,120,200,500];const visits=[1,2,4,8,12,20];const months=[1,3,6,9,12,24];const windowAreas=[0,5,10,20,50];
   let checked=0;
   for(const serviceKey of services)for(const area of areas)for(const n of visits)for(const m of months)for(const vat of [false,true])for(const equipment of [false,true])for(const windows of [false,true]){

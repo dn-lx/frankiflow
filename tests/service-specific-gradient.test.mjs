@@ -10,7 +10,6 @@ const cfg={
   service_settings:{
     services:{
       buero:{label:'Büroreinigung',base_1m:24,gradient_per_sqm:.17,enabled:true},
-      wohnung:{label:'Wohnungsreinigung',base_1m:30,gradient_per_sqm:.82,enabled:true},
       airbnb:{label:'Airbnb',base_1m:35,gradient_per_sqm:.88,enabled:true},
       treppenhaus:{label:'Treppenhaus',base_1m:24,gradient_per_sqm:.25,enabled:true}
     },
@@ -28,7 +27,6 @@ const state=serviceKey=>({
 
 test('live production pricing ignores service-specific gradients and uses the shared gradient',()=>{
   assert.equal(calculatePricing(cfg,state('buero')).visitTotal,42.43);
-  assert.equal(calculatePricing(cfg,state('wohnung')).visitTotal,48.43);
   assert.equal(calculatePricing(cfg,state('airbnb')).visitTotal,53.43);
   assert.equal(calculatePricing(cfg,state('treppenhaus')).visitTotal,42.43);
 });

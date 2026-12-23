@@ -1,5 +1,6 @@
 // Applies what the admin area stores (texts, contact data, visibility, photos, promotion) to the generated pages.
 import { publicSelect } from '/assets/public-rest.js';
+import { withoutRetiredText } from '/assets/retired-services.js';
 
 // Fingerprints of the admin texts this design was written from. A text replaces the design's own
 // wording only once somebody changes it in the admin area.
@@ -10,7 +11,7 @@ const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelecto
 const media=path=>'/media/'+String(path).split('/').map(encodeURIComponent).join('/');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const make=(tag,props={},...kids)=>{const el=Object.assign(document.createElement(tag),props);el.append(...kids);return el};
-const PHOTO={buero:'office',wohnung:'home',airbnb:'airbnb',treppenhaus:'staircase',grundreinigung:'deep',objektbetreuung:'property'};
+const PHOTO={buero:'office',airbnb:'airbnb',treppenhaus:'staircase',grundreinigung:'deep',objektbetreuung:'property'};
 const SECTIONS={hero:'.hero',advantages:'.nums',services:'#leistungen',about:'#about',process:'#ablauf',gallery:'#galerie',faq:'#faq',contact:'#kontakt'};
 
 const rows=(table,query)=>publicSelect(table,query).then(r=>{if(!r.ok)throw new Error(table+' '+r.status);return r.json()});
@@ -33,7 +34,7 @@ function applyTexts(s,en){
  const eyebrow=get('hero_eyebrow'),giant=$('.giant');
  if(eyebrow&&giant)giant.replaceChildren(...eyebrow.split(' ').flatMap(w=>[make('span',{},make('b',{textContent:w})),' ']));
  const faq=changed('faq_items'),qs=$('#faq .qs');
- if(faq&&qs)qs.replaceChildren(...faq.map(f=>make('details',{},make('summary',{textContent:pick(f,'question')}),make('p',{textContent:pick(f,'answer')}))));
+ if(faq&&qs)qs.replaceChildren(...faq.map(f=>make('details',{},make('summary',{textContent:pick(f,'question')}),make('p',{textContent:withoutRetiredText(pick(f,'answer'))}))));
  const about=changed('about_sections');
  if(about)$$('#about .row').forEach((row,i)=>{const a=about[i];row.hidden=!a;if(a){text($('button span',row),pick(a,'heading'));$('.rtext',row).replaceChildren(...paragraphs(pick(a,'body')))}});
 }

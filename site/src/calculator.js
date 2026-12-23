@@ -5,6 +5,7 @@ import { $, $$, lang, setLang, calc, setCalc, t, money, escapeHtml, checklistTex
 import { checklistSectionHtml, printDoc } from '/assets/calculator-print.js';
 import { downloadQuotePdf } from '/assets/calculator-pdf.js';
 import { applyChecklistRows } from '/assets/checklists.js';
+import { isRetired, withoutRetired } from '/assets/retired-services.js';
 import { publicSelect } from '/assets/public-rest.js';
 import { onReturn } from '/assets/on-return.js';
 
@@ -17,7 +18,7 @@ const FALLBACK={
  equipment_settings:{base:5,enabled:true,gradient_per_sqm:.01},
  frequency_settings:{options:[['once','Einmalig',1],['monthly','1× pro Monat',1],['biweekly','Alle 2 Wochen',2],['weekly1','1× pro Woche',4],['weekly2','2× pro Woche',8],['weekly3','3× pro Woche',12],['weekly4','4× pro Woche',16],['weekly5','5× pro Woche',20]].map(([key,label,visits_per_month])=>({key,label,visits_per_month}))},
  promotion_settings:{enabled:true,first_month_discount_pct:20},
- service_settings:{services:{buero:{label:'Büroreinigung',base_1m:20,enabled:true},wohnung:{label:'Wohnungsreinigung',base_1m:45,enabled:true},airbnb:{label:'Ferienwohnung / Airbnb',base_1m:24,enabled:true},treppenhaus:{label:'Treppenhausreinigung',base_1m:20,enabled:true}},gradient_per_sqm:.2304,minimum_cleaning_charge:30},
+ service_settings:{services:{buero:{label:'Büroreinigung',base_1m:20,enabled:true},airbnb:{label:'Ferienwohnung / Airbnb',base_1m:24,enabled:true},treppenhaus:{label:'Treppenhausreinigung',base_1m:20,enabled:true}},gradient_per_sqm:.2304,minimum_cleaning_charge:30},
  vat_settings:{enabled:true,rate_pct:19},
  window_settings:{base:5,enabled:true,minimum:35,gradient_per_sqm:3,contract_reduction_pct:REDUCTION}
 };
@@ -31,10 +32,11 @@ function loadRemote(fresh){
   if(prices.status==='fulfilled'&&prices.value?.length){
    const next=clone(FALLBACK);
    for(const row of prices.value)if(row?.key&&row.value&&typeof row.value==='object')next[row.key]=row.value;
+   next.service_settings=withoutRetired(next.service_settings);
    if(!next.window_settings.contract_reduction_pct)next.window_settings={...next.window_settings,contract_reduction_pct:next.contract_settings?.base_reduction_pct||REDUCTION};
    cfg=next;
   }else remote=undefined;
-  if(lists.status==='fulfilled'&&lists.value?.length)applyChecklistRows(lists.value);
+  if(lists.status==='fulfilled'&&lists.value?.length)applyChecklistRows(lists.value.filter(r=>!isRetired(r?.service_key)));
  })();
 }
 const freqs=()=>cfg.frequency_settings?.options?.length?cfg.frequency_settings.options:FALLBACK.frequency_settings.options;
@@ -62,8 +64,8 @@ export function teaser(l){
 }
 
 /* ---------- Preisrechner ---------- */
-const PHOTO={buero:'work',wohnung:'living',airbnb:'bed',treppenhaus:'stairwell',fenster:'glass'};
-const PRESETS={buero:[50,100,250,500,1000],wohnung:[40,60,80,100,140],airbnb:[30,45,60,80,120],treppenhaus:[40,80,120,200,300],fenster:[10,20,40,80,150]};
+const PHOTO={buero:'work',airbnb:'bed',treppenhaus:'stairwell',fenster:'glass'};
+const PRESETS={buero:[50,100,250,500,1000],airbnb:[30,45,60,80,120],treppenhaus:[40,80,120,200,300],fenster:[10,20,40,80,150]};
 // The slider is finer for small areas, where most properties are.
 const SCALE={areaSqm:[10,1500],windowSqm:[5,400]},RANGE={areaSqm:'areaRange',windowSqm:'windowRange'};
 const toArea=(id,pos)=>{const [a,b]=SCALE[id],v=a+(pos/1000)**2*(b-a),step=v<100?5:v<500?10:50;return Math.round(v/step)*step};

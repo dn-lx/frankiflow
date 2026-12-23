@@ -24,7 +24,6 @@ export const translations={
   'Jetzt berechnen':'Calculate now',
   'Büro & Gewerbe':'Office & commercial',
   'regelmäßig & planbar':'regular & predictable',
-  'Privathaushalt':'Private home',
   'zuverlässig & flexibel':'reliable & flexible',
   'Airbnb & Objekte':'Airbnb & properties',
   'Turnover & Betreuung':'Turnover & property care',
@@ -49,8 +48,6 @@ export const translations={
   'regelmäßig':'regular',
   'Gewerbe':'commercial',
   'Checkliste':'checklist',
-  'Wohnungsreinigung':'Home cleaning',
-  'Gründliche Unterhaltsreinigung für Wohnungen und private Haushalte mit flexibler Einsatzplanung.':'Thorough maintenance cleaning for apartments and private homes with flexible scheduling.',
   'Airbnb & Ferienwohnungen':'Airbnb & holiday rentals',
   'Turnover-Reinigung, Qualitätskontrolle und auf Wunsch Objektbetreuung zwischen Ihren Gästen.':'Turnover cleaning, quality checks and optional property care between guests.',
   'Treppenhausreinigung':'Stairwell cleaning',
@@ -156,7 +153,6 @@ export const translations={
   'Kategorie':'Category',
   'Allgemein':'General',
   'Büro':'Office',
-  'Wohnung':'Home',
   'Treppenhaus':'Stairwell',
   'Alternativtext':'Alt text',
   'Nach Upload als Hero-Bild verwenden':'Use as hero image after upload',
@@ -269,7 +265,7 @@ Object.assign(translations,{
 const placeholders={'Ihr Name':'Your name','name@beispiel.de':'name@example.com','optional':'optional','z. B. Fläche, gewünschte Tage, Häufigkeit und Besonderheiten …':'e.g. area, preferred days, frequency and special requirements …','Straße Hausnummer':'Street and number','Beschreibung für Barrierefreiheit und SEO':'Description for accessibility and SEO','z. B. Büroreinigung September – vereinbarte Leistung':'e.g. office cleaning September – agreed service'};
 const aria={'FrankiFlow Startseite':'FrankiFlow homepage','Hauptnavigation':'Main navigation','Menü öffnen':'Open menu','FrankiFlow Serviceübersicht':'FrankiFlow service overview','FrankiFlow Vorteile':'FrankiFlow benefits','Sprache':'Language'};
 const meta={
- home:{deTitle:'FrankiFlow | Gebäudereinigung & Objektbetreuung Frankfurt',enTitle:'FrankiFlow | Cleaning & Property Care Frankfurt',deDesc:'Moderne Gebäudereinigung, Büroreinigung, Wohnungsreinigung, Airbnb-Reinigung und Objektbetreuung in Frankfurt am Main & Umgebung. Preis online berechnen und unverbindlich anfragen.',enDesc:'Professional office, home, Airbnb and stairwell cleaning plus property care in Frankfurt am Main and surrounding areas. Calculate your price online and request a non-binding quote.'},
+ home:{deTitle:'FrankiFlow | Gebäudereinigung & Objektbetreuung Frankfurt',enTitle:'FrankiFlow | Cleaning & Property Care Frankfurt',deDesc:'Moderne Gebäudereinigung, Büroreinigung, Airbnb-Reinigung und Objektbetreuung in Frankfurt am Main & Umgebung. Preis online berechnen und unverbindlich anfragen.',enDesc:'Professional office, home, Airbnb and stairwell cleaning plus property care in Frankfurt am Main and surrounding areas. Calculate your price online and request a non-binding quote.'},
  admin:{deTitle:'FrankiFlow Admin',enTitle:'FrankiFlow Admin'},
  impressum:{deTitle:'Impressum | FrankiFlow',enTitle:'Legal Notice | FrankiFlow'},
  datenschutz:{deTitle:'Datenschutz | FrankiFlow',enTitle:'Privacy Policy | FrankiFlow'}
@@ -282,7 +278,6 @@ Object.assign(translations,{
   'Wir betreuen private und gewerbliche Objekte in Frankfurt am Main und nach Absprache im Rhein-Main-Gebiet. Kurze Kommunikation, transparente Preisorientierung und ein fester Ansprechpartner stehen im Mittelpunkt.':'We support private and commercial properties in Frankfurt am Main and, by arrangement, across the Rhine-Main area. Direct communication, transparent pricing guidance and a dedicated contact person are central to our service.',
   'Besonders häufig unterstützen wir Büros, Wohnungen, Treppenhäuser sowie Airbnb- und Ferienunterkünfte. Für wiederkehrende Aufträge stimmen wir Leistungsumfang, Häufigkeit und Reinigungsnachweis klar mit Ihnen ab.':'We regularly support offices, homes, stairwells and Airbnb or holiday rentals. For recurring work, we clearly agree the scope, frequency and service records with you.',
   'Reinigung in Frankfurt anfragen':'Request cleaning in Frankfurt',
-  'Wohnungen & Privathaushalte':'Homes & private households',
   'Treppenhäuser & Gemeinschaftsflächen':'Stairwells & common areas',
   'Häufige Fragen':'Frequently asked questions',
   'Gebäudereinigung in Frankfurt:':'Cleaning in Frankfurt:',
@@ -291,7 +286,7 @@ Object.assign(translations,{
   'Was kostet eine Reinigung in Frankfurt?':'How much does cleaning cost in Frankfurt?',
   'Der Preis hängt von Leistung, Fläche, Häufigkeit, Laufzeit und Zusatzleistungen ab. Für eine schnelle Orientierung können Sie unseren Preisrechner nutzen; ein verbindliches Angebot folgt nach Abstimmung des Leistungsumfangs.':'The price depends on the service, area, frequency, contract term and any extras. Use our calculator for a quick estimate; a binding quote follows after the scope has been agreed.',
   'Welche Reinigungsleistungen bietet FrankiFlow an?':'Which cleaning services does FrankiFlow offer?',
-  'Unter anderem Büroreinigung, Wohnungsreinigung, Airbnb- und Ferienwohnungsreinigung, Treppenhausreinigung, Grund- und Endreinigung sowie Objektbetreuung.':'Services include office cleaning, home cleaning, Airbnb and holiday-rental cleaning, stairwell cleaning, deep/end-of-tenancy cleaning and property care.',
+  'Unter anderem Büroreinigung, Airbnb- und Ferienwohnungsreinigung, Treppenhausreinigung, Grund- und Endreinigung sowie Objektbetreuung.':'Services include office cleaning, Airbnb and holiday-rental cleaning, stairwell cleaning, deep/end-of-tenancy cleaning and property care.',
   'Kann die Büroreinigung außerhalb der Arbeitszeiten stattfinden?':'Can office cleaning take place outside working hours?',
   'Ja. Einsatzzeiten werden individuell abgestimmt, damit die Reinigung möglichst gut zu Ihrem Betriebsablauf passt.':'Yes. Cleaning times are agreed individually to fit your business operations as well as possible.',
   'Können Reinigungsmittel und Equipment gestellt werden?':'Can cleaning supplies and equipment be provided?',

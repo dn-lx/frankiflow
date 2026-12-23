@@ -1,20 +1,22 @@
 // Show/Hide button for every password field on the page.
+import { tr } from './site-i18n-base.js';
+
 for(const input of document.querySelectorAll('input[type=password]')){
   const button=document.createElement('button');
   button.type='button';
   button.className='password-toggle';
-  const render=shown=>{
-    button.textContent=shown?'Verbergen':'Anzeigen';
+  const render=()=>{
+    const shown=input.type==='text';
+    button.textContent=shown?tr('Verbergen','Hide'):tr('Anzeigen','Show');
     button.setAttribute('aria-pressed',String(shown));
-    button.setAttribute('aria-label',shown?'Passwort verbergen':'Passwort anzeigen');
+    button.setAttribute('aria-label',shown?tr('Passwort verbergen','Hide password'):tr('Passwort anzeigen','Show password'));
   };
-  render(false);
-  button.addEventListener('click',()=>{const shown=input.type==='password';input.type=shown?'text':'password';render(shown)});
-  input.form?.addEventListener('submit',()=>{input.type='password';render(false)});
+  render();
+  button.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';render()});
+  input.form?.addEventListener('submit',()=>{input.type='password';render()});
+  window.addEventListener('frankiflow:language',render);
   const wrap=document.createElement('div');
-  wrap.style.position='relative';
+  wrap.className='password-field';
   input.replaceWith(wrap);
   wrap.append(input,button);
-  input.style.paddingRight='110px';
-  button.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline';
 }

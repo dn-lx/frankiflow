@@ -22,26 +22,6 @@
   ],
   [
    {
-    "slug": "wohnungsreinigung-frankfurt",
-    "title": "Wohnungsreinigung Frankfurt | FrankiFlow",
-    "desc": "Flexible Wohnungsreinigung für private Haushalte in Frankfurt am Main. Jetzt Preis berechnen oder Angebot anfragen.",
-    "h1": "Wohnungs&shy;reinigung in Frankfurt",
-    "lead": "Flexible Wohnungsreinigung für private Haushalte in Frankfurt am Main.",
-    "body": "<p>FrankiFlow unterstützt private Haushalte mit einer klar abgestimmten Wohnungsreinigung. Welche Räume, Oberflächen und Aufgaben dazugehören, wird vorab vereinbart.</p><p>Je nach Bedarf sind einmalige oder regelmäßige Termine möglich. Reinigungsmittel und Equipment können nach Absprache von FrankiFlow gestellt werden.</p><p>Für eine Preisorientierung können Sie Fläche und Häufigkeit direkt im Preisrechner eingeben.</p><h2>Warum FrankiFlow?</h2><p>Direkter Ansprechpartner, klare Leistungsabsprachen und flexible Einsatzplanung für Frankfurt am Main.</p>",
-    "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"Service\", \"name\": \"Wohnungsreinigung Frankfurt\", \"serviceType\": \"Wohnungsreinigung, home cleaning\", \"provider\": {\"@type\": \"CleaningService\", \"name\": \"FrankiFlow Gebäudereinigung & Objektbetreuung\", \"url\": \"https://frankiflow.de/\", \"telephone\": \"+49 176 62493041\", \"email\": \"info@frankiflow.de\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Frankfurt am Main\"}, \"url\": \"https://frankiflow.de/wohnungsreinigung-frankfurt/\"}"
-   },
-   {
-    "slug": "en/home-cleaning-frankfurt",
-    "title": "Home Cleaning Frankfurt | FrankiFlow",
-    "desc": "Flexible home cleaning for private households in Frankfurt am Main. Calculate an estimate or request a quote.",
-    "h1": "Home cleaning in Frankfurt",
-    "lead": "Flexible home cleaning for private households in Frankfurt am Main.",
-    "body": "<p>FrankiFlow supports private households with clearly agreed home-cleaning services. Rooms, surfaces and tasks are defined before the first appointment.</p><p>One-off or recurring appointments are possible depending on your needs. Cleaning supplies and equipment can be provided by FrankiFlow by arrangement.</p><p>For an initial price estimate, enter the area and frequency directly in the calculator.</p><h2>Why FrankiFlow?</h2><p>Direct contact, clear service agreements and flexible scheduling for Frankfurt am Main.</p>",
-    "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"Service\", \"name\": \"Home Cleaning Frankfurt\", \"serviceType\": \"Wohnungsreinigung, home cleaning\", \"provider\": {\"@type\": \"CleaningService\", \"name\": \"FrankiFlow Gebäudereinigung & Objektbetreuung\", \"url\": \"https://frankiflow.de/\", \"telephone\": \"+49 176 62493041\", \"email\": \"info@frankiflow.de\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Frankfurt am Main\"}, \"url\": \"https://frankiflow.de/en/home-cleaning-frankfurt/\"}"
-   }
-  ],
-  [
-   {
     "slug": "airbnb-reinigung-frankfurt",
     "title": "Airbnb Reinigung Frankfurt | FrankiFlow",
     "desc": "Turnover-Reinigung und Objektbetreuung für Airbnb- und Ferienunterkünfte in Frankfurt. Jetzt Preis berechnen oder Angebot anfragen.",

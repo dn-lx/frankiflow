@@ -99,7 +99,7 @@ test('window cleaning is a per-visit add-on in the engine',()=>{
 
 test('checklist uses database data with a built-in fallback',()=>{
   const checklists=read('public/assets/checklists.js');
-  for(const key of ['buero','wohnung','airbnb','treppenhaus','deep','windows'])assert.match(checklists,new RegExp('\\b'+key+':'));
+  for(const key of ['buero','airbnb','treppenhaus','deep','windows'])assert.match(checklists,new RegExp('\\b'+key+':'));
   assert.match(calculatorJs(),/checklists\.js/);
 });
 

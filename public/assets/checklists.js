@@ -44,42 +44,6 @@ export const CHECKLISTS = {
       ['Flure kontrollieren','Check corridors']
     ]}
   ],
-  wohnung: [
-    {title:['Wohn- & Schlafbereiche','Living & sleeping areas'],items:[
-      ['Freie Oberflächen reinigen und entstauben','Clean and dust free surfaces'],
-      ['Tische und erreichbare Ablagen reinigen','Clean tables and accessible shelves'],
-      ['Türgriffe und Lichtschalter reinigen','Clean door handles and light switches'],
-      ['Fensterbänke reinigen','Clean window sills'],
-      ['Sichtbare Flecken entfernen','Remove visible marks and stains'],
-      ['Böden saugen','Vacuum floors'],
-      ['Geeignete Böden feucht wischen','Mop suitable floors']
-    ]},
-    {title:['Küche','Kitchen'],items:[
-      ['Arbeitsflächen reinigen','Clean work surfaces'],
-      ['Spüle und Wasserhähne reinigen','Clean sink and taps'],
-      ['Tisch und freie Flächen abwischen','Wipe table and free surfaces'],
-      ['Sichtbare Flecken auf Schrankfronten entfernen','Remove visible marks from cupboard fronts'],
-      ['Außenseiten erreichbarer Küchengeräte abwischen','Wipe accessible appliance exteriors'],
-      ['Müll leeren','Empty waste bins'],
-      ['Boden reinigen','Clean floor']
-    ]},
-    {title:['Bad & Toilette','Bathroom & toilet'],items:[
-      ['Toilette und Toilettensitz reinigen und desinfizieren','Clean and disinfect toilet and toilet seat'],
-      ['Waschbecken und Armaturen reinigen','Clean washbasin and taps'],
-      ['Spiegel reinigen','Clean mirrors'],
-      ['Dusche bzw. Badewanne oberflächlich reinigen','Clean shower or bathtub surfaces'],
-      ['Türgriffe und Kontaktflächen reinigen','Clean door handles and touch points'],
-      ['Müll leeren','Empty waste bins'],
-      ['Boden reinigen','Clean floor']
-    ]},
-    {title:['Flur & Eingangsbereich','Hallway & entrance'],items:[
-      ['Eingangsbereich reinigen','Clean entrance area'],
-      ['Freie Ablagen entstauben','Dust free shelves and surfaces'],
-      ['Türgriffe und Lichtschalter reinigen','Clean door handles and light switches'],
-      ['Fußmatten saugen bzw. reinigen','Vacuum / clean entrance mats'],
-      ['Boden saugen und/oder wischen','Vacuum and/or mop floor']
-    ]}
-  ],
   airbnb: [
     {title:['Schlaf- & Wohnbereiche','Sleeping & living areas'],items:[
       ['Freie Oberflächen reinigen und entstauben','Clean and dust free surfaces'],
