@@ -40,7 +40,8 @@ function dismissIntro(){
  if(inside)$('.mast .brand').focus({preventScroll:true});
  onScroll();
 }
-// The music is always on. Browsers only let it be heard after the visitor's first click, tap or key press.
+// The music is always on. Browsers only let it be heard after the visitor's first click, tap or key press,
+// so the opening waits for that click: animation and music then start together.
 let ctx,source,master,musicTrack,loading,wanted=false,startedAt=0,sourceOffset=0;
 const bedStart=6.3,trackLength=5212800/96000;
 function audioReady(){
@@ -74,6 +75,7 @@ function syncMusic(){
 }
 function ensureSound(e){
  if(!ctx||ctx.state==='closed'||document.hidden)return;
+ if(!curtainBox.hidden&&!activeIntro)return;
  if(e.type==='keydown'&&(e.repeat||e.metaKey||e.altKey||e.ctrlKey))return;
  if(ctx.state==='running'&&source)return;
  if(activeIntro&&entrance&&!motionPref.matches)playFrom(introTime());
@@ -103,8 +105,27 @@ function beginIntro(){
  if(reduce)tl.to('.wing',{opacity:0,duration:.15},1.26);
  else tl.to('.wing',{yPercent:i=>i===0?-51:51,ease:'power3.inOut',duration:1.42},4.18);
 }
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function soundAllowed(){
+ audioReady();if(ctx.state==='running')return true;
+ await Promise.race([ctx.resume().catch(()=>{}),pause(250)]);return ctx.state==='running';
+}
+async function openCurtain(){
+ const mine=curtainBox.firstElementChild,current=()=>!curtainBox.hidden&&curtainBox.firstElementChild===mine&&!activeIntro;
+ try{
+  if(window.AudioContext&&!await soundAllowed()&&current()){
+   const button=$('.enter',curtainBox);curtainBox.classList.add('waiting');button.hidden=false;
+   await new Promise(r=>curtainBox.onclick=r);
+   curtainBox.onclick=null;ctx.resume().catch(()=>{});
+   if(document.activeElement===button){curtainBox.tabIndex=-1;curtainBox.focus({preventScroll:true})}
+   curtainBox.classList.remove('waiting');button.remove();
+  }
+  if(window.AudioContext&&current())await Promise.race([loading,pause(3000)]);
+ }catch(e){console.warn('Music unavailable',e)}
+ if(current())beginIntro();
+}
 function displayIntro(){
- activeIntro=false;
+ activeIntro=false;curtainBox.onclick=null;curtainBox.classList.remove('waiting');
  site.inert=true;curtainBox.hidden=false;
  const wing='<div class="wing"><img src="/assets/img/stairs-1650.webp" srcset="/assets/img/stairs-900.webp 900w,/assets/img/stairs-1650.webp 1650w" sizes="100vw" alt=""></div>';
  const mark='<img src="/assets/img/gmark.png" alt="">';
@@ -114,11 +135,11 @@ function displayIntro(){
  <div class="frameSet" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="core"><div class="sigil"><img class="faint" style="opacity:1" src="/assets/img/gmark.png" alt="">${slices}<img class="flood" src="/assets/img/gmark.png" alt="">${gleam}</div>
  <img class="logotype" src="/assets/img/word.png" alt="FrankiFlow">
- <div class="progress"><output aria-live="off">0 %</output><div class="trackline"><i></i></div></div></div>
+ <div class="progress"><output aria-live="off">0 %</output><div class="trackline"><i></i></div><button class="enter" type="button" hidden>${t('Eintreten','Enter')}</button></div></div>
  <div class="scope"><span>Frankfurt am Main</span><i></i><span>${t('Nürnberg','Nuremberg')}</span></div>`;
  document.documentElement.classList.remove('will-intro');
  if(!motionPref.matches)gsap.from('#arrival .core',{opacity:.55,y:9,duration:.42,clearProps:'transform,opacity'});
- beginIntro();
+ openCurtain();
 }
 actions.intro=()=>{scrollTo(0,0);onScroll();displayIntro()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!curtainBox.hidden)dismissIntro()});

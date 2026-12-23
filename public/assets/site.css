@@ -212,6 +212,12 @@ html{scroll-behavior:auto}
  #site .mast .right{gap:0}
 }
 @media(max-width:360px){#site .mast .brand img.ffword{width:80px}#site .mast .brand img.ffmark{width:28px}#site .mast .brand{gap:4px}}
+/* The opening waits for one click, so its music can start with it */
+#arrival.waiting{cursor:pointer}#arrival:focus{outline:0}
+#arrival .progress{position:relative}#arrival.waiting output,#arrival.waiting .trackline{visibility:hidden}
+#arrival .enter{position:absolute;top:0;left:50%;translate:-50% 0;min-width:176px;min-height:50px;padding:12px 30px;border:1px solid #d5fffeb3;background:#032235;color:#f8ffff;font:600 16px manrope,sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;animation:enterIn .4s both}
+#arrival .enter[hidden]{display:none}#arrival .enter:hover,#arrival.waiting:hover .enter{background:#93fff8;color:#032235}
+@keyframes enterIn{from{opacity:0}}@media(prefers-reduced-motion:reduce){#arrival .enter{animation:none}}
 
 /* ===== Everything below the opening ===== */
 html.will-intro:before{content:"";position:fixed;inset:0;background:#032235;z-index:89}

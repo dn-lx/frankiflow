@@ -171,6 +171,25 @@ test('promotion fallback is consistent when backend is unavailable', async ({ pa
   await expect(page.locator('#promoHint')).toContainText('20%');
 });
 
+test('the opening waits for a click, then animation and music start together', async ({ page }) => {
+  test.skip(!await page.evaluate(() => 'AudioContext' in window), 'Playwright WebKit on Windows has no Web Audio');
+  await page.addInitScript(() => {
+    window.starts = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when, offset) { window.starts.push(offset); return start.call(this, when, offset); };
+  });
+  await page.goto('/', { waitUntil: 'load' });
+  const enter = page.locator('#arrival .enter');
+  await expect(enter).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(enter).toBeVisible();
+  expect(await page.evaluate(() => window.starts)).toEqual([]);
+  await enter.click();
+  await expect.poll(() => page.evaluate(() => window.starts)).toEqual([0]);
+  await expect(enter).toHaveCount(0);
+  await openingFinished(page);
+});
+
 test('music is always on and has no switch', async ({ page }) => {
   test.skip(!await page.evaluate(() => 'AudioContext' in window), 'Playwright WebKit on Windows has no Web Audio');
   await page.addInitScript(() => {
