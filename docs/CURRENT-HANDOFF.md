@@ -8,7 +8,7 @@ The repository uses a universal multi-agent workflow. `AGENTS.md` is the canonic
 
 **Open work: branch `redesign`.** It holds the complete new public website and calculator, generated from `site/` (see `docs/HOW-IT-WORKS.md`, chapter 4). The admin, the functions and the database are unchanged, except for a show/hide button in the admin password fields. It is a branch deploy for review; it is not merged into `develop`.
 
-Setup outside Git for that branch, made on 2026-12-23: Netlify deploys `redesign` as a branch, with its own values for `NEXT_PUBLIC_NEON_DATA_API_URL` and `NEON_AUTH_URL`. Both point to the Neon `develop` branch, so the site shows and changes the same data as the develop site. Neon Auth on `develop` trusts the redesign address. `DATABASE_URL` and `RESEND_API_KEY` are not set for `redesign`: enquiries are saved there, but no emails go out. Remove the branch values and the trusted address when the branch is merged.
+Setup outside Git for that branch, made on 2026-12-23: Netlify deploys `redesign` as a branch, with its own values for `NEXT_PUBLIC_NEON_DATA_API_URL`, `NEON_AUTH_URL`, `DATABASE_URL` and `RESEND_API_KEY`. The addresses belong to the Neon `develop` branch, so the site shows and changes the same data as the develop site. Neon Auth on `develop` trusts the redesign address. Enquiries sent there send real emails. Remove the branch values and the trusted address when the branch is merged.
 
 Apart from that, there is no unfinished application feature recorded in this handoff at the time this baseline was created. A new agent must still inspect Git history, open PRs/issues and CI because they may be newer than this file.
 
