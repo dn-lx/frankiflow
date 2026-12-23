@@ -56,6 +56,36 @@
   to = "/datenschutz/"
   status = 301
 
+[[redirects]]
+  from = "/company-policy"
+  to = "/company-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculator"
+  to = "/en/calculator/"
+  status = 301
+
+[[redirects]]
+  from = "/en/impressum"
+  to = "/en/impressum/"
+  status = 301
+
+[[redirects]]
+  from = "/en/datenschutz"
+  to = "/en/datenschutz/"
+  status = 301
+
+[[redirects]]
+  from = "/en/company-policy"
+  to = "/en/company-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/en"
+  to = "/en/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

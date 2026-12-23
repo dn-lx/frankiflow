@@ -9,4 +9,12 @@ async function blockExternalNetwork(page) {
   });
 }
 
-export { blockExternalNetwork };
+// The home page is inert while its opening animation plays; a visitor can only use it afterwards.
+async function openingFinished(page) {
+  await page.waitForFunction(() => {
+    const site = document.querySelector('#site');
+    return !site.inert && !document.documentElement.classList.contains('will-intro');
+  }, null, { timeout: 20_000 });
+}
+
+export { blockExternalNetwork, openingFinished };

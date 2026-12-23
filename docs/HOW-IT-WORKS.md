@@ -122,6 +122,7 @@ Branches: `develop` is for testing. `main` is the real website. Only the owner d
 flowchart TD
   Root["frankiflow"]
   Root --> Public["public: the website itself"]
+  Root --> SiteSrc["site: sources of the public pages"]
   Root --> Netlify["netlify: server functions"]
   Root --> NeonDir["neon: database access rules"]
   Root --> Mig["migrations: old SQL that created tables"]
@@ -156,51 +157,32 @@ Other important files in the top folder:
 
 ## 4. How pages load their files
 
-This is the most confusing part of the project. Here is the key idea:
+The public pages are **generated**. You edit the sources in `site/`, run `npm run site`, and the finished HTML, CSS and JavaScript land in `public/`. Commit both. Do not edit the generated files by hand: the next `npm run site` overwrites them, and `npm run check` fails when they differ from the sources.
 
-> The files are stacked in **layers**. A first file builds the basics. Later files **add to it or correct it**. If two CSS files set the same thing, the one loaded **later wins**.
+The admin area (`public/admin/`) is not generated. It is written directly in `public/`.
 
 ### 4.1 Which page loads what
 
-```mermaid
-flowchart LR
-  Home["Home page, German and English"] --> AppJS["app.js"]
-  Home --> Shell["shared-site-header.js and shared-shell-router.js"]
-  Home --> Motion["v2-motion.js"]
+| Page | JavaScript |
+| --- | --- |
+| Home, service and legal pages (German and English) | `js/pre.js`, `js/site.js` |
+| Home page, first visit | also GSAP, only for the opening animation |
+| Calculator (`/calculator/`, `/en/calculator/`) | also `js/calculator.js` |
+| Admin | `admin.js` and `password-toggle.js` |
+| `/preisrechner/` | `preisrechner-redirect.js` |
 
-  Calc["Calculator"] --> CalcJS["calculator-app-v3.js"]
-  Calc --> Island["calculator-mobile-island.js"]
-  Calc --> Shell
-  Calc --> Motion
+### 4.2 The sources in site/
 
-  Admin["Admin"] --> AdminJS["admin.js"]
-
-  Service["12 service pages"] --> Photo["service-page-photo.js"]
-  Impr["Impressum"] --> LegalJS["legal.js"]
-  Priv["Datenschutz"] --> LegalPage["legal-page.js"]
-  PR["preisrechner"] --> RedirJS["preisrechner-redirect.js"]
-  Policy["Company policy"] --> None["no JavaScript, only styles.css"]
-```
-
-The English home page also loads `en-lang.js` first. It only remembers "this visitor reads English".
-
-The page statistics file `posthog.js` is loaded by the home pages, the calculator, Impressum, Datenschutz and five German service pages. The English service pages and the property care page do not load it.
-
-### 4.2 Home page JavaScript: one starter, four layers
-
-`app.js` is only four lines. It loads these files **in this order**:
-
-```mermaid
-flowchart TD
-  App["app.js: the starter"]
-  App -->|"1"| Base["app-base.js: loads settings, contact details, prices of the discount, language switch"]
-  App -->|"2"| Enh["app-enhancements.js: managed texts, FAQ, gallery, contact form"]
-  App -->|"3, a fix layer"| Ref["homepage-refinements.js: small wording fixes on top"]
-  App -->|"4, a fix layer"| About["homepage-about-nav.js: About Us fold-out boxes and links"]
-  Base --> Enh --> Ref --> About
-```
-
-Layers 3 and 4 change things that the HTML or earlier layers already put on the screen. So if a text "jumps back" after you change it, a later layer is probably overwriting it.
+| Source | What it is |
+| --- | --- |
+| `site/build.cjs` | Builds all pages. Holds the page templates. |
+| `site/content/text.cjs` | German and English wording. |
+| `site/content/admin-baseline.json` | The admin texts at build time. A text changed later in the admin replaces the built one. |
+| `site/calculator-page.cjs` | HTML of the calculator, both languages. |
+| `site/src/site.js` | Menu, motion, music, moving between pages, contact form. |
+| `site/src/settings.js` | Applies the live admin settings: texts, contact data, FAQ, photos, visibility, discount. |
+| `site/src/calculator.js` | The calculator screen. |
+| `site/src/site.css`, `site/src/calculator.css` | The looks. |
 
 ### 4.3 Admin JavaScript: same pattern
 
@@ -218,14 +200,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  HTML["calculator/index.html"]
-  HTML --> Main["calculator-app-v3.js: the ONE main controller"]
-  HTML --> Island["calculator-mobile-island.js: floating price bubble on phones"]
+  HTML["calculator/index.html"] --> Main["js/calculator.js: the ONE controller"]
   Main --> Engine["calculator-engine.js: the price maths"]
   Main --> Lists["checklists.js: service checklists"]
-  Main --> Back["backend.js: connection to Neon"]
-  Main -.->|"only when the PDF button is pressed"| PDF["jsPDF library from esm.sh"]
-
+  Main --> Rest["public-rest.js: live prices and enquiries"]
+  Main -.->|"only for admin invoices"| Back["backend.js: full Neon client"]
+  Main -.->|"only when the PDF button is pressed"| PDF["calculator-pdf.js"]
 ```
 
 ### 4.5 Shared helper files
@@ -236,18 +216,19 @@ flowchart BT
   backend["backend.js: full Neon client"] --> config
   pricing["pricing.js: passes the client on"] --> backend
   rest["public-rest.js: light read-only access"] --> config
-  appfiles["home page files"] --> pricing
+  site["js/site.js and js/settings.js"] --> rest
   adminfiles["admin files"] --> pricing
-  calc["calculator-app-v3.js"] --> backend
-  legal["legal.js"] --> backend
-  photo["service-page-photo.js"] --> rest
+  calc["js/calculator.js"] --> rest
+  calc -.->|"admin only"| backend
   logo["header-logo-settings.js"] --> rest
   i18n["site-i18n.js: extra translations and fixes"] --> i18nbase["site-i18n-base.js: main dictionary"]
 ```
 
 An arrow means "uses".
 
-### 4.6 CSS: the stack of looks
+### 4.6 CSS
+
+The public pages use only `site.css` (and `calculator.css` for the calculator). The stack below is for the **admin**.
 
 `styles.css` is a collector. It pulls in eight other files, then adds a few rules of its own.
 
@@ -265,44 +246,9 @@ flowchart TD
   c8 --> own["9. extra rules written inside styles.css"]
 ```
 
-Which pages use which stack (top loads first, bottom wins):
+### 4.7 Moving between pages
 
-```mermaid
-flowchart LR
-  subgraph H["Home page"]
-    direction TB
-    h1["styles.css and its 8 files"] --> h2["frontend-refresh.css"] --> h3["shared-site-header.css + shell"] --> h4["v2-redesign*.css: wins"]
-  end
-  subgraph C["Calculator"]
-    direction TB
-    k1["calculator.css"] --> k2["shared-site-header.css + shell"] --> k3["frontend-refresh*.css"] --> k4["v2-redesign*.css: wins"]
-  end
-  subgraph O["Admin, service and legal pages"]
-    direction TB
-    o1["styles.css and its 8 files only"]
-  end
-```
-
-**Tip:** to change the look of the home page or calculator, check the three `v2-redesign*.css` files first. They have the last word.
-
-### 4.7 Moving between home page and calculator
-
-`shared-shell-router.js` makes switching between the home page and the calculator feel instant. It does not reload the whole page. It fetches only the middle part and swaps it in.
-
-```mermaid
-sequenceDiagram
-  actor V as Visitor
-  participant R as shared-shell-router.js
-  participant N as Netlify
-  V->>R: clicks Calculator on the home page
-  R->>N: fetch the calculator page
-  N-->>R: HTML text
-  R->>R: add missing CSS and scripts
-  R->>R: hide the old middle part, show the new one
-  R-->>V: calculator appears, header stays
-```
-
-The header and footer of these pages are not written in the HTML. `shared-site-header.js` builds them. Service pages and legal pages have their own header written directly in their HTML.
+`site.js` fetches the next page and swaps the content, so the music keeps playing and nothing flashes. Without JavaScript, or if the fetch fails, the normal link opens the page.
 
 ## 5. Where does a text on screen come from?
 
@@ -431,7 +377,7 @@ These rules are enforced **inside the database**. Hiding a button in the browser
 ```mermaid
 sequenceDiagram
   actor V as Visitor
-  participant P as calculator-app-v3.js
+  participant P as js/calculator.js
   participant D as Neon database
   participant E as calculator-engine.js
 
@@ -478,8 +424,8 @@ sequenceDiagram
 
 There are two forms that do this:
 
-- The contact form on the home page. Code: `sendEnquiry` in `app-enhancements.js`.
-- The request window in the calculator. Code: `submitServiceRequest` in `calculator-app-v3.js`. It also attaches a PDF of the quote to the owner's email.
+- The contact form on the home page. Code: `site/src/site.js`.
+- The request window in the calculator. Code: `site/src/calculator.js`. It also attaches a PDF of the quote to the owner's email.
 
 If the email fails, **the enquiry is still saved**. The admin can see it.
 
@@ -541,28 +487,28 @@ All paths start in the project folder.
 | --- | --- |
 | **Prices** on the live site | No code. Sign in at `/admin/`, prices tab. |
 | How the price is **calculated** | `public/assets/calculator-engine.js` |
-| Backup prices (used if the database is unreachable) | `FALLBACK` in `public/assets/calculator-app-v3.js` and `FALLBACK_PRICING` in `public/assets/pricing.js` |
-| Words in the calculator | `TEXT` in `public/assets/calculator-text.js` and `public/calculator/index.html` |
-| Calculator layout | `public/calculator/index.html`, `public/assets/calculator.css`, `public/assets/v2-redesign-calculator.css`, `public/assets/v2-redesign-phone.css` |
+| Backup prices (used if the database is unreachable) | `FALLBACK` in `site/src/calculator.js` |
+| Words in the calculator | `public/assets/calculator-text.js` and `site/calculator-page.cjs` |
+| Calculator layout | `site/calculator-page.cjs`, `site/src/calculator.css` |
 | The downloadable quote PDF | `downloadQuotePdf` in `public/assets/calculator-pdf.js` |
-| Home page texts | First try `/admin/`. Otherwise `public/index.html` and `public/en/index.html` |
-| English translations | `public/assets/site-i18n-base.js` and `public/assets/site-i18n.js` |
+| Home page texts | First try `/admin/`. Otherwise `site/content/text.cjs` |
+| English translations | `site/content/text.cjs` |
 | FAQ and About Us | `/admin/`, homepage editor |
-| Header menu and footer (home and calculator) | `public/assets/shared-site-header.js` |
-| Header look | `public/assets/shared-site-header.css` |
-| Colours and general look | `public/assets/v2-redesign.css` first, then `public/assets/styles-base.css` |
-| Contact form behaviour | `public/assets/app-enhancements.js` |
+| Header menu and footer | `site/build.cjs` |
+| Header look | `site/src/site.css` |
+| Colours and general look | `site/src/site.css` |
+| Contact form behaviour | `site/src/site.js` |
 | The emails that get sent | `netlify/functions/frankiflow-email.mjs` |
-| Phone number or email shown | `/admin/`. Also written in `config.js`, `shared-site-header.js` and the PDF code |
-| A service page, for example office cleaning | `public/bueroreinigung-frankfurt/index.html` and `public/en/office-cleaning-frankfurt/index.html` |
+| Phone number or email shown | `/admin/`. Also written in `config.js`, `site/content/` and the PDF code |
+| A service page, for example office cleaning | `site/content/text.cjs` |
 | Photos | `/admin/`, photos tab |
 | Checklists | `/admin/`, checklists tab. Backup copy: `public/assets/checklists.js` |
 | Admin screen | `public/admin/index.html` and `public/assets/admin-base.js` |
-| Impressum | `public/impressum/index.html`, `public/assets/legal.js` |
-| Privacy page | `public/datenschutz/index.html` |
+| Impressum | `/admin/` for name and address, otherwise `site/content/` and `site/build.cjs` |
+| Privacy page | `site/content/` and `site/build.cjs` |
 | Who may read or write data | `neon/access.sql` (careful: security) |
 | Redirects and security rules | `netlify.toml` |
-| What Google sees | `public/sitemap.xml`, `public/robots.txt`, and the top of each HTML file |
+| What Google sees | `site/build.cjs` (page titles, sitemap, robots) |
 
 ## 10. Every file in public/assets
 
@@ -570,21 +516,14 @@ All paths start in the project folder.
 
 | File | In one line |
 | --- | --- |
-| `app.js` | Starter for the home page. Loads the four files below in order. |
-| `app-base.js` | Home page basics: site settings, discount, contact links, hero photo, language switch. |
-| `app-enhancements.js` | Home page extras: managed texts, FAQ, gallery, clickable service cards, contact form. |
-| `homepage-refinements.js` | Small fix layer for wording and the footer About link. |
-| `homepage-about-nav.js` | Builds the About Us fold-out boxes and keeps its links right. |
-| `shared-site-header.js` | Builds the header and footer on home and calculator. |
-| `shared-shell-router.js` | Switches between home and calculator without a full reload. |
-| `v2-motion.js` | Gentle fade-in animations while scrolling. |
-| `calculator-app-v3.js` | The calculator: form, prices on screen, checklist, enquiry, admin invoice. |
+| `js/calculator.js` | The calculator: form, prices on screen, checklist, enquiry, admin invoice. |
+| `js/pre.js`, `js/site.js`, `js/settings.js`, `js/calculator.js` | Generated from `site/src/`. See chapter 4. |
+| `password-toggle.js` | Show/hide button in the admin password fields. |
 | `calculator-text.js` | German and English wording of the calculator. |
 | `calculator-shared.js` | Current language and estimate, plus helpers for screen, print and PDF. |
 | `calculator-print.js` | Browser print of the estimate and invoice. |
 | `calculator-pdf.js` | Direct PDF download of the estimate. |
 | `calculator-engine.js` | Pure price maths. Has its own tests. |
-| `calculator-mobile-island.js` | Floating price bubble on phones. |
 | `checklists.js` | Backup service checklists in German and English. |
 | `admin.js` | Starter for the admin area. |
 | `admin-base.js` | Main admin logic. |
@@ -601,10 +540,6 @@ All paths start in the project folder.
 | `header-logo-settings.js` | Applies the admin's logo size and header height. |
 | `site-i18n.js` | Translation add-ons and fixes on top of the base file. |
 | `site-i18n-base.js` | Main German to English dictionary and language switching. |
-| `service-page-photo.js` | Puts a photo at the top of each service page. |
-| `legal.js` | Fills the Impressum with owner and address from the database. |
-| `legal-page.js` | Language switch for the privacy page. |
-| `en-lang.js` | Remembers that the visitor chose English. |
 | `preisrechner-redirect.js` | Sends the old `/preisrechner/` address to `/calculator/`. |
 | `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which forwards to PostHog. |
 
@@ -621,10 +556,6 @@ All paths start in the project folder.
 | `admin-unified-ui.css` | Consistent look for admin panels. |
 | `admin-logo-size.css` | Look of the logo size controls. |
 | `header-logo-2x.css` | Adjustable logo width and header height. |
-| `frontend-refresh.css`, `frontend-refresh-calculator.css` | A visual refresh layer on top. |
-| `v2-redesign.css`, `v2-redesign-calculator.css`, `v2-redesign-phone.css` | The newest visual layer. Loaded last in this order, so later files win. |
-| `shared-site-header.css`, `shared-site-shell.css` | Look of the shared header, then footer and header size. |
-| `calculator.css` | Calculator layout and print layout. |
 
 ### Images
 
@@ -645,13 +576,12 @@ You need [Node.js](https://nodejs.org) installed. Type these in a terminal, insi
 | --- | --- | --- |
 | Install once | `npm install` | Downloads the libraries. |
 | Look at the pages | `node scripts/static-server.mjs public 4173` | Starts a small local web server. Open `http://127.0.0.1:4173`. Stop with Ctrl+C. |
+| Rebuild the pages | `npm run site` | Writes `site/` into `public/`. Run it after every change in `site/`. |
 | Check for typos in code | `npm run check` | Reads the main JavaScript files and reports syntax errors. |
 | Run quick tests | `npm test` | Runs the tests in `tests/`. |
-| Browser tests | `npm run test:e2e` | Opens real browsers and clicks around. First time: `npx playwright install`. |
+| Browser tests | `npm run test:e2e` | Opens real browsers and clicks around. First time: `npx playwright install`. If port 4173 is taken, set `E2E_PORT` to another one. |
 
 **The local server shows pages only.** It has no database, no login, no email and no photo upload. To test those, push to `develop` and use the Netlify test website.
-
-**Known result on Windows (at this commit):** `npm test` shows 79 passed and 1 failed ("every browser-print page anchors the company footer..."). The test expects Unix line endings, and Windows saves files with different ones.
 
 ```mermaid
 flowchart LR
@@ -674,7 +604,6 @@ flowchart LR
 | `github/` (without the dot) | A stray folder. GitHub only reads `.github/`. |
 | `preisrechner/` | Old address, only forwards. |
 | Payment emails in the email function | The website pages never ask for them, and there is no payment screen in this code. |
-| Two sections in the home page HTML (`calculator-cta-section`, `local-seo-section`) | They are in the file but hidden and removed when the page loads. |
 | Backup prices | Written in more than one file, and not all numbers match (window price per square metre is 3 in the calculator and 2.5 in `pricing.js`). |
 | `?v=...` after file names | A version tag. It forces browsers to fetch the new file. |
 
@@ -724,10 +653,10 @@ Copy, adjust and send. Good prompts say **what**, **where**, **what must not cha
    > Add an optional extra "oven cleaning" to the calculator with a fixed price of 25 euros per visit, in German and English. Put the maths in `calculator-engine.js` and add a test for it. Show me a plan before you edit. Run `npm run check` and `npm test`.
 
 3. **A look change**
-   > On phones, make the main buttons on the home page bigger and easier to tap. Remember that `v2-redesign.css` loads last. Show me a screenshot before and after.
+   > On phones, make the main buttons on the home page bigger and easier to tap. Edit `site/src/site.css`, then run `npm run site`. Show me a screenshot before and after.
 
 4. **Finding a bug**
-   > The contact form on the home page shows an error after I press send. Find the cause. Follow the path from `app-enhancements.js` to the database and the email function. Explain it in simple words before fixing. Do not print any secret values.
+   > The contact form on the home page shows an error after I press send. Find the cause. Follow the path from `site/src/site.js` to the database and the email function. Explain it in simple words before fixing. Do not print any secret values.
 
 5. **Safe cleanup**
    > Find files in `public/assets` that no page or script loads. Show me the proof, delete them, run `npm run check` and `npm test`, and tell me the result.

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const PORT=process.env.E2E_PORT||4173;
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 40_000,
@@ -13,13 +15,13 @@ export default defineConfig({
     { name: 'ipad-webkit', use: { ...devices['iPad Pro 11'] } }
   ],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: `http://127.0.0.1:${PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },
   webServer: {
-    command: 'node scripts/static-server.mjs public 4173',
-    url: 'http://127.0.0.1:4173',
+    command: `node scripts/static-server.mjs public ${PORT}`,
+    url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 15_000
   }

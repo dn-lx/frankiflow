@@ -1,4 +1,4 @@
-// Browser print / Save as PDF of the estimate, checklist pages and admin invoice. Used by calculator-app-v3.js.
+// Browser print / Save as PDF of the estimate, checklist pages and admin invoice. Used by js/calculator.js.
 import { $, lang, calc, t, money, escapeHtml, checklistText, checklistGroups, summaryRows } from './calculator-shared.js';
 
 export function checklistSectionHtml(section,screen=true){

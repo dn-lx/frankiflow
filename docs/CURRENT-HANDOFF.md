@@ -1,12 +1,14 @@
 # Current Handoff
 
-**Last updated:** 2026-09-20
+**Last updated:** 2026-12-23
 
 ## Current baseline
 
 The repository uses a universal multi-agent workflow. `AGENTS.md` is the canonical instruction source, with thin adapters for Claude Code, Gemini CLI and GitHub Copilot plus documented workflows for ChatGPT/Codex, Cursor, Cline, Roo Code, Windsurf/Devin Desktop and OpenCode.
 
-There is no unfinished application feature recorded in this handoff at the time this baseline was created. A new agent must still inspect Git history, open PRs/issues and CI because they may be newer than this file.
+**Open work: branch `redesign`.** It holds the complete new public website and calculator, generated from `site/` (see `docs/HOW-IT-WORKS.md`, chapter 4). The admin, the functions and the database are unchanged, except for a show/hide button in the admin password fields. It is a branch deploy for review; it is not merged into `develop`.
+
+Apart from that, there is no unfinished application feature recorded in this handoff at the time this baseline was created. A new agent must still inspect Git history, open PRs/issues and CI because they may be newer than this file.
 
 ## Last completed engineering-system change
 

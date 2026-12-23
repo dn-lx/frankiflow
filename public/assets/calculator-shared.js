@@ -25,7 +25,7 @@ export function summaryRows(result){
   const visitWord=lang==='de'?'Termin':'visit';
   const rows=[];
   rows.push([lang==='de'?'Leistung':'Service',localizedServiceLabel(result)]);
-  rows.push([lang==='de'?'Häufigkeit':'Frequency',`${result.visits} ${t('visitsMonth')}`]);
+  rows.push([lang==='de'?'Häufigkeit':'Frequency',result.freq?.key==='once'?(lang==='de'?'Einmalig':'One-off'):result.visits===1?(lang==='de'?'1 Termin/Monat':'1 visit/month'):`${result.visits} ${t('visitsMonth')}`]);
   if(result.windowOnly)rows.push([lang==='de'?'Glasfläche':'Glass area',`${Number(result.windowArea||0)} m²`]);
   else rows.push([lang==='de'?'Reinigungsfläche':'Floor area',`${Number(result.area||0)} m²`]);
   if(!result.windowOnly&&result.floorVisit>0)rows.push([lang==='de'?'Reinigung / Termin':'Cleaning / visit',money(result.floorVisit)]);

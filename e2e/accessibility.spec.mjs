@@ -4,7 +4,10 @@ import { blockExternalNetwork } from './helpers.mjs';
 
 const pages = [
   ['homepage', '/'],
-  ['calculator', '/calculator/']
+  ['English homepage', '/en/'],
+  ['calculator', '/calculator/'],
+  ['English calculator', '/en/calculator/'],
+  ['service page', '/bueroreinigung-frankfurt/']
 ];
 
 for (const [name, path] of pages) {

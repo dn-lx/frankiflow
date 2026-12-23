@@ -9,12 +9,12 @@ Follow the root AGENTS.md branch and simplicity rules. Verify the current source
 
 ## Find the active path
 
-- `public/` is the deployed site. There is no frontend build, Netlify Function, Stripe Checkout or integrated payment system in this repository.
-- `public/index.html` and `public/en/index.html` are the homepage entries; service and legal pages have their own HTML entries. Inspect their script tags before changing a similarly named legacy file.
-- `public/assets/app.js` imports `app-base.js`, then awaits enhancements, homepage refinements and about navigation in order. `admin.js` similarly layers `admin-base.js`, enhancements, logo settings, CMS and unified UI. Preserve these existing loading relationships.
-- `public/calculator/index.html` loads `calculator-app-v3.js` as its primary controller. Pricing arithmetic lives in `calculator-engine.js`; `calculator-mobile-island.js` supplies the mobile summary. Do not reconnect the obsolete calculator controllers merely because their files exist.
+- `public/` is the deployed site. The public pages in it are generated from `site/` with `npm run site`; edit the sources, never the generated files. Netlify functions live in `netlify/functions/`.
+- `site/build.cjs` holds the page templates, `site/content/` the wording, `site/src/` the CSS and JavaScript. `docs/HOW-IT-WORKS.md` chapter 4 lists them.
+- `admin.js` layers `admin-base.js`, enhancements, logo settings, CMS and unified UI. The admin is not generated. Preserve these loading relationships.
+- `site/calculator-page.cjs` and `site/src/calculator.js` are the calculator. Pricing arithmetic lives in `public/assets/calculator-engine.js`.
 - `pricing.js` owns the shared database client (`db`) and pricing fallback; `site-i18n.js` extends `site-i18n-base.js`. Reuse them when applicable.
-- The homepage contact form (`contact-form.js`) and the calculator must work without esm.sh: visitor reads and writes go through `public-rest.js`. Do not import `backend.js` or `pricing.js` statically there; the calculator loads the client on demand for admin mode only.
+- The contact form (`site/src/site.js`) and the calculator must work without esm.sh: visitor reads and writes go through `public-rest.js`. Do not import `backend.js` or `pricing.js` statically there; the calculator loads the client on demand for admin mode only.
 
 ## Preserve behavior and boundaries
 

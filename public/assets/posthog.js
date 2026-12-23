@@ -42,7 +42,13 @@ async function send(event,properties={}){
 }
 
 function capture(event,properties={}){void send(event,properties)}
-function pageview(){void send('$pageview')}
+// The site also uses history calls to keep the scroll position; only a new page counts.
+let lastPath='';
+function pageview(){
+  if(location.pathname===lastPath)return;
+  lastPath=location.pathname;
+  void send('$pageview');
+}
 
 window.frankiflowAnalytics=Object.freeze({capture});
 pageview();

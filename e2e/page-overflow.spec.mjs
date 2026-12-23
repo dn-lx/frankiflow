@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { blockExternalNetwork } from './helpers.mjs';
 
 const pages=[
+  '/en/calculator/',
   '/impressum/',
   '/datenschutz/',
   '/company-policy/',
