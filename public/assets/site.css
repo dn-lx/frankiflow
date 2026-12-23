@@ -109,10 +109,6 @@ body:has(#arrival:not([hidden])) .skip{display:none}
 #arrival output{font:600 16px manrope,sans-serif;letter-spacing:.14em;color:#93fff8;font-variant-numeric:tabular-nums}
 #arrival .trackline{width:100%;height:2px;background:#ffffff42;overflow:hidden}
 .trackline i{background:var(--ice);height:100%;display:block;transform:scaleX(0);transform-origin:left}
-#arrival .mute{display:flex;gap:10px;font-size:14px}
-#arrival .mute[aria-pressed=false] i{animation:pulse .6s infinite alternate}
-#arrival .mute i:nth-child(2n){animation-delay:-.4s}
-@keyframes pulse{to{transform:scaleY(.35)}}
 #site .mast .brand img{width:clamp(132px,11vw,195px)}
 #site .mast{z-index:5}
 #site .rail .again{display:flex;gap:10px;font-size:14px;font-weight:570}
@@ -133,8 +129,6 @@ body:has(#arrival:not([hidden])) .skip{display:none}
 #arrival .frameSet i{position:absolute;inset:0;border:1px solid #d5fffeb3;transform:scale(.92,.8)}
 #arrival .frameSet i:nth-child(2){transform:scale(.84,.72);border-color:#a6faf9a1}
 #arrival .frameSet i:nth-child(3){transform:scale(.76,.64);border-color:#99edebe0}
-#arrival .mute{position:absolute;top:calc(5% - 22px);min-height:44px}
-#arrival .mute{left:calc(4% - 8px);width:44px}
 #arrival .scope{inset:auto 4% 4%;font-size:13px}
 #arrival .progress{height:auto;margin-top:clamp(18px,4vh,40px);width:min(230px,48vw)}
 #arrival .logotype{width:min(30vh,58vw,279px)}
@@ -142,11 +136,8 @@ body:has(#arrival:not([hidden])) .skip{display:none}
 @media(max-height:600px){
  #arrival .scope{display:none}
  #arrival .frameSet{inset:24px 0 0}
- #arrival .mute{top:0}
  #arrival .logotype{margin-top:8px}#arrival .progress{margin-top:12px;gap:6px}
 }
-#site .mast #listening{width:44px;height:44px;border-radius:50%;color:#fff;background:#03223570;transition:background .22s}
-#site .mast #listening:hover,#site .mast #listening[aria-pressed=true]{color:#87fff9;background:#032235e6}
 @media(min-width:981px) and (max-width:1120px){#site .mast{padding-inline:3vw}#site .mast nav,#site .mast .right{gap:12px}}
 @media(max-width:375px){#site .mast{gap:5px}#site .mast .right{gap:1px}#site .mast .brand img{width:116px}}
 html{scroll-behavior:auto}

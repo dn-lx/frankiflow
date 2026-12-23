@@ -34,81 +34,58 @@ function dismissIntro(){
  clearTimeout(emergency);
  if(entrance)entrance.kill();
  entrance=null;
- syncMusic();seatControl();gsap.set(control,{clearProps:'transform,opacity'});
+ syncMusic();
  const inside=curtainBox.contains(document.activeElement);
  curtainBox.hidden=true;curtainBox.replaceChildren();site.inert=false;activeIntro=false;
  if(inside)$('.mast .brand').focus({preventScroll:true});
  onScroll();
 }
-let soundOff=false,ctx,source,master,musicTrack,loading,wanted=false,startedAt=0,sourceOffset=0;
+// The music is always on. Browsers only let it be heard after the visitor's first click, tap or key press.
+let ctx,source,master,musicTrack,loading,wanted=false,startedAt=0,sourceOffset=0;
 const bedStart=6.3,trackLength=5212800/96000;
-const control=document.createElement('button');
-control.type='button';control.id='listening';control.className='mute';
 function audioReady(){
- if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);ctx.onstatechange=musicButton}
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}
  loading??=fetch('/assets/score.mp3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(b=>{
-  musicTrack=b;if(wanted&&!soundOff)playFrom(introTime());
- }).catch(()=>{control.hidden=true});
+  musicTrack=b;if(wanted)playFrom(introTime());
+ }).catch(e=>console.warn('Music unavailable',e));
 }
 const introTime=()=>activeIntro&&entrance&&!motionPref.matches?Math.min(bedStart,entrance.time()/entrance.timeScale()):bedStart;
-function musicButton(){
- const off=soundOff||!source||ctx?.state!=='running',b=control;
- b.setAttribute('aria-pressed',String(!off));
- b.setAttribute('aria-label',t('Musik','Music'));
- b.title=off?t('Musik einschalten','Play music'):t('Musik ausschalten','Mute music');
- b.innerHTML=`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>${soundOff?'<path d="m16 10 5 5m0-5-5 5"/>':off?'<path fill="currentColor" stroke="none" d="M16 7v10l7-5z"/>':'<path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>'}</svg>`;
-}
 function changeGain(target){
  const g=master.gain,time=ctx.currentTime;
  g.cancelScheduledValues(time);g.setValueAtTime(g.value,time);g.linearRampToValueAtTime(target,time+.07);
 }
 function playFrom(offset){
- if(soundOff)return;wanted=true;
+ wanted=true;
  try{
   audioReady();
-  if(!musicTrack){if(ctx.state!=='running')ctx.resume().catch(()=>{});return musicButton()}
+  if(!musicTrack){if(ctx.state!=='running')ctx.resume().catch(()=>{});return}
   if(source){source.stop();source.disconnect()}
   const s=source=ctx.createBufferSource();
   // The file repeats the loop's first moments at its end, so the loop stays seamless whatever delay the decoder adds.
   s.buffer=musicTrack;s.loop=true;s.loopStart=bedStart+.15;s.loopEnd=trackLength+.15;
   s.connect(master);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.value=0;changeGain(1);
   sourceOffset=offset;startedAt=ctx.currentTime;s.start(startedAt,offset);
-  if(ctx.state!=='running')ctx.resume().then(musicButton).catch(musicButton);
- }catch(e){control.hidden=true;return}
- musicButton();
+  if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ }catch(e){console.warn('Music unavailable',e)}
 }
 function syncMusic(){
  if(!source)return;const early=sourceOffset+ctx.currentTime-startedAt;
- if(soundOff&&early<bedStart){source.stop();source.disconnect();source=null}
- else if(!soundOff&&early<bedStart-.12)playFrom(bedStart);
+ if(early<bedStart-.12)playFrom(bedStart);
 }
 function ensureSound(e){
- if(soundOff||!ctx||ctx.state==='closed'||document.hidden)return;
- if(e.key!=='Tab'&&e.target instanceof Node&&control.contains(e.target))return;
+ if(!ctx||ctx.state==='closed'||document.hidden)return;
  if(e.type==='keydown'&&(e.repeat||e.metaKey||e.altKey||e.ctrlKey))return;
  if(ctx.state==='running'&&source)return;
  if(activeIntro&&entrance&&!motionPref.matches)playFrom(introTime());
  else if(!source||sourceOffset<bedStart&&ctx.currentTime-startedAt<bedStart-sourceOffset)playFrom(bedStart);
- else ctx.resume().then(musicButton).catch(musicButton);
+ else ctx.resume().catch(()=>{});
 }
 for(const event of ['pointerdown','pointerup','click','touchend','keydown','pageshow','focus'])window.addEventListener(event,ensureSound,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ctx?.state==='running')ctx.suspend()}else if(ctx&&source&&!soundOff)ctx.resume().then(musicButton).catch(()=>{})});
-control.onclick=()=>{
- if(!soundOff&&ctx?.state==='running'&&source&&control.getAttribute('aria-pressed')==='true'){soundOff=true;changeGain(0)}
- else{soundOff=false;if(source&&ctx.state==='running')changeGain(1);else playFrom(introTime())}
- musicButton();
-};
-function seatControl(){
- const right=$(bar&&!bar.inert?'.bar .right':'.opening .mast .right');
- if(right&&control.parentNode!==right)right.prepend(control);
- musicButton();
-}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ctx?.state==='running')ctx.suspend()}else if(ctx&&source)ctx.resume().catch(()=>{})});
 function beginIntro(){
  if(activeIntro)return;
  activeIntro=true;
- curtainBox.appendChild(control);
  playFrom(motionPref.matches?bedStart:0);
- musicButton();
  const count={value:0},out=$('#arrival output'),reduce=motionPref.matches;
  const tl=entrance=gsap.timeline({onComplete:dismissIntro});
  if(!reduce)tl.timeScale(1/1.125);emergency=setTimeout(dismissIntro,9200);
@@ -122,7 +99,7 @@ function beginIntro(){
  }else gsap.set('.sigil .faint',{opacity:1});
  tl.to(count,{value:100,duration:reduce?1:3.74,ease:'power1.inOut',onUpdate(){out.value=Math.round(count.value)+' %'}},0)
  .to('.trackline i',{scaleX:1,duration:reduce?1:3.74,ease:'power1.inOut'},0)
- .to('#arrival .core,#arrival .scope,#arrival .mute,.frameSet',{opacity:0,scale:reduce?1:1.035,duration:.46},reduce?1.05:4.12);
+ .to('#arrival .core,#arrival .scope,.frameSet',{opacity:0,scale:reduce?1:1.035,duration:.46},reduce?1.05:4.12);
  if(reduce)tl.to('.wing',{opacity:0,duration:.15},1.26);
  else tl.to('.wing',{yPercent:i=>i===0?-51:51,ease:'power3.inOut',duration:1.42},4.18);
 }
@@ -154,7 +131,7 @@ const travel=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.ma
 function onScroll(){
  if(ticking)return;ticking=true;
  requestAnimationFrame(()=>{ticking=false;if(!site.isConnected)return;
-  const open=$('.opening');if(bar&&open){const show=open.getBoundingClientRect().bottom<80;if(bar.inert===show){bar.inert=!show;bar.classList.toggle('in',show);if(!activeIntro)seatControl()}}
+  const open=$('.opening');if(bar&&open){const show=open.getBoundingClientRect().bottom<80;if(bar.inert===show){bar.inert=!show;bar.classList.toggle('in',show)}}
   for(const s of scenes)s();
  });
 }
@@ -164,8 +141,8 @@ function watch(els,cb,opt){const io=new IntersectionObserver(es=>es.forEach(e=>{
 
 function mount(){
  cleanup.forEach(f=>f());cleanup=[];scenes=[];
- bar=$('.opening .mast').cloneNode(true);bar.classList.add('bar');bar.inert=true;$('#listening',bar)?.remove();site.append(bar);
- setPhotoMotion();if(!activeIntro)seatControl();
+ bar=$('.opening .mast').cloneNode(true);bar.classList.add('bar');bar.inert=true;site.append(bar);
+ setPhotoMotion();
  let waiting=$$('[data-rise]');scenes.push(()=>{waiting=waiting.filter(el=>{if(el.getBoundingClientRect().top>innerHeight*.88)return true;el.classList.add('up')})});
 
  const seq=$('.seq');if(seq){
@@ -273,7 +250,7 @@ async function go(href,{keep=false,pop=false,y=0}={}){
   const [html]=await Promise.all([fetch(url.pathname+url.search).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}),veil&&veil.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished]);
   if(id!==turn)return veil?.remove();
   const next=new DOMParser().parseFromString(html,'text/html'),place=scrollY;
-  if(dialog.open)dialog.close();control.remove();
+  if(dialog.open)dialog.close();
   document.documentElement.lang=next.documentElement.lang;en=next.documentElement.lang==='en';document.title=next.title;
   Object.assign(document.body.dataset,{page:next.body.dataset.page,alt:next.body.dataset.alt});
   const meta='link[rel=canonical],link[rel=alternate],meta[name=description],meta[name=robots],meta[property],script[type="application/ld+json"]';
@@ -299,5 +276,5 @@ addEventListener('pagehide',keepPlace);
 /* ---------- Start ---------- */
 mount();document.documentElement.classList.add('go');
 if(document.documentElement.classList.contains('will-intro'))displayIntro();
-else{if(location.hash)toHash(location.hash,'auto');else if(history.state?.y)scrollTo(0,history.state.y);if($('.hero'))playFrom(bedStart)}
+else{if(location.hash)toHash(location.hash,'auto');else if(history.state?.y)scrollTo(0,history.state.y);playFrom(bedStart)}
 })();

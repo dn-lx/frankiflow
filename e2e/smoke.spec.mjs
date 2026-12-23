@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { blockExternalNetwork } from './helpers.mjs';
+import { blockExternalNetwork, openingFinished } from './helpers.mjs';
 
 test.beforeEach(async ({ page }) => blockExternalNetwork(page));
 
@@ -169,4 +169,21 @@ test('promotion fallback is consistent when backend is unavailable', async ({ pa
   expect(home).not.toMatch(/25 ?% Rabatt/);
   await page.goto('/calculator/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#promoHint')).toContainText('20%');
+});
+
+test('music is always on and has no switch', async ({ page }) => {
+  test.skip(!await page.evaluate(() => 'AudioContext' in window), 'Playwright WebKit on Windows has no Web Audio');
+  await page.addInitScript(() => {
+    window.sounds = [];
+    const Original = window.AudioContext;
+    window.AudioContext = class extends Original { constructor(...args) { super(...args); window.sounds.push(this); } };
+  });
+  for (const path of ['/', '/calculator/']) {
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page.locator('#listening')).toHaveCount(0);
+    if (path === '/') await openingFinished(page);
+    await page.mouse.click(5, 300);
+    await expect.poll(() => page.evaluate(() => window.sounds[0]?.state)).toBe('running');
+    await expect(page.locator('#listening')).toHaveCount(0);
+  }
 });
