@@ -1,6 +1,6 @@
 # Neon database (branch `develop`)
 
-Neon project `frankiflow`, database branch `develop` (a copy; the Neon `main` branch and Supabase are untouched).
+Neon project `frankiflow`. The `develop` site uses the database branch `develop`, the live site uses `main`.
 
 | Was (Supabase) | Now |
 | --- | --- |
@@ -10,7 +10,7 @@ Neon project `frankiflow`, database branch `develop` (a copy; the Neon `main` br
 | `pricing-admin` function | database functions `frankiflow_private_billing`, `reserve_invoice_number` |
 | `frankiflow-email` function | `netlify/functions/frankiflow-email.mjs` |
 | Realtime | reload when the tab becomes visible again |
-| `frankiflow-analytics` function | **still on Supabase** |
+| `frankiflow-analytics` function | `netlify/functions/analytics.mjs` at `/api/analytics` |
 
 ## To finish before testing everything
 
@@ -18,6 +18,6 @@ Neon project `frankiflow`, database branch `develop` (a copy; the Neon `main` br
    Neon `develop` branch) and `RESEND_API_KEY`. Without them enquiries are saved but no email is sent.
 2. Create the admin user in Neon Console > Auth (branch `develop`), then run `neon/link-admin.sql -v email=...`.
 
-## Before this reaches production
+## Page statistics
 
-Point `public/assets/config.js` and `netlify/lib/neon.mjs` at the Neon `main` branch, run `access.sql` there and refresh the data.
+Nothing in the website calls Supabase any more. Set `POSTHOG_PROJECT_KEY` in Netlify (and `POSTHOG_HOST` if the PostHog project is not in the EU), or page statistics are dropped.

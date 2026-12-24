@@ -1,5 +1,5 @@
-// Page statistics still run on Supabase; no database content is involved.
-const endpoint='https://bdeajozhylypiidrldka.supabase.co/functions/v1/frankiflow-analytics';
+// Page statistics go to our own Netlify function, which forwards them to PostHog.
+const endpoint='/api/analytics';
 const distinctId=crypto.randomUUID();
 const customEvents=new Map([
   ['enquiry_submitted',new Set(['source','service_key','language'])],
@@ -42,7 +42,13 @@ async function send(event,properties={}){
 }
 
 function capture(event,properties={}){void send(event,properties)}
-function pageview(){void send('$pageview')}
+// The site also uses history calls to keep the scroll position; only a new page counts.
+let lastPath='';
+function pageview(){
+  if(location.pathname===lastPath)return;
+  lastPath=location.pathname;
+  void send('$pageview');
+}
 
 window.frankiflowAnalytics=Object.freeze({capture});
 pageview();

@@ -120,7 +120,7 @@ Preferred stack:
 - Playwright for browser regression tests;
 - Semgrep and dependency/secret scanning for CI security;
 - Context7 for current third-party API/SDK documentation;
-- Supabase tooling for schema/RLS/security-advisor work when the repository uses Supabase;
+- Neon tooling for schema, RLS and security work;
 - Netlify tooling for deploy verification when the repository is hosted there;
 - PostHog for product analytics, feature flags and production error visibility once connected;
 - Firecrawl for public route, metadata and crawl-based release evidence;

@@ -44,42 +44,6 @@ export const CHECKLISTS = {
       ['Flure kontrollieren','Check corridors']
     ]}
   ],
-  wohnung: [
-    {title:['Wohn- & Schlafbereiche','Living & sleeping areas'],items:[
-      ['Freie Oberflächen reinigen und entstauben','Clean and dust free surfaces'],
-      ['Tische und erreichbare Ablagen reinigen','Clean tables and accessible shelves'],
-      ['Türgriffe und Lichtschalter reinigen','Clean door handles and light switches'],
-      ['Fensterbänke reinigen','Clean window sills'],
-      ['Sichtbare Flecken entfernen','Remove visible marks and stains'],
-      ['Böden saugen','Vacuum floors'],
-      ['Geeignete Böden feucht wischen','Mop suitable floors']
-    ]},
-    {title:['Küche','Kitchen'],items:[
-      ['Arbeitsflächen reinigen','Clean work surfaces'],
-      ['Spüle und Wasserhähne reinigen','Clean sink and taps'],
-      ['Tisch und freie Flächen abwischen','Wipe table and free surfaces'],
-      ['Sichtbare Flecken auf Schrankfronten entfernen','Remove visible marks from cupboard fronts'],
-      ['Außenseiten erreichbarer Küchengeräte abwischen','Wipe accessible appliance exteriors'],
-      ['Müll leeren','Empty waste bins'],
-      ['Boden reinigen','Clean floor']
-    ]},
-    {title:['Bad & Toilette','Bathroom & toilet'],items:[
-      ['Toilette und Toilettensitz reinigen und desinfizieren','Clean and disinfect toilet and toilet seat'],
-      ['Waschbecken und Armaturen reinigen','Clean washbasin and taps'],
-      ['Spiegel reinigen','Clean mirrors'],
-      ['Dusche bzw. Badewanne oberflächlich reinigen','Clean shower or bathtub surfaces'],
-      ['Türgriffe und Kontaktflächen reinigen','Clean door handles and touch points'],
-      ['Müll leeren','Empty waste bins'],
-      ['Boden reinigen','Clean floor']
-    ]},
-    {title:['Flur & Eingangsbereich','Hallway & entrance'],items:[
-      ['Eingangsbereich reinigen','Clean entrance area'],
-      ['Freie Ablagen entstauben','Dust free shelves and surfaces'],
-      ['Türgriffe und Lichtschalter reinigen','Clean door handles and light switches'],
-      ['Fußmatten saugen bzw. reinigen','Vacuum / clean entrance mats'],
-      ['Boden saugen und/oder wischen','Vacuum and/or mop floor']
-    ]}
-  ],
   airbnb: [
     {title:['Schlaf- & Wohnbereiche','Sleeping & living areas'],items:[
       ['Freie Oberflächen reinigen und entstauben','Clean and dust free surfaces'],
@@ -189,6 +153,33 @@ export const CHECKLISTS = {
       ['Fenstergriffe reinigen','Clean window handles'],
       ['Fensterbänke innen reinigen','Clean interior window sills'],
       ['Fensterbänke außen reinigen, soweit sicher zugänglich und vereinbart','Clean exterior window sills where safely accessible and agreed']
+    ]}
+  ],
+  objektbetreuung: [
+    {title:['Objektkontrolle','Property check'],items:[
+      ['Vereinbarten Rundgang durch das Objekt machen','Walk through the property as agreed'],
+      ['Eingang, Flure und Gemeinschaftsflächen ansehen','Look over the entrance, corridors and shared areas'],
+      ['Fenster und Türen auf Verschluss prüfen','Check that windows and doors are closed'],
+      ['Sichtbare Schäden oder Auffälligkeiten notieren','Note visible damage or anything unusual'],
+      ['Sauberkeit und Reinigungsbedarf prüfen','Check cleanliness and whether cleaning is needed']
+    ]},
+    {title:['Schlüssel & Übergaben','Keys & handovers'],items:[
+      ['Schlüssel nach Absprache entgegennehmen und übergeben','Receive and hand over keys as agreed'],
+      ['Übergabetermine abstimmen','Arrange handover appointments'],
+      ['Zugang für vereinbarte Termine ermöglichen','Provide access for agreed appointments'],
+      ['Zustand bei der Übergabe festhalten','Record the condition at handover']
+    ]},
+    {title:['Organisation & Rückmeldung','Organisation & feedback'],items:[
+      ['Kleine organisatorische Aufgaben am Objekt erledigen','Take care of small organisational tasks on site'],
+      ['Reinigungstermine mit der Objektbetreuung abstimmen','Coordinate cleaning visits with the property care'],
+      ['Rückmeldung nach dem Termin geben','Report back after the visit'],
+      ['Offene Punkte mit Ihnen besprechen','Discuss open points with you']
+    ]},
+    {title:['Nur nach ausdrücklicher Vereinbarung','Only by explicit agreement'],optional:true,items:[
+      ['Regelmäßige Kontrollen in festem Rhythmus','Regular checks on a fixed schedule'],
+      ['Betreuung zwischen Gästewechseln in Ferienwohnungen','Care between guest changeovers in holiday rentals'],
+      ['Fotos zur Rückmeldung','Photos with the report'],
+      ['Verbrauchsmaterial prüfen und auffüllen','Check and refill supplies']
     ]}
   ]
 };

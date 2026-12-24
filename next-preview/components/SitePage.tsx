@@ -30,11 +30,10 @@ const copy = {
     servicesBody: "Von der regelmäßigen Büroreinigung bis zum Airbnb-Turnover: klar definierte Leistungen, direkte Kommunikation und ein Preis, den Sie vorab verstehen.",
     services: [
       ["01", "Büroreinigung", "Planbare Reinigung für Büros, Praxen und Gewerbeflächen.", "Büro & Gewerbe"],
-      ["02", "Wohnungsreinigung", "Zuverlässige Unterhaltsreinigung für Wohnungen und Privathaushalte.", "Privathaushalt"],
-      ["03", "Airbnb & Ferienwohnung", "Schneller Turnover, saubere Übergaben und gastfertige Räume.", "Turnover"],
-      ["04", "Treppenhausreinigung", "Regelmäßige Pflege für Eingänge, Treppen und Gemeinschaftsflächen.", "Mehrfamilienhaus"],
-      ["05", "Grund- & Endreinigung", "Intensive Reinigung für Einzug, Auszug oder besonderen Bedarf.", "Intensivreinigung"],
-      ["06", "Objektbetreuung", "Praktische Betreuung rund um Ihre Immobilie und laufende Abläufe.", "Objektservice"]
+      ["02", "Airbnb & Ferienwohnung", "Schneller Turnover, saubere Übergaben und gastfertige Räume.", "Turnover"],
+      ["03", "Treppenhausreinigung", "Regelmäßige Pflege für Eingänge, Treppen und Gemeinschaftsflächen.", "Mehrfamilienhaus"],
+      ["04", "Grund- & Endreinigung", "Intensive Reinigung für Einzug, Auszug oder besonderen Bedarf.", "Intensivreinigung"],
+      ["05", "Objektbetreuung", "Praktische Betreuung rund um Ihre Immobilie und laufende Abläufe.", "Objektservice"]
     ],
     promise: {
       eyebrow: "UNSER ANSATZ",
@@ -106,11 +105,10 @@ const copy = {
     servicesBody: "From recurring office cleaning to Airbnb turnovers: clearly defined services, direct communication and pricing you can understand before you book.",
     services: [
       ["01", "Office cleaning", "Scheduled cleaning for offices, practices and commercial spaces.", "Office & business"],
-      ["02", "Home cleaning", "Reliable recurring cleaning for apartments and private homes.", "Residential"],
-      ["03", "Airbnb & holiday rentals", "Fast turnovers, clean handovers and guest-ready spaces.", "Turnover"],
-      ["04", "Stairwell cleaning", "Regular care for entrances, stairs and shared areas.", "Apartment buildings"],
-      ["05", "Deep & end-of-tenancy", "Intensive cleaning for moves or special requirements.", "Deep cleaning"],
-      ["06", "Property care", "Practical support for your property and recurring tasks.", "Property service"]
+      ["02", "Airbnb & holiday rentals", "Fast turnovers, clean handovers and guest-ready spaces.", "Turnover"],
+      ["03", "Stairwell cleaning", "Regular care for entrances, stairs and shared areas.", "Apartment buildings"],
+      ["04", "Deep & end-of-tenancy", "Intensive cleaning for moves or special requirements.", "Deep cleaning"],
+      ["05", "Property care", "Practical support for your property and recurring tasks.", "Property service"]
     ],
     promise: {
       eyebrow: "OUR APPROACH",

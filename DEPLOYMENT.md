@@ -14,10 +14,10 @@
 
 FrankiFlow no longer requires Netlify Functions or any server-side runtime from the frontend host. The host only needs to serve the contents of `public/` and support the desired clean-path redirects/security headers.
 
-The application backend remains Supabase. Browser-safe Supabase configuration is part of the frontend; permissions are enforced with Supabase Auth/RLS.
+The backend is Neon (database and sign-in) with Netlify functions (email, images, statistics). Permissions are enforced by Neon row-level security. See `neon/README.md`.
 
 ## Before merging to main
 
-Check the homepage, all DE/EN service pages, Supabase-managed service photos, Preisrechner calculations, window-only calculations, checklist preview, quotation print/Save-as-PDF flow, admin login/editing, legal pages, responsive layout, and changed Supabase behavior.
+Check the homepage, all DE/EN service pages, service photos, Preisrechner calculations, window-only calculations, checklist preview, quotation print/Save-as-PDF flow, admin login/editing, legal pages, responsive layout, and changed backend behaviour.
 
 FrankiFlow has no integrated Stripe/payment workflow, so no Stripe or checkout verification is required.

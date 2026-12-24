@@ -1,11 +1,11 @@
 ---
 name: security-boundary-review
-description: Review authentication, Supabase authorization, storage, customer data and browser/server trust boundaries in FrankiFlow changes.
+description: review authentication, database authorization, storage, customer data and browser/server trust boundaries in FrankiFlow changes.
 ---
 
 # Security boundary review
 
-Trace each protected action from browser input to the enforcing server or database policy. Treat browser checks and public Supabase keys as non-authoritative.
+Trace each protected action from browser input to the enforcing server or database policy. Treat browser checks and public browser settings as non-authoritative.
 
 - Identify the actor, resource, tenant or owner relationship, and allowed operation.
 - Verify authorization in RLS, RPC or Edge Function code; never infer it from hidden UI.

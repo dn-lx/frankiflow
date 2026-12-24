@@ -9,7 +9,7 @@ FrankiFlow is the cleaning/service website, public price calculator and browser 
 - GitHub is the engineering source of truth.
 - `develop` is the development integration branch; `main` is production.
 - Feature/fix/chore branches merge into `develop`, never directly into `main`.
-- Preserve the static frontend, existing Supabase boundary, hosting layout, validation, authorization, accessibility and German/English behavior unless an explicitly approved change requires otherwise.
+- Preserve the static frontend, Neon and Netlify boundary, hosting layout, validation, authorization, accessibility and German/English behavior unless an explicitly approved change requires otherwise.
 - Reuse approved brand assets; do not invent replacement logos/icons when canonical assets already exist.
 - Prefer the smallest complete change and avoid unrelated refactors or new dependencies.
 - Runtime secrets and credentials never belong in source control.
@@ -19,7 +19,7 @@ FrankiFlow is the cleaning/service website, public price calculator and browser 
 - Project skill: `.agents/skills/frankiflow/SKILL.md`
 - Release workflow: `.agents/skills/release-workflow/SKILL.md`
 - Quality gates: `.agents/skills/quality-gates/SKILL.md`
-- Security boundary review for auth/Supabase/storage/customer data
+- Security boundary review for auth/database/storage/customer data
 - Brand assets skill for logos/icons/documents
 - `PROJECT-FAMILY.md` and `docs/AGENT-ORCHESTRATION.md` for shared architecture
 

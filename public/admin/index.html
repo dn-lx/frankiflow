@@ -1,97 +1,185 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FrankiFlow Admin</title><link rel="stylesheet" href="/assets/styles.css"><meta name="robots" content="noindex,nofollow"></head><body class="admin-body"><div id="loginView" class="login-wrap"><form id="loginForm" class="login-card"><a class="brand" href="/"><img src="/assets/frankiflow-logo.png" alt="FrankiFlow"></a><h1>Admin Login</h1><p>Website, Fotos, Preise und Anfragen verwalten.</p><div class="field"><label>E-Mail</label><input id="loginEmail" type="email" value="info@frankiflow.de" required autocomplete="username"></div><div class="field" style="margin-top:12px"><label>Passwort</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="btn btn-primary" type="submit" style="width:100%;margin-top:18px">Anmelden</button><div id="loginNotice" class="notice hidden" style="margin-top:14px"></div></form></div><div id="adminView" class="admin-shell hidden"><aside class="admin-side"><a class="brand" href="/"><img src="/assets/frankiflow-logo.png" alt="FrankiFlow"></a><nav class="admin-nav"><button data-panel="dashboard" class="active">Übersicht</button><button data-panel="site">Website</button><button data-panel="photos">Fotos</button><button data-panel="pricing">Preise</button><button data-panel="checklists">Checklisten</button><button data-panel="leads">Anfragen</button><button data-panel="config">Import / Export</button></nav></aside><main class="admin-main"><div class="admin-top"><div><div class="muted" id="adminEmail"></div><h1 id="panelTitle">Übersicht</h1></div><div class="actions"><a class="btn btn-secondary btn-small" href="/" target="_blank">Website öffnen</a><button id="logoutBtn" class="btn btn-secondary btn-small">Abmelden</button></div></div><div id="setupNotice" class="notice error hidden" style="margin-bottom:16px"></div>
-<section class="admin-panel active" data-panel-view="dashboard"><div class="admin-grid"><div class="stat"><span class="muted">Neue Anfragen</span><strong id="statLeads">—</strong></div><div class="stat"><span class="muted">Aktive Fotos</span><strong id="statPhotos">—</strong></div></div><div class="admin-card"><h2>FrankiFlow CMS</h2><p>Diese Verwaltung nutzt Neon Auth + RLS. Änderungen an Fotos, Preisen und Kundendaten sind nur für den hinterlegten FrankiFlow-Admin freigegeben.</p></div></section>
-<section class="admin-panel" data-panel-view="site"><form id="siteForm" class="admin-card"><h2>Website & Kontakt</h2><p class="muted">Öffentliche Website-Texte können getrennt auf Deutsch und Englisch gepflegt werden. Kontakt- und Rechtsangaben gelten für beide Sprachen.</p><h3 class="admin-subhead">Deutsch</h3><div class="form-grid"><div class="field full"><label>Hero Eyebrow</label><input name="hero_eyebrow"></div><div class="field full"><label>Hero Titel</label><input name="hero_title"></div><div class="field full"><label>Hero Untertitel</label><textarea name="hero_subtitle" rows="3"></textarea></div><div class="field"><label>Angebots-Titel</label><input name="offer_title"></div><div class="field"><label>Servicegebiet</label><input name="service_area"></div><div class="field full"><label>Angebots-Text</label><input name="offer_text"></div><div class="field"><label>Primärer Button</label><input name="primary_cta_label"></div><div class="field"><label>Sekundärer Button</label><input name="secondary_cta_label"></div></div><h3 class="admin-subhead">English</h3><div class="form-grid"><div class="field full"><label>Hero eyebrow (EN)</label><input name="hero_eyebrow_en"></div><div class="field full"><label>Hero title (EN)</label><input name="hero_title_en"></div><div class="field full"><label>Hero subtitle (EN)</label><textarea name="hero_subtitle_en" rows="3"></textarea></div><div class="field"><label>Offer title (EN)</label><input name="offer_title_en"></div><div class="field"><label>Service area (EN)</label><input name="service_area_en"></div><div class="field full"><label>Offer text (EN)</label><input name="offer_text_en"></div><div class="field"><label>Primary button (EN)</label><input name="primary_cta_label_en"></div><div class="field"><label>Secondary button (EN)</label><input name="secondary_cta_label_en"></div></div><h3 class="admin-subhead">Kontakt & Rechtliches</h3><div class="form-grid"><div class="field"><label>E-Mail</label><input name="email" type="email"></div><div class="field"><label>Telefon</label><input name="phone"></div><div class="field full"><label class="whatsapp-label">WhatsApp URL</label><input name="whatsapp_url"></div><div class="field"><label>Inhaber (Impressum)</label><input name="legal_owner"></div><div class="field"><label>PLZ / Stadt</label><input name="legal_postcode_city"></div><div class="field full"><label>Geschäftsanschrift (Impressum)</label><input name="legal_street" placeholder="Straße Hausnummer"></div></div><button class="btn btn-primary" type="submit" style="margin-top:16px">Änderungen speichern</button><span id="siteSaved" class="muted"></span></form></section>
-<section class="admin-panel" data-panel-view="photos"><div class="admin-card"><h2>Foto hochladen</h2><form id="photoForm"><div class="form-grid"><div class="field full"><label>Bilddatei</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></div><div class="field"><label>Titel</label><input id="photoTitle"></div><div class="field"><label>Kategorie</label><select id="photoCategory"><option value="general">Allgemein</option><option value="hero">Hero</option><option value="office">Büro</option><option value="home">Wohnung</option><option value="airbnb">Airbnb</option><option value="staircase">Treppenhaus</option><option value="commercial">Gewerbe</option></select></div><div class="field full"><label>Alternativtext</label><input id="photoAlt" placeholder="Beschreibung für Barrierefreiheit und SEO"></div><div class="field full"><label class="check"><input id="useAsHero" type="checkbox"> Nach Upload als Hero-Bild verwenden</label></div></div><button class="btn btn-primary" type="submit" style="margin-top:14px">Foto hochladen</button><span id="photoNotice" class="muted"></span></form></div><div class="admin-card"><h2>Aktuelle Fotos</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Bild</th><th>Titel</th><th>Kategorie</th><th>Aktion</th></tr></thead><tbody id="photoRows"></tbody></table></div></div></section>
-<section class="admin-panel" data-panel-view="pricing">
-  <div class="pricing-settings-head">
-    <div>
-      <span class="admin-kicker">PREISRECHNER</span>
-      <h2>Live-Preisregeln</h2>
-      <p class="muted">Hier verwalten Sie alle Preisregeln des öffentlichen Calculators. Änderungen werden nach dem Speichern direkt aus der Datenbank geladen.</p>
-    </div>
-    <a class="btn btn-secondary" href="/calculator/?admin=1" target="_blank" rel="noopener">Rechner / Rechnung öffnen</a>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrankiFlow Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#032235">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body class="admin-body">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1.5 3h3L15 13h5"/></symbol><symbol id="i-page" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M7 13h6M7 16h9"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15.5 9.5h.01"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10.5h9M4 13.5h9"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h9"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol></svg>
+
+<div id="loginView" class="login checking">
+  <div class="login-photo" aria-hidden="true"><img src="/assets/img/night-1600.webp" alt=""></div>
+  <div class="login-story">
+    <a class="brand" href="/" aria-label="FrankiFlow"><img class="mark" src="/assets/img/gmark.png" alt=""><img class="word" src="/assets/img/word.png" alt="FrankiFlow"></a>
+    <div><p class="kicker" data-en="Administration">Verwaltung</p>
+    <h1><span data-en="Everything about">Alles rund um</span><span data-en="your website,">Ihre Website,</span><span data-en="in one place.">an einem Ort.</span></h1></div>
   </div>
-  <form id="pricingConfigForm" class="pricing-settings">
-    <section class="pricing-section">
-      <div class="pricing-section-title"><span>01</span><div><h3>Allgemeine Kalkulation</h3><p>Grundlegende Quadratmeter- und Mindestpreislogik.</p></div></div>
-      <div class="pricing-grid two">
-        <label class="pricing-field"><span>Gradient pro m²</span><div class="pricing-input-suffix"><input id="generalGradient" type="number" step="0.0001" min="0"><em>€/m²</em></div></label>
-        <label class="pricing-field"><span>Mindestpreis pro Termin</span><div class="pricing-input-suffix"><input id="minimumCharge" type="number" step="0.01" min="0"><em>€</em></div></label>
+  <main class="login-side">
+    <div class="login-lang" id="loginLang"></div>
+    <form id="loginForm" class="login-card">
+      <h2 data-en="Sign in">Anmelden</h2>
+      <p class="lead" data-en="Manage the website, photos, prices and enquiries.">Website, Fotos, Preise und Anfragen verwalten.</p>
+      <label class="field" for="loginEmail"><span data-en="Email">E-Mail</span><input id="loginEmail" type="email" value="info@frankiflow.de" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <div class="field"><label for="loginPassword" data-en="Password">Passwort</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+      <div id="loginNotice" class="notice hidden" role="alert"></div>
+      <button class="btn primary wide" type="submit" id="loginSubmit"><span data-en="Sign in">Anmelden</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a class="back" href="/" data-en="Back to the website">Zurück zur Website</a>
+    </form>
+    <div class="login-wait" role="status"><i></i><span data-en="Checking the connection …">Verbindung wird geprüft …</span></div>
+  </main>
+</div>
+
+<div id="adminView" class="shell hidden">
+  <button class="scrim" id="navScrim" type="button" tabindex="-1" aria-hidden="true"></button>
+  <aside class="side" id="adminSide">
+    <a class="brand" href="/" aria-label="FrankiFlow"><img class="mark" src="/assets/img/gmark.png" alt=""><img class="word" src="/assets/img/word.png" alt="FrankiFlow"></a>
+    <nav class="admin-nav" aria-label="Admin">
+      <button type="button" data-panel="dashboard" class="active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Overview">Übersicht</span></button>
+      <button type="button" data-panel="leads"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span data-en="Enquiries">Anfragen</span><b class="count hidden" id="navLeads"></b></button>
+      <button type="button" data-panel="site"><svg class="ic" aria-hidden="true"><use href="#i-page"/></svg><span data-en="Website">Website</span></button>
+      <button type="button" data-panel="photos"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span data-en="Photos">Fotos</span></button>
+      <button type="button" data-panel="pricing"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg><span data-en="Prices">Preise</span></button>
+      <button type="button" data-panel="checklists"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-en="Checklists">Checklisten</span></button>
+      <button type="button" data-panel="config"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span data-en="Import / export">Import / Export</span></button>
+    </nav>
+    <div class="side-foot">
+      <small data-en="Signed in as">Angemeldet als</small>
+      <span id="adminEmail"></span>
+      <button id="logoutBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span data-en="Sign out">Abmelden</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn" id="navOpen" type="button" aria-label="Menü öffnen" data-en-label="Open menu" aria-expanded="false" aria-controls="adminSide"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <h1 id="panelTitle">Übersicht</h1>
+      <div class="actions" id="topActions"><a class="btn ghost" href="/" target="_blank" rel="noopener"><span data-en="Open website">Website öffnen</span><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </header>
+    <div id="setupNotice" class="notice error hidden" role="alert"></div>
+
+    <section class="admin-panel active" data-panel-view="dashboard">
+      <div class="welcome"><img src="/assets/img/atrium-1600.webp" alt=""><div><p id="welcomeDate"></p><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><button class="btn ice" type="button" data-go="leads"><span data-en="View enquiries">Anfragen ansehen</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+      <div class="kpis"><div class="kpi hot"><span data-en="New enquiries">Neue Anfragen</span><strong id="statLeads">—</strong></div><div class="kpi "><span data-en="In progress">In Bearbeitung</span><strong id="statOpen">—</strong></div><div class="kpi "><span data-en="Open volume per month">Offenes Volumen pro Monat</span><strong id="statValue">—</strong></div><div class="kpi "><span data-en="Active photos">Aktive Fotos</span><strong id="statPhotos">—</strong></div></div>
+      <div class="dash">
+        <section class="card"><header class="card-head"><h3 data-en="Latest enquiries">Letzte Anfragen</h3><button class="link" type="button" data-go="leads" data-en="Show all">Alle anzeigen</button></header><div id="dashLeads" class="dash-leads"></div></section>
+        <section class="card"><header class="card-head"><h3 data-en="Enquiries per week">Anfragen pro Woche</h3></header><div id="dashWeeks" class="weeks"></div><h3 class="sub" data-en="By status">Nach Status</h3><div id="dashStatus" class="bars"></div><p class="hint" id="dashNote"></p></section>
+      </div>
+      <div class="quick">
+        <button type="button" data-go="pricing"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg><span data-en="Change prices">Preise ändern</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-go="photos"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span data-en="Upload a photo">Foto hochladen</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-go="checklists"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-en="Edit a checklist">Checkliste bearbeiten</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-go="site"><svg class="ic" aria-hidden="true"><use href="#i-page"/></svg><span data-en="Edit the texts">Texte bearbeiten</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </section>
 
-    <section class="pricing-section">
-      <div class="pricing-section-title"><span>02</span><div><h3>Leistungen</h3><p>Bezeichnung, Ein-Monats-Basis und Sichtbarkeit je Service.</p></div></div>
-      <div id="serviceAdminGrid" class="pricing-service-grid"></div>
+    <section class="admin-panel" data-panel-view="leads">
+      <p class="intro" data-en="Every enquiry from the website. Open a row to see all details.">Jede Anfrage von der Website. Öffnen Sie eine Zeile für alle Angaben.</p>
+      <div class="lead-tools"><div class="chips" id="leadFilter"></div><label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="leadSearch" type="search" placeholder="Name, Firma, E-Mail …" data-en-ph="Name, company, email …" aria-label="Anfragen durchsuchen" data-en-label="Search enquiries"></label></div>
+      <div id="leadRows" class="leads"></div>
     </section>
 
-    <section class="pricing-section">
-      <div class="pricing-section-title"><span>03</span><div><h3>Vertragslaufzeiten</h3><p>Nur der Basisanteil wird reduziert; der m²-Anteil bleibt unverändert.</p></div></div>
-      <div id="contractAdminGrid" class="pricing-grid three"></div>
+    <section class="admin-panel" data-panel-view="site">
+      <form id="siteForm">
+        <section class="card">
+          <header class="card-head"><div><h3 data-en="Homepage texts">Texte der Startseite</h3><p data-en="German and English side by side.">Deutsch und Englisch stehen nebeneinander.</p></div></header>
+          <div class="langs">
+<fieldset class="lang-col"><legend><b>DE</b> <span data-en="German">Deutsch</span></legend><label class="field"><span data-en="Small line above the title">Kleine Zeile über dem Titel</span><input name="hero_eyebrow"></label>
+<label class="field"><span data-en="Main title">Haupttitel</span><input name="hero_title"></label>
+<label class="field"><span data-en="Subtitle">Untertitel</span><textarea name="hero_subtitle" rows="3"></textarea></label>
+<label class="field"><span data-en="First button">Erster Button</span><input name="primary_cta_label"></label>
+<label class="field"><span data-en="Second button">Zweiter Button</span><input name="secondary_cta_label"></label>
+<label class="field"><span data-en="Offer: title">Angebot: Titel</span><input name="offer_title"></label>
+<label class="field"><span data-en="Offer: text">Angebot: Text</span><textarea name="offer_text" rows="2"></textarea></label>
+<label class="field"><span data-en="Service area">Servicegebiet</span><input name="service_area"></label></fieldset>
+<fieldset class="lang-col"><legend><b>EN</b> <span data-en="English">Englisch</span></legend><label class="field"><span data-en="Small line above the title">Kleine Zeile über dem Titel</span><input name="hero_eyebrow_en"></label>
+<label class="field"><span data-en="Main title">Haupttitel</span><input name="hero_title_en"></label>
+<label class="field"><span data-en="Subtitle">Untertitel</span><textarea name="hero_subtitle_en" rows="3"></textarea></label>
+<label class="field"><span data-en="First button">Erster Button</span><input name="primary_cta_label_en"></label>
+<label class="field"><span data-en="Second button">Zweiter Button</span><input name="secondary_cta_label_en"></label>
+<label class="field"><span data-en="Offer: title">Angebot: Titel</span><input name="offer_title_en"></label>
+<label class="field"><span data-en="Offer: text">Angebot: Text</span><textarea name="offer_text_en" rows="2"></textarea></label>
+<label class="field"><span data-en="Service area">Servicegebiet</span><input name="service_area_en"></label></fieldset>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><div><h3 data-en="Contact &amp; legal notice">Kontakt &amp; Impressum</h3><p data-en="Applies to both languages.">Gilt für beide Sprachen.</p></div></header>
+          <div class="grid2">
+<label class="field"><span data-en="Email">E-Mail</span><input name="email" type="email"></label>
+<label class="field"><span data-en="Phone">Telefon</span><input name="phone" type="tel"></label>
+<label class="field full"><span data-en="WhatsApp link">WhatsApp-Link</span><input name="whatsapp_url"></label>
+<label class="field"><span data-en="Owner">Inhaber</span><input name="legal_owner"></label>
+<label class="field"><span data-en="Postcode and city">PLZ und Stadt</span><input name="legal_postcode_city"></label>
+<label class="field full"><span data-en="Business address">Geschäftsanschrift</span><input name="legal_street" placeholder="Straße Hausnummer"></label>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><div><h3 data-en="Sizes">Größen</h3><p data-en="Title and header of the website.">Titel und Kopfzeile der Website.</p></div></header>
+          <div class="sizes"><div>
+<div class="range"><div class="range-top"><label for="heroTitleSize" data-en="Main title size">Größe des Haupttitels</label><span><b id="heroTitleSizeValue">64</b> px</span></div><div class="range-row"><input id="heroTitleSize" type="range" min="34" max="88" step="1" value="64"><input id="heroTitleSizeNumber" type="number" min="34" max="88" step="1" value="64" aria-label="Größe des Haupttitels (px)"></div><small data-en="Default: 64 px. Smaller automatically on small screens.">Standard: 64 px. Auf kleinen Bildschirmen automatisch kleiner.</small></div>
+<div class="range"><div class="range-top"><label for="headerLogoSize" data-en="Logo size">Größe des Logos</label><span><b id="headerLogoSizeValue">90</b> px</span></div><div class="range-row"><input id="headerLogoSize" type="range" min="90" max="250" step="5" value="90"><input id="headerLogoSizeNumber" type="number" min="90" max="250" step="5" value="90" aria-label="Größe des Logos (px)"></div><small data-en="90 to 250 px.">90 bis 250 px.</small></div>
+<div class="range"><div class="range-top"><label for="headerHeightSize" data-en="Header height">Höhe der Kopfzeile</label><span><b id="headerHeightSizeValue">100</b> px</span></div><div class="range-row"><input id="headerHeightSize" type="range" min="90" max="250" step="5" value="100"><input id="headerHeightSizeNumber" type="number" min="90" max="250" step="5" value="100" aria-label="Höhe der Kopfzeile (px)"></div><small data-en="A large logo automatically gets the height it needs.">Für ein großes Logo wird die nötige Höhe automatisch verwendet.</small></div>
+          </div><div class="logo-preview" id="headerLogoPreview"><span data-en="Preview">Vorschau</span><div id="headerLogoPreviewStage"><div class="brand" id="headerLogoPreviewBrand"><img class="mark" src="/assets/img/gmark.png" alt=""><img class="word" src="/assets/img/word.png" alt="FrankiFlow"></div></div><small><span data-en="Applied height:">Angewendete Höhe:</span> <span id="headerHeightAppliedValue">100</span> px</small></div></div>
+        </section>
+        <div class="save-bar"><span id="siteSaved" role="status"></span><button class="btn primary" type="submit" data-en="Save changes">Änderungen speichern</button></div>
+      </form>
+      <section id="homepageCmsV2" class="cms"></section>
     </section>
 
-    <section class="pricing-section">
-      <div class="pricing-section-title"><span>04</span><div><h3>Zusatzleistungen</h3><p>Fensterreinigung, Grundreinigung sowie Equipment und Reinigungsmittel.</p></div></div>
-      <div class="pricing-addon-grid">
-        <div class="pricing-mini-card">
-          <label class="pricing-toggle"><input id="windowEnabled" type="checkbox"><span class="pricing-switch"></span><strong>Fensterreinigung aktiv</strong></label>
-          <label class="pricing-field"><span>Basis</span><input id="windowBase" type="number" step="0.01"></label>
-          <label class="pricing-field"><span>Gradient €/Glas-m²</span><input id="windowGradient" type="number" step="0.01"></label>
-          <label class="pricing-field"><span>Mindestpreis</span><input id="windowMinimum" type="number" step="0.01"></label><div class="pricing-field window-contract-field"><span>Vertragsrabatt Fensterreinigung</span><small>Reduktion des Fensterpreises nach Vertragslaufzeit.</small><div id="windowContractGrid" class="pricing-grid two window-contract-grid"></div></div>
+    <section class="admin-panel" data-panel-view="photos">
+      <form id="photoForm" class="card upload">
+        <label class="drop" id="photoDrop" for="photoFile"><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required><img id="photoPreview" alt="" hidden><span class="drop-copy"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><strong data-en="Drop a photo here or choose one">Foto hier ablegen oder auswählen</strong><small>JPG, PNG, WebP, AVIF</small></span></label>
+        <div class="upload-fields">
+          <label class="field"><span data-en="Where should the photo appear?">Wo soll das Foto erscheinen?</span><select id="photoCategory"></select></label>
+          <label class="field"><span data-en="Title">Titel</span><input id="photoTitle"></label>
+          <label class="field"><span data-en="Image description">Bildbeschreibung</span><input id="photoAlt" placeholder="Was ist zu sehen?" data-en-ph="What does it show?"></label>
+          <label class="check"><input id="useAsHero" type="checkbox"><span data-en="Also use as the large opening image">Auch als großes Startbild verwenden</span></label>
+          <small data-en="Service pages show the first active photo of their category.">Service-Seiten zeigen das erste aktive Foto ihrer Kategorie.</small>
+          <div class="row"><button class="btn primary" type="submit" data-en="Upload photo">Foto hochladen</button><span id="photoNotice" role="status"></span></div>
         </div>
-        <div class="pricing-mini-card">
-          <label class="pricing-toggle"><input id="deepEnabled" type="checkbox"><span class="pricing-switch"></span><strong>Grundreinigung aktiv</strong></label>
-          <label class="pricing-field"><span>Bezeichnung</span><input id="deepAdminLabel"></label>
-          <label class="pricing-field"><span>Interner Kalkulationszuschlag</span><div class="pricing-input-suffix"><input id="deepSurcharge" type="number" step="0.1"><em>%</em></div><small>Nur intern. Der Prozentsatz wird dem Kunden nicht angezeigt.</small></label>
-        </div>
-        <div class="pricing-mini-card">
-          <label class="pricing-toggle"><input id="equipmentEnabled" type="checkbox"><span class="pricing-switch"></span><strong>Equipment aktiv</strong></label>
-          <label class="pricing-field"><span>Basis</span><input id="equipmentBase" type="number" step="0.01"></label>
-          <label class="pricing-field"><span>Gradient €/m²</span><input id="equipmentGradient" type="number" step="0.001"></label>
-        </div>
+      </form>
+      <h3 class="section-title" data-en="Current photos">Aktuelle Fotos</h3>
+      <div id="photoRows" class="photos"></div>
+    </section>
+
+    <section class="admin-panel" data-panel-view="pricing">
+      <div class="intro-row"><p class="intro" data-en="All price rules of the calculator. They apply on the website as soon as you save.">Alle Preisregeln des Preisrechners. Nach dem Speichern gelten sie sofort auf der Website.</p><a class="btn ghost" href="/calculator/?admin=1" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg><span data-en="Open calculator / invoice">Rechner / Rechnung öffnen</span></a></div>
+      <form id="pricingConfigForm">
+<section class="card rule"><header><span class="no">01</span><div><h3 data-en="Basics">Grundlagen</h3><p data-en="Price per square metre and minimum price.">Preis pro Quadratmeter und Mindestpreis.</p></div></header><div class="rule-body"><div class="grid2"><label class="field"><span data-en="Price per m²">Preis pro m²</span><span class="unit"><input id="generalGradient" type="number" min="0" step="0.0001"><em>€/m²</em></span></label><label class="field"><span data-en="Minimum price per visit">Mindestpreis pro Termin</span><span class="unit"><input id="minimumCharge" type="number" min="0" step="0.01"><em>€</em></span></label></div></div></section>
+<section class="card rule"><header><span class="no">02</span><div><h3 data-en="Services">Leistungen</h3><p data-en="Name, base price and visibility of each service.">Name, Basispreis und Sichtbarkeit je Leistung.</p></div></header><div class="rule-body"><div id="serviceAdminGrid" class="minis"></div></div></section>
+<section class="card rule"><header><span class="no">03</span><div><h3 data-en="Contract lengths">Vertragslaufzeiten</h3><p data-en="The discount applies to the base price only, not to the m² part.">Der Rabatt gilt nur für den Basispreis, nicht für den m²-Anteil.</p></div></header><div class="rule-body"><div id="contractAdminGrid" class="grid3"></div></div></section>
+<section class="card rule"><header><span class="no">04</span><div><h3 data-en="Extras">Zusatzleistungen</h3><p data-en="Windows, deep cleaning and equipment.">Fenster, Grundreinigung und Ausstattung.</p></div></header><div class="rule-body"><div class="minis">
+<div class="mini"><label class="switch"><input id="windowEnabled" type="checkbox"><i></i><strong data-en="Window cleaning on">Fensterreinigung aktiv</strong></label><label class="field"><span data-en="Base price">Basispreis</span><span class="unit"><input id="windowBase" type="number" min="0" step="0.01"><em>€</em></span></label><label class="field"><span data-en="Price per m² of glass">Preis pro Glas-m²</span><span class="unit"><input id="windowGradient" type="number" min="0" step="0.01"><em>€/m²</em></span></label><label class="field"><span data-en="Minimum price">Mindestpreis</span><span class="unit"><input id="windowMinimum" type="number" min="0" step="0.01"><em>€</em></span></label><div class="sub-block"><strong data-en="Discount by contract length">Rabatt nach Vertragslaufzeit</strong><div id="windowContractGrid" class="grid2"></div></div></div>
+<div class="mini"><label class="switch"><input id="deepEnabled" type="checkbox"><i></i><strong data-en="Deep cleaning on">Grundreinigung aktiv</strong></label><label class="field"><span data-en="Name">Bezeichnung</span><input id="deepAdminLabel"></label><label class="field"><span data-en="Internal surcharge">Interner Zuschlag</span><span class="unit"><input id="deepSurcharge" type="number" min="0" step="0.1"><em>%</em></span><small data-en="Internal only. Customers do not see the percentage.">Nur intern. Kunden sehen den Prozentsatz nicht.</small></label></div>
+<div class="mini"><label class="switch"><input id="equipmentEnabled" type="checkbox"><i></i><strong data-en="Equipment on">Ausstattung aktiv</strong></label><label class="field"><span data-en="Base price">Basispreis</span><span class="unit"><input id="equipmentBase" type="number" min="0" step="0.01"><em>€</em></span></label><label class="field"><span data-en="Price per m²">Preis pro m²</span><span class="unit"><input id="equipmentGradient" type="number" min="0" step="0.001"><em>€/m²</em></span></label></div>
+</div></div></section>
+<section class="card rule"><header><span class="no">05</span><div><h3 data-en="Discount &amp; VAT">Rabatt &amp; MwSt.</h3><p data-en="Offer for new customers and tax.">Angebot für Neukunden und Steuer.</p></div></header><div class="rule-body"><div class="minis">
+<div class="mini"><label class="switch"><input id="promoEnabled" type="checkbox"><i></i><strong data-en="New-customer offer on">Neukundenangebot aktiv</strong></label><label class="field"><span data-en="Name">Bezeichnung</span><input id="promoLabel"></label><label class="field"><span data-en="Discount in month 1">Rabatt im 1. Monat</span><span class="unit"><input id="promoPct" type="number" min="0" step="0.1"><em>%</em></span></label></div>
+<div class="mini"><label class="switch"><input id="vatEnabled" type="checkbox"><i></i><strong data-en="VAT option on">MwSt.-Option aktiv</strong></label><label class="field"><span data-en="VAT rate">MwSt.-Satz</span><span class="unit"><input id="vatPct" type="number" min="0" step="0.1"><em>%</em></span></label><label class="switch"><input id="vatDefault" type="checkbox"><i></i><strong data-en="Add by default">Standardmäßig hinzufügen</strong></label></div>
+</div></div></section>
+        <div class="save-bar"><span id="pricingSaveState" role="status"></span><button class="btn primary" type="submit" data-en="Save all prices">Alle Preise speichern</button></div>
+      </form>
+    </section>
+
+    <section class="admin-panel" data-panel-view="checklists">
+      <p class="intro" data-en="Customers see these checklists in the calculator and in the quotation PDF. German and English are saved together.">Diese Checklisten sehen Kunden im Preisrechner und im Angebots-PDF. Deutsch und Englisch werden zusammen gespeichert.</p>
+      <div id="checklistServiceTabs" class="chips"></div>
+      <div id="checklistEditor"></div>
+      <button id="addChecklistSection" class="btn ghost add" type="button" data-en="+ Add section">+ Bereich hinzufügen</button>
+      <div class="save-bar"><span id="checklistSaveState" role="status"></span><button id="saveChecklist" class="btn primary" type="button" data-en="Save checklist">Checkliste speichern</button></div>
+    </section>
+
+    <section class="admin-panel" data-panel-view="config">
+      <div class="two">
+        <section class="card"><h3 data-en="Download a backup">Sicherung herunterladen</h3><p data-en="Texts, prices and checklists as a file. Without passwords, photos or customer data.">Texte, Preise und Checklisten als Datei. Ohne Passwörter, Fotos und Kundendaten.</p><button id="exportBtn" class="btn primary" type="button" data-en="Export JSON">JSON exportieren</button></section>
+        <section class="card"><h3 data-en="Restore a backup">Sicherung einspielen</h3><p data-en="Overwrites texts, prices and checklists. Photos and customer data stay as they are.">Überschreibt Texte, Preise und Checklisten. Fotos und Kundendaten bleiben unverändert.</p><label class="field"><span data-en="JSON file">JSON-Datei</span><input id="importFile" type="file" accept="application/json"></label><button id="importBtn" class="btn ghost" type="button" data-en="Import JSON">JSON importieren</button><div id="importNotice" class="notice hidden" role="status"></div></section>
       </div>
     </section>
-
-    <section class="pricing-section">
-      <div class="pricing-section-title"><span>05</span><div><h3>Rabatt & MwSt.</h3><p>Neukundenangebot und Steuerdarstellung.</p></div></div>
-      <div class="pricing-addon-grid two-col">
-        <div class="pricing-mini-card">
-          <label class="pricing-toggle"><input id="promoEnabled" type="checkbox"><span class="pricing-switch"></span><strong>Neukundenangebot aktiv</strong></label>
-          <label class="pricing-field"><span>Bezeichnung</span><input id="promoLabel"></label>
-          <label class="pricing-field"><span>Rabatt im 1. Monat</span><div class="pricing-input-suffix"><input id="promoPct" type="number" step="0.1"><em>%</em></div></label>
-        </div>
-        <div class="pricing-mini-card">
-          <label class="pricing-toggle"><input id="vatEnabled" type="checkbox"><span class="pricing-switch"></span><strong>MwSt.-Option aktiv</strong></label>
-          <label class="pricing-field"><span>MwSt.-Satz</span><div class="pricing-input-suffix"><input id="vatPct" type="number" step="0.1"><em>%</em></div></label>
-          <label class="pricing-toggle compact"><input id="vatDefault" type="checkbox"><span class="pricing-switch"></span><strong>Standardmäßig hinzufügen</strong></label>
-        </div>
-      </div>
-    </section>
-
-    <div class="pricing-save-bar">
-      <div><strong id="pricingSaveState">Bereit</strong><small>Speichern veröffentlicht die Konfiguration sofort.</small></div>
-      <button class="btn btn-primary" type="submit">Alle Preisregeln speichern</button>
-    </div>
-  </form>
-</section>
-<section class="admin-panel" data-panel-view="checklists">
-  <div class="pricing-settings-head">
-    <div>
-      <span class="admin-kicker">LEISTUNGSUMFANG</span>
-      <h2>Checklisten · Deutsch & English</h2>
-      <p class="muted">Bearbeiten Sie die Leistungschecklisten, die Kunden im Preisrechner sehen und dem Angebot als PDF beigefügt werden. Deutsch und Englisch werden gemeinsam gespeichert.</p>
-    </div>
-  </div>
-  <div class="admin-card checklist-admin-card">
-    <div id="checklistServiceTabs" class="checklist-admin-tabs"></div>
-    <div id="checklistEditor"></div>
-    <div class="checklist-admin-actions">
-      <button id="addChecklistSection" class="btn btn-secondary" type="button">+ Bereich hinzufügen</button>
-      <button id="saveChecklist" class="btn btn-primary" type="button">Checkliste speichern</button>
-    </div>
-    <div id="checklistSaveState" class="notice hidden"></div>
-  </div>
-</section>
-<section class="admin-panel" data-panel-view="leads"><div class="admin-card"><h2>Anfragen</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Datum</th><th>Kunde</th><th>Leistung</th><th>Richtwert</th><th>Status</th><th>Kontakt</th></tr></thead><tbody id="leadRows"></tbody></table></div></div></section>
-<section class="admin-panel" data-panel-view="config"><div class="admin-card"><h2>Konfiguration exportieren</h2><p>Export enthält Website-Einstellungen und Preis-Konfiguration – keine Passwörter oder geheimen Schlüssel.</p><button id="exportBtn" class="btn btn-primary">JSON exportieren</button></div><div class="admin-card"><h2>Konfiguration importieren</h2><p class="muted">Importiert nur bekannte Website-/Preisfelder. Vorhandene Fotos und Kundendaten werden nicht gelöscht.</p><input id="importFile" type="file" accept="application/json"><button id="importBtn" class="btn btn-secondary" style="margin-top:12px">JSON importieren</button><div id="importNotice" class="notice hidden" style="margin-top:14px"></div></div></section>
-</main></div><script type="module" src="/assets/admin.js"></script></body></html>
+  </main>
+</div>
+<dialog id="confirmDialog" class="confirm"><form method="dialog"><h3></h3><p></p><div class="row"><button class="btn ghost" value="no" data-en="Cancel">Abbrechen</button><button class="btn danger" value="yes"></button></div></form></dialog>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/assets/password-toggle.js"></script>
+<script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { blockExternalNetwork } from './helpers.mjs';
+import { blockExternalNetwork, openingFinished } from './helpers.mjs';
 
 const NEON_STUB_MODULE = `
 const offlineResult = { data: null, error: { message: 'offline test' } };
@@ -73,6 +73,7 @@ test('homepage contact form still works when the backend is unavailable', async 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const initialUrl = page.url();
 
+  await openingFinished(page);
   const form = page.locator('#quoteForm');
   await form.locator('[name="customer_name"]').fill('Test User');
   await form.locator('[name="customer_email"]').fill('test@example.invalid');

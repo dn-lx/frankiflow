@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { blockExternalNetwork } from './helpers.mjs';
+import { blockExternalNetwork, openingFinished } from './helpers.mjs';
 
 // The database client comes from esm.sh. The contact form must not depend on it:
 // without a handler the browser submits natively and puts personal data into the URL.
@@ -24,6 +24,7 @@ async function stubBackend(page, { insertStatus = 201 } = {}) {
 }
 
 async function submitEnquiry(page) {
+  await openingFinished(page);
   const form = page.locator('#quoteForm');
   await form.locator('[name="customer_name"]').fill('Test User');
   await form.locator('[name="customer_email"]').fill('test@example.invalid');
@@ -68,7 +69,7 @@ test('contact form shows a fallback address when the enquiry cannot be saved', a
 });
 
 test('contact form never submits via GET when its own script is missing', async ({ page }) => {
-  await page.route('**/assets/contact-form.js*', route => route.abort());
+  await page.route('**/assets/js/site.js*', route => route.abort());
   const urls = recordUrls(page);
   await page.goto('/');
   await submitEnquiry(page);

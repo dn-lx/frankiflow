@@ -7,6 +7,30 @@
   publish = "public"
 
 [[redirects]]
+  from = "/wohnungsreinigung-frankfurt"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wohnungsreinigung-frankfurt/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/home-cleaning-frankfurt"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/home-cleaning-frankfurt/"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/admin"
   to = "/admin/"
   status = 301
@@ -56,6 +80,36 @@
   to = "/datenschutz/"
   status = 301
 
+[[redirects]]
+  from = "/company-policy"
+  to = "/company-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculator"
+  to = "/en/calculator/"
+  status = 301
+
+[[redirects]]
+  from = "/en/impressum"
+  to = "/en/impressum/"
+  status = 301
+
+[[redirects]]
+  from = "/en/datenschutz"
+  to = "/en/datenschutz/"
+  status = 301
+
+[[redirects]]
+  from = "/en/company-policy"
+  to = "/en/company-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/en"
+  to = "/en/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -63,7 +117,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.neon.tech https://*.supabase.co https://esm.sh https://ingesteer.services-prod.nsvcs.net; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.neon.tech https://esm.sh https://ingesteer.services-prod.nsvcs.net; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
 
 [[headers]]
   for = "/sitemap.xml"

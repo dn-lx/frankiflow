@@ -21,7 +21,7 @@ async function pageGeometry(page){
 }
 
 for(const width of widths){
-  test(`homepage V2 has no responsive overflow/collision at ${width}px`,async({page})=>{
+  test(`homepage has no responsive overflow or collision at ${width}px`,async({page})=>{
     await blockExternalNetwork(page);
     await page.setViewportSize({width,height:width<=430?844:900});
     await page.goto('/',{waitUntil:'domcontentloaded'});
@@ -29,66 +29,39 @@ for(const width of widths){
     const geometry=await pageGeometry(page);
     expect(geometry.scrollWidth,JSON.stringify(geometry.offenders,null,2)).toBeLessThanOrEqual(geometry.clientWidth+1);
 
-    if(width>=901){
-      const heading=await page.locator('.hero h1').boundingBox();
-      const visual=await page.locator('.hero-visual').boundingBox();
-      expect(heading).not.toBeNull();
-      expect(visual).not.toBeNull();
-      expect(heading.x+heading.width).toBeLessThanOrEqual(visual.x+1);
-    }
+    const heading=await page.locator('.opening h1').boundingBox();
+    expect(heading.x).toBeGreaterThanOrEqual(0);
+    expect(heading.x+heading.width).toBeLessThanOrEqual(width+1);
 
-    const signalBox=await page.locator('.signal-grid').boundingBox();
-    const signalCells=await page.locator('.signal-grid > div').evaluateAll(nodes=>nodes.map(el=>{
-      const r=el.getBoundingClientRect();return {left:r.left,right:r.right};
-    }));
-    for(const cell of signalCells){
-      expect(cell.left).toBeGreaterThanOrEqual(signalBox.x-1);
-      expect(cell.right).toBeLessThanOrEqual(signalBox.x+signalBox.width+1);
-    }
-
-    if(width<=900){
-      const menu=page.locator('.menu-btn');
+    const menu=page.locator('header.mast:not(.bar) [data-action="menu"]');
+    if(await menu.isVisible()){
       const menuBox=await menu.boundingBox();
       expect(menuBox.width).toBeGreaterThanOrEqual(44);
       expect(menuBox.height).toBeGreaterThanOrEqual(44);
+    }else{
+      await expect(page.locator('header.mast:not(.bar) nav')).toBeVisible();
     }
-
-    if(width<=680){
-      const heroVisual=await page.locator('.hero-visual').boundingBox();
-      const dashboard=await page.locator('.hero-dashboard').boundingBox();
-      const signal=await page.locator('.signal-strip').boundingBox();
-      expect(heroVisual).not.toBeNull();
-      expect(dashboard).not.toBeNull();
-      expect(signal).not.toBeNull();
-      expect(dashboard.y+dashboard.height).toBeLessThanOrEqual(signal.y+1);
-
-      await expect(page.locator('.ff-language-switch')).toBeVisible();
-    }
+    await expect(page.locator('header.mast:not(.bar) .langs')).toBeVisible();
   });
 
-  test(`calculator V2 has no responsive overflow at ${width}px`,async({page})=>{
+  test(`calculator has no responsive overflow at ${width}px and always shows a price`,async({page})=>{
     await blockExternalNetwork(page);
     await page.setViewportSize({width,height:width<=430?844:900});
-    await page.goto('/calculator/',{waitUntil:'domcontentloaded'});
+    await page.goto('/calculator/',{waitUntil:'load'});
+    await page.locator('#areaSqm').fill('180');
 
     const geometry=await pageGeometry(page);
     expect(geometry.scrollWidth,JSON.stringify(geometry.offenders,null,2)).toBeLessThanOrEqual(geometry.clientWidth+1);
 
     const bar=page.locator('#mobilePriceBar');
-    if(width<=680){
-      await expect(bar).toBeHidden();
-      const island=page.locator('#mobilePriceIsland');
-      await expect(island).toBeVisible();
-      const islandBox=await island.boundingBox();
-      expect(islandBox.x).toBeGreaterThanOrEqual(0);
-      expect(islandBox.x+islandBox.width).toBeLessThanOrEqual(width+1);
-    }else if(width<=900){
+    if(width<=900){
       await expect(bar).toBeVisible();
-      const barBox=await bar.boundingBox();
-      expect(barBox.x).toBeGreaterThanOrEqual(0);
-      expect(barBox.x+barBox.width).toBeLessThanOrEqual(width+1);
+      const box=await bar.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x+box.width).toBeLessThanOrEqual(width+1);
+      await expect(page.locator('#mobileMonthPrice')).toHaveText(/\d/);
     }else{
-      await expect(bar).toBeHidden();
+      await expect(page.locator('#result')).toBeInViewport();
     }
   });
 }

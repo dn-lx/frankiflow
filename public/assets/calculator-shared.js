@@ -21,11 +21,25 @@ export function checklistText(){return lang==='de'
 
 export function localizedServiceLabel(result){return lang==='en'?(SERVICE_EN[result.serviceKey]||result.service?.label||result.serviceKey):(result.service?.label||result.serviceKey)}
 
+export const isOnce=result=>result?.freq?.key==='once';
+
+// The wording around the prices: a one-off job has no months and no contract.
+export function priceTexts(result){
+  const w=(d,e)=>lang==='de'?d:e,once=isOnce(result);
+  return {
+    caption:result.promoPct?(once?w('Einmalig, als Neukunde','One-off, as a new customer'):w('1. Vertragsmonat','1st contract month')):(once?w('Gesamt, einmalig','Total, one-off'):w('Monatlicher Betrag','Monthly amount')),
+    line:once?`${money(result.monthly)} ${w('einmalig','one-off')}`:`${money(result.monthly)} / ${w('Monat','month')}`,
+    regular:once?w('Gesamt, einmalig','Total, one-off'):w('Regulärer Monat','Regular month'),
+    promo:once?w('Mit Neukundenrabatt','With new-customer discount'):w('1. Monat mit Neukundenrabatt','1st month with new-customer discount'),
+    term:once?[w('Häufigkeit','Frequency'),w('Einmalig','One-off')]:[w('Vertragslaufzeit','Contract duration'),`${result.months} ${result.months===1?t('month'):t('months')}`]
+  };
+}
+
 export function summaryRows(result){
   const visitWord=lang==='de'?'Termin':'visit';
   const rows=[];
   rows.push([lang==='de'?'Leistung':'Service',localizedServiceLabel(result)]);
-  rows.push([lang==='de'?'Häufigkeit':'Frequency',`${result.visits} ${t('visitsMonth')}`]);
+  rows.push([lang==='de'?'Häufigkeit':'Frequency',isOnce(result)?(lang==='de'?'Einmalig':'One-off'):result.visits===1?(lang==='de'?'1 Termin/Monat':'1 visit/month'):`${result.visits} ${t('visitsMonth')}`]);
   if(result.windowOnly)rows.push([lang==='de'?'Glasfläche':'Glass area',`${Number(result.windowArea||0)} m²`]);
   else rows.push([lang==='de'?'Reinigungsfläche':'Floor area',`${Number(result.area||0)} m²`]);
   if(!result.windowOnly&&result.floorVisit>0)rows.push([lang==='de'?'Reinigung / Termin':'Cleaning / visit',money(result.floorVisit)]);
@@ -34,7 +48,7 @@ export function summaryRows(result){
   if(result.windowReductionPct>0&&result.windowCharge>0)rows.push([lang==='de'?'Fenster-Laufzeitvorteil':'Window contract saving',`−${result.windowReductionPct}%`]);
   if(result.reductionPct>0&&!result.windowOnly)rows.push([lang==='de'?'Laufzeitvorteil Reinigung':'Cleaning contract saving',`−${result.reductionPct}%`]);
   rows.push([lang==='de'?'Gesamt / Termin':'Total / visit',money(result.visitTotal)]);
-  rows.push([lang==='de'?'Vertragslaufzeit':'Contract duration',`${result.months} ${result.months===1?t('month'):t('months')}`]);
+  if(!isOnce(result))rows.push([lang==='de'?'Vertragslaufzeit':'Contract duration',`${result.months} ${result.months===1?t('month'):t('months')}`]);
   return rows;
 }
 

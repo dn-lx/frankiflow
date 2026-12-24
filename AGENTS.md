@@ -14,7 +14,7 @@ Read [.agents/skills/frankiflow/SKILL.md](.agents/skills/frankiflow/SKILL.md) wh
 - Preserve existing validation, authorization, error handling, accessibility, and German/English behavior when simplifying.
 - Verify the affected behavior and report checks and limitations. Do not weaken tests to hide a failure.
 
-Keep the static frontend, Supabase boundary, and current hosting layout. Run `npm run check` and `npm test` before committing relevant JavaScript changes. See the project skill for active entry points and manual checks.
+Keep the static frontend, the Neon and Netlify boundary, and current hosting layout. Run `npm run check` and `npm test` before committing relevant JavaScript changes. See the project skill for active entry points and manual checks.
 
 ## FrankiFlow Projects shared agent stack
 
@@ -28,7 +28,7 @@ Use these repository-local skills when relevant:
 - [Release Readiness](.agents/skills/release-readiness/SKILL.md) before a `develop` to `main` release review.
 - [PostHog Analytics](.agents/skills/posthog-analytics/SKILL.md) for analytics/flags/release evidence when connected.
 - [Firecrawl Research](.agents/skills/firecrawl-research/SKILL.md) for public-web search, route mapping and bounded crawl verification.
-- [Security Boundary Review](.agents/skills/security-boundary-review/SKILL.md) for authentication, Supabase, storage or customer-data changes.
+- [Security Boundary Review](.agents/skills/security-boundary-review/SKILL.md) for authentication, database, storage or customer-data changes.
 
 The agentic stack status is tracked in [docs/AGENTIC-STACK-STATUS.md](docs/AGENTIC-STACK-STATUS.md). Current source, tests and accepted ADRs override agent memory, compressed context or stale graph output.
 

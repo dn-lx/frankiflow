@@ -2,17 +2,16 @@ import { test, expect } from '@playwright/test';
 import { blockExternalNetwork } from './helpers.mjs';
 
 const pages=[
+  '/en/calculator/',
   '/impressum/',
   '/datenschutz/',
   '/company-policy/',
   '/bueroreinigung-frankfurt/',
-  '/wohnungsreinigung-frankfurt/',
   '/airbnb-reinigung-frankfurt/',
   '/treppenhausreinigung-frankfurt/',
   '/grundreinigung-frankfurt/',
   '/objektbetreuung-frankfurt/',
   '/en/office-cleaning-frankfurt/',
-  '/en/home-cleaning-frankfurt/',
   '/en/airbnb-cleaning-frankfurt/',
   '/en/stairwell-cleaning-frankfurt/',
   '/en/deep-cleaning-frankfurt/',
