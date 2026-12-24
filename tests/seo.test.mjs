@@ -32,6 +32,9 @@ test('structured data is valid and repeats only questions the visitor can read',
     const items = JSON.parse(json)['@graph'], business = items[0];
     assert.equal(business['@id'], `${site}/#business`);
     assert.ok(business.address.streetAddress && business.address.postalCode);
+    assert.equal(business.openingHoursSpecification.dayOfWeek.length, 5);
+    assert.ok(html.includes(`href="${business.hasMap}"`), `${path}: link to the Google profile`);
+    assert.ok(html.includes(`${business.openingHoursSpecification.opens}–${business.openingHoursSpecification.closes}`), `${path}: opening hours are visible`);
     const faq = items.find(i => i['@type'] === 'FAQPage');
     const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map(m => [text(m[1]), text(m[2])]);
     if (faq) assert.deepEqual(faq.mainEntity.map(q => [text(q.name), text(q.acceptedAnswer.text)]), visible, path);

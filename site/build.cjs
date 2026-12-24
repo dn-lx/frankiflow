@@ -33,7 +33,7 @@ function footer(l){const t=(d,e)=>l?e:d,c=X.contact;return `<footer class="foot"
 <div class="fbrand"><a class="brand" href="${home(l)}" aria-label="FrankiFlow"><img class="ffmark" src="/assets/img/gmark.webp" alt=""><img class="ffword" src="/assets/img/word.webp" alt=""></a><p>${t('Gebäudereinigung & Objektbetreuung','Building cleaning & property care')}<br>${X.area[l]}</p><p><a href="${calcUrl(l)}">${t('Preis direkt einschätzen? Preisrechner öffnen','Want a quick estimate? Open the calculator')} ↗</a></p></div>
 <div><h3>${t('Leistungen','Services')}</h3>${services.map((s,i)=>`<a href="${s.url(l)}">${s.name[l]}</a>`).join('')}</div>
 <div><h3>FrankiFlow</h3><a href="${home(l)}#about">${t('Über uns','About us')}</a><a href="${home(l)}#faq">FAQ</a><a href="${calcUrl(l)}">${t('Preisrechner','Calculator')}</a><a href="${home(l)}#kontakt">${t('Angebot anfragen','Request a quote')}</a></div>
-<div><h3>${t('Kontakt','Contact')}</h3><a href="tel:${c.tel}">${c.phone}</a><a href="mailto:${c.mail}">${c.mail}</a><a href="${c.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div><h3>${t('Kontakt','Contact')}</h3><a href="tel:${c.tel}">${c.phone}</a><a href="mailto:${c.mail}">${c.mail}</a><a href="${c.wa}" target="_blank" rel="noopener">WhatsApp</a><span>${SEO.hours.text[l]}</span><a href="${SEO.google.profile}" target="_blank" rel="noopener">${t('Google-Profil','Google profile')} ↗</a><a href="${SEO.google.review}" target="_blank" rel="noopener">${t('Bei Google bewerten','Review us on Google')} ↗</a></div>
 </div>
 <p class="giant" aria-hidden="true">${(l?'More than cleaning.':'Mehr als Reinigung.').split(' ').map(w=>`<span><b>${w}</b></span>`).join(' ')}</p>
 <div class="legalrow"><span>© 2026 FrankiFlow. ${t('Mehr als Reinigung.','More than cleaning.')}</span><span>${t('Betriebsnummer','Company no.')} 4323852</span><a href="${l?'/en':''}/impressum/">${t('Impressum','Legal notice')}</a><a href="${l?'/en':''}/datenschutz/">${t('Datenschutz','Privacy policy')}</a><a href="${l?'/en':''}/company-policy/">Company Policy</a><button type="button" data-action="credit">${t('Bildnachweise','Photo credits')}</button></div>
@@ -41,7 +41,7 @@ function footer(l){const t=(d,e)=>l?e:d,c=X.contact;return `<footer class="foot"
 
 // Structured data: one business entry that every page points to.
 const biz={'@id':X.site+'/#business'};
-const business={...JSON.parse(X.ld),...biz,'@context':undefined,image:X.site+'/assets/img/og.jpg',logo:X.site+'/assets/img/gmark.png',address:{'@type':'PostalAddress',streetAddress:SEO.address.street,postalCode:SEO.address.postcode,addressLocality:SEO.address.city,addressRegion:'Hessen',addressCountry:'DE'}};
+const business={...JSON.parse(X.ld),...biz,'@context':undefined,image:X.site+'/assets/img/og.jpg',logo:X.site+'/assets/img/gmark.png',address:{'@type':'PostalAddress',streetAddress:SEO.address.street,postalCode:SEO.address.postcode,addressLocality:SEO.address.city,addressRegion:'Hessen',addressCountry:'DE'},openingHoursSpecification:{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:SEO.hours.opens,closes:SEO.hours.closes},hasMap:SEO.google.profile,sameAs:[SEO.google.profile]};
 const faqLd=(list,l)=>({'@type':'FAQPage',mainEntity:list.map(f=>({'@type':'Question',name:f.q[l],acceptedAnswer:{'@type':'Answer',text:f.a[l]}}))});
 const crumbs=(l,name,p)=>({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:l?'Home':'Startseite',item:X.site+home(l)},{'@type':'ListItem',position:2,name,item:X.site+p}]});
 const graph=(...items)=>({'@context':'https://schema.org','@graph':[business,...items]});
@@ -100,7 +100,7 @@ function form(l,sel=''){const t=(d,e)=>l?e:d;return `<form id="quoteForm" method
 <button class="cta wide" type="submit">${t('Anfrage senden','Send enquiry')} ${arrow}</button></form>`}
 function enquiry(l,sel=''){const t=(d,e)=>l?e:d,c=X.contact;return `<section class="ask" id="kontakt"><div class="askcopy">${pic('chairs',{sizes:'(max-width:980px) 100vw,45vw'})}<div>
 <h2 data-rise>${X.titles.ask[l]}</h2><p>${t('Beschreiben Sie kurz Ihr Objekt und Ihren Bedarf. Wir melden uns persönlich bei Ihnen.','Briefly describe your property and what you need. We will get back to you personally.')}</p>
-<dl><div><dt>${t('Telefon','Phone')}</dt><dd><a href="tel:${c.tel}">${c.phone}</a></dd></div><div><dt>${t('E-Mail','Email')}</dt><dd><a href="mailto:${c.mail}">${c.mail}</a></dd></div><div><dt>${t('Einsatzgebiet','Service area')}</dt><dd>${X.area[l]}</dd></div></dl>
+<dl><div><dt>${t('Telefon','Phone')}</dt><dd><a href="tel:${c.tel}">${c.phone}</a></dd></div><div><dt>${t('E-Mail','Email')}</dt><dd><a href="mailto:${c.mail}">${c.mail}</a></dd></div><div><dt>${t('Öffnungszeiten','Opening hours')}</dt><dd>${SEO.hours.text[l]}</dd></div><div><dt>${t('Einsatzgebiet','Service area')}</dt><dd>${X.area[l]}</dd></div></dl>
 <a class="cta wa" href="${c.wa}" target="_blank" rel="noopener">${t('Direkt per WhatsApp schreiben','Message us on WhatsApp')} ${arrow}</a></div></div>
 <div class="askform"><p class="lead">${t('Kostenlos und unverbindlich anfragen','Free, non-binding enquiry')}</p>${form(l,sel)}</div></section>`}
 

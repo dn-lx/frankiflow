@@ -2,6 +2,9 @@
 // [German, English]. Answers only repeat what the site, the checklists and the calculator already promise.
 const area={q:['Reinigen Sie auch außerhalb von Frankfurt?','Do you also work outside Frankfurt?'],a:['Ja. Wir arbeiten in Frankfurt am Main, in Nürnberg und nach Absprache im jeweiligen Umland. Nennen Sie uns in der Anfrage einfach Ihre Postleitzahl.','Yes. We work in Frankfurt am Main, in Nuremberg and, by arrangement, in the surrounding areas. Simply include your postcode in the enquiry.']};
 module.exports={
+// Same opening hours as the Google Business Profile: change both together.
+hours:{opens:'08:00',closes:'17:30',text:['Mo–Fr 08:00–17:30 Uhr','Mon–Fri 08:00–17:30']},
+google:{profile:'https://www.google.com/maps?cid=4076233409311403800',review:'https://search.google.com/local/writereview?placeid=ChIJTd__JIlvDG4RGO-VX7CwkTg'},
 address:{street:'Seehofstraße 20',postcode:'60594',city:'Frankfurt am Main'},
 home:{desc:['Gebäudereinigung in Frankfurt am Main und Nürnberg: Büros, Treppenhäuser, Ferienwohnungen, Grundreinigung und Objektbetreuung. Preis online berechnen.','Cleaning company in Frankfurt and Nuremberg for offices, stairwells, holiday rentals, deep cleaning and property care. Get your estimate online.']},
 calculator:{title:['Reinigungskosten berechnen: Preisrechner | FrankiFlow','Cleaning Cost Calculator Frankfurt | FrankiFlow'],desc:['Was kostet die Reinigung? Richtpreis für Büro, Ferienwohnung, Treppenhaus oder Fenster in Frankfurt und Nürnberg berechnen – kostenlos und ohne Registrierung.','What does cleaning cost? Get an estimate for offices, holiday rentals, stairwells or windows in Frankfurt and Nuremberg – free and without registration.']},
