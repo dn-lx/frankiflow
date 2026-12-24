@@ -56,7 +56,7 @@ flowchart LR
   end
 
   Resend["Resend: sends email"]
-  ESM["esm.sh: delivers two code libraries"]
+  ESM["esm.sh: delivers one code library"]
   Stats["Netlify function: page statistics"]
 
   Static -->|"sends pages"| Pages
@@ -627,7 +627,7 @@ flowchart LR
 | **Token** | A temporary pass that proves who you are. |
 | **Row level security** | Database rules about who may see or change each row. |
 | **Resend** | A service that sends email. |
-| **esm.sh** | A website that delivers code libraries to the browser. |
+| **esm.sh** | A website that delivers a code library to the browser (the PDF library is part of the site itself). |
 | **Library** | Code written by others that we reuse. |
 | **Environment variable** | A setting stored on the server, outside the code. Often secret. |
 | **Build** | The preparation step before publishing. |

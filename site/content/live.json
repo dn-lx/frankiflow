@@ -4,18 +4,18 @@
    {
     "slug": "bueroreinigung-frankfurt",
     "title": "Büroreinigung Frankfurt | FrankiFlow",
-    "desc": "Zuverlässige, planbare Büroreinigung für Unternehmen, Praxen und Gewerbeflächen in Frankfurt. Jetzt Preis berechnen oder Angebot anfragen.",
+    "desc": "Zuverlässige, planbare Büroreinigung für Unternehmen, Arztpraxen und Gewerbeflächen in Frankfurt. Jetzt Preis berechnen oder Angebot anfragen.",
     "h1": "Büroreinigung in Frankfurt am Main",
-    "lead": "Zuverlässige, planbare Büroreinigung für Unternehmen, Praxen und Gewerbeflächen in Frankfurt.",
+    "lead": "Zuverlässige, planbare Büroreinigung für Unternehmen, Arztpraxen und Gewerbeflächen in Frankfurt.",
     "body": "<p>Saubere Arbeitsplätze, Gemeinschaftsbereiche und Sanitärflächen tragen zu einem professionellen Eindruck und einem angenehmen Arbeitsumfeld bei. FrankiFlow stimmt den Reinigungsumfang mit Ihrem Betrieb ab – von der regelmäßigen Unterhaltsreinigung bis zu zusätzlichen Leistungen nach Bedarf.</p><p>Für wiederkehrende Büroreinigung können Reinigungsrhythmus, Einsatzzeiten, Material und Checklisten vorab klar festgelegt werden. Auf Wunsch sind auch Reinigungsnachweise möglich.</p><p>Der Preis richtet sich unter anderem nach Fläche, Häufigkeit und Leistungsumfang. Nutzen Sie den FrankiFlow Preisrechner für eine erste Orientierung oder senden Sie uns Ihre Objektangaben für ein individuelles Angebot.</p><h2>Warum FrankiFlow?</h2><p>Direkter Ansprechpartner, klare Leistungsabsprachen und flexible Einsatzplanung für Frankfurt am Main.</p>",
     "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"Service\", \"name\": \"Büroreinigung Frankfurt\", \"serviceType\": \"Büroreinigung, office cleaning\", \"provider\": {\"@type\": \"CleaningService\", \"name\": \"FrankiFlow Gebäudereinigung & Objektbetreuung\", \"url\": \"https://frankiflow.de/\", \"telephone\": \"+49 176 62493041\", \"email\": \"info@frankiflow.de\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Frankfurt am Main\"}, \"url\": \"https://frankiflow.de/bueroreinigung-frankfurt/\"}"
    },
    {
     "slug": "en/office-cleaning-frankfurt",
     "title": "Office Cleaning Frankfurt | FrankiFlow",
-    "desc": "Reliable, predictable office cleaning for companies, practices and commercial premises in Frankfurt. Calculate an estimate or request a quote.",
+    "desc": "Reliable, predictable office cleaning for companies, medical practices and commercial premises in Frankfurt. Calculate an estimate or request a quote.",
     "h1": "Office cleaning in Frankfurt am Main",
-    "lead": "Reliable, predictable office cleaning for companies, practices and commercial premises in Frankfurt.",
+    "lead": "Reliable, predictable office cleaning for companies, medical practices and commercial premises in Frankfurt.",
     "body": "<p>Clean workspaces, shared areas and sanitary facilities support a professional impression and a pleasant working environment. FrankiFlow agrees the cleaning scope with your business, from recurring maintenance cleaning to additional services when required.</p><p>For recurring office cleaning, frequency, service times, supplies and checklists can be agreed in advance. Service records can also be provided on request.</p><p>Pricing depends on factors such as area, frequency and scope. Use the FrankiFlow calculator for an initial estimate or send us your property details for an individual quote.</p><h2>Why FrankiFlow?</h2><p>Direct contact, clear service agreements and flexible scheduling for Frankfurt am Main.</p>",
     "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"Service\", \"name\": \"Office Cleaning Frankfurt\", \"serviceType\": \"Büroreinigung, office cleaning\", \"provider\": {\"@type\": \"CleaningService\", \"name\": \"FrankiFlow Gebäudereinigung & Objektbetreuung\", \"url\": \"https://frankiflow.de/\", \"telephone\": \"+49 176 62493041\", \"email\": \"info@frankiflow.de\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Frankfurt am Main\"}, \"url\": \"https://frankiflow.de/en/office-cleaning-frankfurt/\"}"
    }

@@ -44,7 +44,7 @@ export const translations={
   'Passend zu Ihrem Objekt.':'Tailored to your property.',
   'Von regelmäßiger Büroreinigung bis zum flexiblen Airbnb-Turnover – mit klar definierten Leistungen und direkter Kommunikation.':'From regular office cleaning to flexible Airbnb turnovers – with clearly defined services and direct communication.',
   'Büroreinigung':'Office cleaning',
-  'Regelmäßige Reinigung für Büros, Praxen und Gewerbeflächen – diskret, planbar und auf Ihren Betrieb abgestimmt.':'Regular cleaning for offices, practices and commercial spaces – discreet, predictable and tailored to your operation.',
+  'Regelmäßige Reinigung für Büros, Arztpraxen und Gewerbeflächen – diskret, planbar und auf Ihren Betrieb abgestimmt.':'Regular cleaning for offices, medical practices and commercial spaces – discreet, predictable and tailored to your operation.',
   'regelmäßig':'regular',
   'Gewerbe':'commercial',
   'Checkliste':'checklist',

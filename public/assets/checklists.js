@@ -154,6 +154,33 @@ export const CHECKLISTS = {
       ['Fensterbänke innen reinigen','Clean interior window sills'],
       ['Fensterbänke außen reinigen, soweit sicher zugänglich und vereinbart','Clean exterior window sills where safely accessible and agreed']
     ]}
+  ],
+  objektbetreuung: [
+    {title:['Objektkontrolle','Property check'],items:[
+      ['Vereinbarten Rundgang durch das Objekt machen','Walk through the property as agreed'],
+      ['Eingang, Flure und Gemeinschaftsflächen ansehen','Look over the entrance, corridors and shared areas'],
+      ['Fenster und Türen auf Verschluss prüfen','Check that windows and doors are closed'],
+      ['Sichtbare Schäden oder Auffälligkeiten notieren','Note visible damage or anything unusual'],
+      ['Sauberkeit und Reinigungsbedarf prüfen','Check cleanliness and whether cleaning is needed']
+    ]},
+    {title:['Schlüssel & Übergaben','Keys & handovers'],items:[
+      ['Schlüssel nach Absprache entgegennehmen und übergeben','Receive and hand over keys as agreed'],
+      ['Übergabetermine abstimmen','Arrange handover appointments'],
+      ['Zugang für vereinbarte Termine ermöglichen','Provide access for agreed appointments'],
+      ['Zustand bei der Übergabe festhalten','Record the condition at handover']
+    ]},
+    {title:['Organisation & Rückmeldung','Organisation & feedback'],items:[
+      ['Kleine organisatorische Aufgaben am Objekt erledigen','Take care of small organisational tasks on site'],
+      ['Reinigungstermine mit der Objektbetreuung abstimmen','Coordinate cleaning visits with the property care'],
+      ['Rückmeldung nach dem Termin geben','Report back after the visit'],
+      ['Offene Punkte mit Ihnen besprechen','Discuss open points with you']
+    ]},
+    {title:['Nur nach ausdrücklicher Vereinbarung','Only by explicit agreement'],optional:true,items:[
+      ['Regelmäßige Kontrollen in festem Rhythmus','Regular checks on a fixed schedule'],
+      ['Betreuung zwischen Gästewechseln in Ferienwohnungen','Care between guest changeovers in holiday rentals'],
+      ['Fotos zur Rückmeldung','Photos with the report'],
+      ['Verbrauchsmaterial prüfen und auffüllen','Check and refill supplies']
+    ]}
   ]
 };
 

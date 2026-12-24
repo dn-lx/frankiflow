@@ -40,8 +40,8 @@ function dismissIntro(){
  if(inside)$('.mast .brand').focus({preventScroll:true});
  onScroll();
 }
-// The music is always on. Browsers only let it be heard after the visitor's first click, tap or key press,
-// so the opening waits for that click: animation and music then start together.
+// The music is always on and starts with the opening. Browsers that keep a page silent until the visitor's first click,
+// tap or key press let it join at that moment, in step with the animation.
 let ctx,source,master,musicTrack,loading,wanted=false,startedAt=0,sourceOffset=0;
 const bedStart=6.3,trackLength=5212800/96000;
 function audioReady(){
@@ -106,26 +106,17 @@ function beginIntro(){
  else tl.to('.wing',{yPercent:i=>i===0?-51:51,ease:'power3.inOut',duration:1.42},4.18);
 }
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-async function soundAllowed(){
- audioReady();if(ctx.state==='running')return true;
- await Promise.race([ctx.resume().catch(()=>{}),pause(250)]);return ctx.state==='running';
-}
+const complete=()=>document.readyState==='complete'?0:new Promise(r=>addEventListener('load',r,{once:true}));
+// Starts the opening by itself once pictures, fonts and music are ready; a slow connection holds it back for four seconds at most.
 async function openCurtain(){
  const mine=curtainBox.firstElementChild,current=()=>!curtainBox.hidden&&curtainBox.firstElementChild===mine&&!activeIntro;
- try{
-  if(window.AudioContext&&!await soundAllowed()&&current()){
-   const button=$('.enter',curtainBox);curtainBox.classList.add('waiting');button.hidden=false;
-   await new Promise(r=>curtainBox.onclick=r);
-   curtainBox.onclick=null;ctx.resume().catch(()=>{});
-   if(document.activeElement===button){curtainBox.tabIndex=-1;curtainBox.focus({preventScroll:true})}
-   curtainBox.classList.remove('waiting');button.remove();
-  }
-  if(window.AudioContext&&current())await Promise.race([loading,pause(3000)]);
- }catch(e){console.warn('Music unavailable',e)}
+ if(window.AudioContext)try{audioReady();if(ctx.state!=='running')ctx.resume().catch(()=>{})}catch(e){console.warn('Music unavailable',e)}
+ const pictures=$$('img',curtainBox).map(i=>i.decode().catch(()=>{}));
+ await Promise.race([Promise.all([complete(),document.fonts?.ready,loading,...pictures]),pause(4000)]);
  if(current())beginIntro();
 }
 function displayIntro(){
- activeIntro=false;curtainBox.onclick=null;curtainBox.classList.remove('waiting');
+ activeIntro=false;
  site.inert=true;curtainBox.hidden=false;
  const wing='<div class="wing"><img src="/assets/img/stairs-1650.webp" srcset="/assets/img/stairs-900.webp 900w,/assets/img/stairs-1650.webp 1650w" sizes="100vw" alt=""></div>';
  const mark='<img src="/assets/img/gmark.png" alt="">';
@@ -135,7 +126,7 @@ function displayIntro(){
  <div class="frameSet" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="core"><div class="sigil"><img class="faint" style="opacity:1" src="/assets/img/gmark.png" alt="">${slices}<img class="flood" src="/assets/img/gmark.png" alt="">${gleam}</div>
  <img class="logotype" src="/assets/img/word.png" alt="FrankiFlow">
- <div class="progress"><output aria-live="off">0 %</output><div class="trackline"><i></i></div><button class="enter" type="button" hidden>${t('Eintreten','Enter')}</button></div></div>
+ <div class="progress"><output aria-live="off">0 %</output><div class="trackline"><i></i></div></div></div>
  <div class="scope"><span>Frankfurt am Main</span><i></i><span>${t('Nürnberg','Nuremberg')}</span></div>`;
  document.documentElement.classList.remove('will-intro');
  if(!motionPref.matches)gsap.from('#arrival .core',{opacity:.55,y:9,duration:.42,clearProps:'transform,opacity'});
@@ -183,10 +174,6 @@ function mount(){
   scenes.push(()=>{const p=travel(wipe);if(p===0||p===1)held=false;if(!held){const v=clamp((p-.08)/.74)*100;range.value=v;set(v)}});
  }
  watch($$('.nums dd'),(el,io)=>{el.classList.add('in');io.unobserve(el)},{threshold:.5});
-
- const tabs=$$('[role=tab]');
- const pick=i=>{tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;$('#ap'+k).hidden=k!==i});$$('.audpic img').forEach((m,k)=>m.classList.toggle('on',k===i))};
- tabs.forEach((b,i)=>{on(b,'click',()=>pick(i));on(b,'keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}})});
 
  const steps=$$('.proc li'),pics=$$('.procpic img');if(steps.length)scenes.push(()=>{
   const mid=innerHeight*(innerWidth>980?.52:.72);let cur=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)cur=i});
