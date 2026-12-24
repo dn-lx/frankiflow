@@ -9,3 +9,8 @@ const source = readFileSync(file, 'utf8');
 const next = source.replace(/neonDataUrl: '[^']*'/, () => `neonDataUrl: ${JSON.stringify(url).replaceAll('"', "'")}`);
 if (next === source) throw new Error('neonDataUrl was not found in config.js.');
 writeFileSync(file, next);
+
+// Preview deploys such as develop must not appear in search results next to the real site.
+if (process.env.CONTEXT && process.env.CONTEXT !== 'production') {
+  writeFileSync(new URL('../public/_headers', import.meta.url), '/*\n  X-Robots-Tag: noindex\n');
+}

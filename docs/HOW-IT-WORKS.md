@@ -508,7 +508,7 @@ All paths start in the project folder.
 | Privacy page | `site/content/` and `site/build.cjs` |
 | Who may read or write data | `neon/access.sql` (careful: security) |
 | Redirects and security rules | `netlify.toml` |
-| What Google sees | `site/build.cjs` (page titles, sitemap, robots) |
+| What Google sees | `site/content/seo.cjs` (page titles, descriptions, photo descriptions, questions on the service pages); `site/build.cjs` (business data, sitemap, robots) |
 
 ## 10. Every file in public/assets
 
