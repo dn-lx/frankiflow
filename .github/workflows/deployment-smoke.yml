@@ -53,8 +53,8 @@ jobs:
         run: |
           set -euo pipefail
           body="$(curl -fsSL --max-time 20 "$BASE_URL/calculator/")"
-          printf '%s' "$body" | grep -q "FRANKIFLOW PREISRECHNER" || {
-            echo "::error::Calculator route is missing expected V2 content"
+          printf '%s' "$body" | grep -q 'id="calculatorForm"' || {
+            echo "::error::Calculator route is missing the calculator form"
             exit 1
           }
 
