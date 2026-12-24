@@ -262,7 +262,7 @@ async function savePricing(e){
 }
 
 /* ---------- Checklists ---------- */
-const checklistKeyOrder=['buero','airbnb','treppenhaus','deep','windows'];
+const checklistKeyOrder=['buero','airbnb','treppenhaus','deep','objektbetreuung','windows'];
 const checklistServiceName=row=>en()?(row.label_en||row.label_de||row.service_key):(row.label_de||row.service_key);
 function normalizeChecklistSections(value){return Array.isArray(value)?value.map(section=>({title_de:String(section?.title_de||''),title_en:String(section?.title_en||''),optional:!!section?.optional,items:Array.isArray(section?.items)?section.items.map(item=>({de:String(item?.de||''),en:String(item?.en||'')})):[]})):[]}
 const fetchChecklists=()=>db.from('frankiflow_checklists').select('service_key,label_de,label_en,sections,updated_at').order('service_key');

@@ -502,7 +502,7 @@ All paths start in the project folder.
 | Phone number or email shown | `/admin/`. Also written in `config.js`, `site/content/` and the PDF code |
 | A service page, for example office cleaning | `site/content/text.cjs` |
 | Photos | `/admin/`, photos tab |
-| Checklists | `/admin/`, checklists tab. Backup copy: `public/assets/checklists.js` |
+| Checklists (calculator, PDFs and the lists on the service pages) | `/admin/`, checklists tab. Backup copy: `public/assets/checklists.js` |
 | Admin screen | `public/admin/index.html` and `public/assets/admin-base.js` |
 | Impressum | `/admin/` for name and address, otherwise `site/content/` and `site/build.cjs` |
 | Privacy page | `site/content/` and `site/build.cjs` |

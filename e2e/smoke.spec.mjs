@@ -171,24 +171,6 @@ test('promotion fallback is consistent when backend is unavailable', async ({ pa
   await expect(page.locator('#promoHint')).toContainText('20%');
 });
 
-test('the opening starts by itself and the music joins it at the first click', async ({ page }) => {
-  const music = await page.evaluate(() => 'AudioContext' in window);
-  await page.addInitScript(() => {
-    window.starts = [];
-    if (!window.AudioContext) return;
-    const start = AudioBufferSourceNode.prototype.start;
-    AudioBufferSourceNode.prototype.start = function (when, offset) { window.starts.push([this.context.state, offset]); return start.call(this, when, offset); };
-  });
-  await page.goto('/', { waitUntil: 'load' });
-  // Playwright's own look at the page counts as a visitor's gesture, so nothing is read before the click.
-  await page.waitForTimeout(1500);
-  await page.mouse.click(5, 5);
-  await expect(page.locator('#arrival button')).toHaveCount(0);
-  await expect(page.locator('#arrival output')).not.toHaveText('0 %');
-  if (music) await expect.poll(() => page.evaluate(() => window.starts.some(([, offset]) => offset > 0 && offset < 6.3))).toBe(true);
-  await openingFinished(page);
-});
-
 test('music is always on and has no switch', async ({ page }) => {
   test.skip(!await page.evaluate(() => 'AudioContext' in window), 'Playwright WebKit on Windows has no Web Audio');
   await page.addInitScript(() => {

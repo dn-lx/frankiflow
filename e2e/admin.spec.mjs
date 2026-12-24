@@ -121,24 +121,26 @@ test('prices: saved, retired service kept in the database, error shown',async({p
 
 test('checklists: edit, unsaved changes, save',async({page})=>{
   await open(page);await go(page,'checklists');
-  await expect(page.locator('[data-checklist-service]')).toHaveCount(3);
+  await expect(page.locator('[data-checklist-service]')).toHaveText(['Büroreinigung','Airbnb','Objektbetreuung','Fenster']);
   await page.locator('[data-item-add="0"]').click();await page.locator('#saveChecklist').click();await toast(page,'Bitte alle Titel');
   await page.locator('[data-item-field=de][data-section="0"]').last().fill('Lüften');await page.locator('[data-item-field=en][data-section="0"]').last().fill('Air the room');
   await page.locator('[data-checklist-service=airbnb]').click();await page.locator('#confirmDialog [value=no]').click();
   await page.locator('#saveChecklist').click();await toast(page,'Checkliste gespeichert');
   expect((await writes(page)).at(-1)).toMatchObject({table:'frankiflow_checklists',filters:[['service_key','buero']]});
   await page.locator('[data-checklist-service=airbnb]').click();await expect(page.locator('#checklistLabelDe')).toHaveValue('Airbnb');
+  await page.locator('[data-checklist-service=objektbetreuung]').click();await page.locator('[data-item-field=de]').first().fill('Rundgang');
+  await page.locator('#saveChecklist').click();await expect.poll(async()=>(await writes(page)).at(-1).filters).toEqual([['service_key','objektbetreuung']]);
 });
 
 test('backup: export and restore',async({page})=>{
   await open(page);await go(page,'config');
   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#exportBtn').click()]);
   const backup=JSON.parse(readFileSync(await download.path(),'utf8'));
-  expect(backup.format).toBe('frankiflow-config-v3-checklists');expect(backup.site_settings.id).toBeUndefined();expect(backup.checklists).toHaveLength(3);
+  expect(backup.format).toBe('frankiflow-config-v3-checklists');expect(backup.site_settings.id).toBeUndefined();expect(backup.checklists).toHaveLength(4);
   await page.locator('#importFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
   await page.locator('#importBtn').click();await page.locator('#confirmDialog [value=yes]').click();
   await expect(page.locator('#importNotice')).toHaveText('Sicherung eingespielt.');
-  expect((await writes(page)).map(x=>x.table)).toEqual(['frankiflow_site_settings',...Array(9).fill('pricing_config'),...Array(3).fill('frankiflow_checklists')]);
+  expect((await writes(page)).map(x=>x.table)).toEqual(['frankiflow_site_settings',...Array(9).fill('pricing_config'),...Array(4).fill('frankiflow_checklists')]);
 });
 
 test('a notice appears when the connection library cannot be loaded',async({page})=>{

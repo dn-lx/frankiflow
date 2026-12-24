@@ -86,18 +86,26 @@ function applyGallery(photos,en){
  }));
  before.before(make('section',{id:'galerie',className:'gal'},make('h2',{textContent:en?'A look at our work.':'Einblicke in unsere Arbeit.'}),grid));
 }
+// Service pages show the checklist stored in the admin area; the built one stays when none is stored.
+function applyChecklist(box,sections,en){
+ const say=(de,english)=>(en&&english)||de||'';
+ if(!box||!Array.isArray(sections)||!sections.length)return;
+ $('.tgrid',box).replaceChildren(...sections.map(s=>make('div',{className:s.optional?'optn':''},make('h3',{textContent:say(s.title_de,s.title_en)}),make('ul',{},...(s.items||[]).map(i=>make('li',{textContent:say(i.de,i.en)}))))));
+}
 function swapPhoto(img,path){if(!img||!path)return;const src=media(path);if(img.getAttribute('src')===src)return;img.removeAttribute('srcset');img.src=src}
 
 // Resolves to the contact data in use, or null while the backend cannot be reached (the page then keeps its own texts).
 export async function applySettings(en){
- const main=$('main'),category=PHOTO[main?.dataset.service],home=!!$('.hero');
- const [settings,promo,photos]=await Promise.allSettled([
+ const main=$('main'),category=PHOTO[main?.dataset.service],home=!!$('.hero'),tasks=$('.tasks[data-list]'),list=tasks?.dataset.list;
+ const [settings,promo,photos,lists]=await Promise.allSettled([
   once('settings',()=>rows('frankiflow_site_settings','select=*&id=eq.1')),
   once('promotion',()=>rows('pricing_config','select=value&key=eq.promotion_settings&is_public=eq.true')),
-  home?once('gallery',()=>galleryPhotos('general',8)):category?once(category,()=>galleryPhotos(category,1)):[]
+  home?once('gallery',()=>galleryPhotos('general',8)):category?once(category,()=>galleryPhotos(category,1)):[],
+  list?once('list-'+list,()=>rows('frankiflow_checklists','select=sections&service_key=eq.'+list)):[]
  ]);
  if(!main?.isConnected)return null;
  if(photos.status==='fulfilled'){if(home)applyGallery(photos.value,en);else swapPhoto($('.subpic img'),photos.value[0]?.storage_path)}
+ if(lists.status==='fulfilled')applyChecklist(tasks,lists.value[0]?.sections,en);
  if(promo.status==='fulfilled'&&promo.value[0])applyPromotion(promo.value[0].value);
  const s=settings.status==='fulfilled'?settings.value[0]:null;if(!s)return null;
  applyTexts(s,en);applyVisibility(s);applyHeader(s);swapPhoto($('.cine img'),s.hero_image_path);

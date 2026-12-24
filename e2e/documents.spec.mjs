@@ -128,3 +128,16 @@ test('property care page shows its checklist and the header a named WhatsApp ico
     await expect(page.locator('header.mast:not(.bar) a.wa')).toHaveAttribute('aria-label', 'WhatsApp');
   }
 });
+
+test('property care page shows the checklist saved in the admin area', async ({ page }) => {
+  const sections = [{ title_de: 'Eigener Bereich', title_en: 'Own section', optional: true, items: [{ de: 'Heizung <b>prüfen</b>', en: 'Check the heating' }] }];
+  let asked = '';
+  await page.route('**/neon-auth/token/anonymous', route => route.fulfill({ json: { token: 'anonymous' } }));
+  await page.route('**/frankiflow_checklists?*', route => { asked = route.request().url(); return route.fulfill({ json: [{ sections }] }); });
+  for (const [path, title, item] of [['/objektbetreuung-frankfurt/', 'Eigener Bereich', 'Heizung <b>prüfen</b>'], ['/en/property-care-frankfurt/', 'Own section', 'Check the heating']]) {
+    await page.goto(path);
+    await expect(page.locator('.tasks h3')).toHaveText([title]);
+    await expect(page.locator('.tasks .optn li')).toHaveText([item]);
+    expect(asked).toContain('service_key=eq.objektbetreuung');
+  }
+});
