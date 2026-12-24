@@ -119,13 +119,13 @@ function displayIntro(){
  activeIntro=false;
  site.inert=true;curtainBox.hidden=false;
  const wing='<div class="wing"><img src="/assets/img/stairs-1650.webp" srcset="/assets/img/stairs-900.webp 900w,/assets/img/stairs-1650.webp 1650w" sizes="100vw" alt=""></div>';
- const mark='<img src="/assets/img/gmark.png" alt="">';
+ const mark='<img src="/assets/img/gmark.webp" alt="">';
  const slices=Array.from({length:9},(_,i)=>`<div class="slice" style="clip-path:inset(0 ${(8-i)*100/9}% 0 ${i*100/9}%)">${mark}</div>`).join('');
  const gleam=[[90,10],[2,62],[92,92],[9,9]].map(([x,y])=>`<svg viewBox="0 0 20 20" aria-hidden="true" style="left:${x}%;top:${y}%"><path fill="currentColor" d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg>`).join('');
  curtainBox.innerHTML=`${wing}${wing}
  <div class="frameSet" aria-hidden="true"><i></i><i></i><i></i></div>
- <div class="core"><div class="sigil"><img class="faint" style="opacity:1" src="/assets/img/gmark.png" alt="">${slices}<img class="flood" src="/assets/img/gmark.png" alt="">${gleam}</div>
- <img class="logotype" src="/assets/img/word.png" alt="FrankiFlow">
+ <div class="core"><div class="sigil"><img class="faint" style="opacity:1" src="/assets/img/gmark.webp" alt="">${slices}<img class="flood" src="/assets/img/gmark.webp" alt="">${gleam}</div>
+ <img class="logotype" src="/assets/img/word.webp" alt="FrankiFlow">
  <div class="progress"><output aria-live="off">0 %</output><div class="trackline"><i></i></div></div></div>
  <div class="scope"><span>Frankfurt am Main</span><i></i><span>${t('Nürnberg','Nuremberg')}</span></div>`;
  document.documentElement.classList.remove('will-intro');
