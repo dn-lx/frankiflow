@@ -111,15 +111,11 @@ body:has(#arrival:not([hidden])) .skip{display:none}
 .trackline i{background:var(--ice);height:100%;display:block;transform:scaleX(0);transform-origin:left}
 #site .mast .brand img{width:clamp(132px,11vw,195px)}
 #site .mast{z-index:5}
-#site .rail .again{display:flex;gap:10px;font-size:14px;font-weight:570}
-#site .rail .again svg{width:22px;fill:var(--ice)}
-#site .rail .again:hover{color:var(--ice)}
 @media(max-width:680px){
  #arrival .scope{font-size:12px;gap:10px}
  #arrival .wing img{object-position:57% center}
  #arrival .sigil{width:min(40vw,22svh)}
  #site .rail .cities{display:none}
- #site .rail .again{gap:7px}
  #site .mast .brand img{width:126px}
 }
 .d0 .copy button{pointer-events:auto}
@@ -169,7 +165,7 @@ html{scroll-behavior:auto}
  #site .intro{margin:18px 0 24px}
  #site .d0 h1{font-size:11.5vw}
 }
-@media(max-width:375px){#site .rail .cities{font-size:11px}#site .cities i{width:9px;margin-inline:4px}#site .rail .again{gap:4px;font-size:12px}#site .skyTools{gap:0}}
+@media(max-width:375px){#site .rail .cities{font-size:11px}#site .cities i{width:9px;margin-inline:4px}#site .skyTools{gap:0}}
 @media(prefers-reduced-motion:reduce){#site .cine img{transition:none!important;transform:none!important}}
 @media(min-width:981px){
  #site .cine:after{background:linear-gradient(90deg,#051e34 18%,#051e34e6 32%,#041b32b5 49%,#03192f66 60%,transparent 69%),linear-gradient(0deg,#021627df,transparent 35%)}

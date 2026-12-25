@@ -106,13 +106,12 @@ function beginIntro(){
  else tl.to('.wing',{yPercent:i=>i===0?-51:51,ease:'power3.inOut',duration:1.42},4.18);
 }
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-const complete=()=>document.readyState==='complete'?0:new Promise(r=>addEventListener('load',r,{once:true}));
-// Starts the opening by itself once pictures, fonts and music are ready; a slow connection holds it back for four seconds at most.
+// Starts the opening by itself once its own pictures, font and music are ready, without waiting for the rest of the page; a slow connection holds it back for four seconds at most.
 async function openCurtain(){
  const mine=curtainBox.firstElementChild,current=()=>!curtainBox.hidden&&curtainBox.firstElementChild===mine&&!activeIntro;
  if(window.AudioContext)try{audioReady();if(ctx.state!=='running')ctx.resume().catch(()=>{})}catch(e){console.warn('Music unavailable',e)}
  const pictures=$$('img',curtainBox).map(i=>i.decode().catch(()=>{}));
- await Promise.race([Promise.all([complete(),document.fonts?.ready,loading,...pictures]),pause(4000)]);
+ await Promise.race([Promise.all([document.fonts?.load('16px dm-sans').catch(()=>{}),loading,...pictures]),pause(4000)]);
  if(current())beginIntro();
 }
 function displayIntro(){
@@ -132,7 +131,6 @@ function displayIntro(){
  if(!motionPref.matches)gsap.from('#arrival .core',{opacity:.55,y:9,duration:.42,clearProps:'transform,opacity'});
  openCurtain();
 }
-actions.intro=()=>{scrollTo(0,0);onScroll();displayIntro()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!curtainBox.hidden)dismissIntro()});
 motionPref.addEventListener('change',()=>{const c=$('.cine img');if(c)c.style.transform='';if(!curtainBox.hidden)dismissIntro()});
 
