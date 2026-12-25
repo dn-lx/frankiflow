@@ -53,6 +53,13 @@ test('the legal notice shows the business address without scripts', () => {
   }
 });
 
+test('every page credits the developer quietly in the footer', () => {
+  for (const path of paths) {
+    const html = readFileSync(new URL(`../public${path}index.html`, import.meta.url), 'utf8');
+    assert.equal(html.match(/<a class="madeby" href="https:\/\/dnlx\.net\/"/g)?.length, 1, path);
+  }
+});
+
 test('the search engine ownership files are published and stay out of the sitemap', () => {
   const read = name => readFileSync(new URL('../public/' + name, import.meta.url), 'utf8');
   assert.equal(read('google8c271aedd694e512.html'), 'google-site-verification: google8c271aedd694e512.html');
