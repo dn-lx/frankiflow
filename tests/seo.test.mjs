@@ -52,3 +52,10 @@ test('the legal notice shows the business address without scripts', () => {
     assert.doesNotMatch(page(path), /class="gap"|bitte ergänzen|Please add/);
   }
 });
+
+test('the search engine ownership files are published and stay out of the sitemap', () => {
+  const read = name => readFileSync(new URL('../public/' + name, import.meta.url), 'utf8');
+  assert.equal(read('google8c271aedd694e512.html'), 'google-site-verification: google8c271aedd694e512.html');
+  assert.equal(read('425cd8336f3e2dc6810b103052d1db67.txt'), '425cd8336f3e2dc6810b103052d1db67');
+  assert.doesNotMatch(sitemap, /google8c271aedd694e512|425cd8336f3e2dc6810b103052d1db67/);
+});

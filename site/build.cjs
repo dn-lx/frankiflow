@@ -154,6 +154,9 @@ for(const l of [0,1]){const e=l?'en/':'';page(e,homePage(l));for(let i=0;i<servi
 put('404.html',doc({l:0,page:'legal',path:'/404.html',alt:'/en/',title:'Seite nicht gefunden | FrankiFlow',desc:'Seite nicht gefunden',noindex:true,main:`<main id="main">${subhero(0,'legal',{h1:'Diese Seite gibt es nicht.',lead:'Vielleicht wurde sie verschoben. Zurück zur Startseite oder direkt zum Preisrechner. · This page does not exist.',img:'stairwell',actions:`<a class="cta" href="/">Zur Startseite ${arrow}</a><a class="more" href="/calculator/">Preisrechner ↗</a>`})}</main>`}));
 put('robots.txt',`User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${X.site}/sitemap.xml\n`);
 put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u,i)=>{const n=urls.length/2,de=X.site+urls[i%n],en=X.site+urls[i%n+n],a=(h,x)=>`<xhtml:link rel="alternate" hreflang="${h}" href="${x}"/>`;return `<url><loc>${X.site+u}</loc>${a('de-DE',de)}${a('en',en)}${a('x-default',de)}</url>`}).join('\n')}\n</urlset>\n`);
+// Public ownership proofs, not secrets: Google Search Console and IndexNow (Bing).
+put('google8c271aedd694e512.html','google-site-verification: google8c271aedd694e512.html');
+put('425cd8336f3e2dc6810b103052d1db67.txt','425cd8336f3e2dc6810b103052d1db67');
 put('assets/site.css',css);
 for(const f in scripts)put('assets/js/'+f,scripts[f]);
 if(stale.length){console.error('Run "npm run site": out of date in public/: '+stale.join(', '));process.exit(1)}
