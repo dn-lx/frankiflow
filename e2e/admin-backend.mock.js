@@ -48,3 +48,19 @@ export const db={
   from,rpc:()=>reply(null),functions:{invoke:()=>reply(null)},
   storage:{from:()=>({getPublicUrl:path=>({data:{publicUrl:'/assets/'+path}}),upload:async path=>{writes.push({table:'storage',op:'upload',value:path});return reply({path})},remove:async paths=>{writes.push({table:'storage',op:'remove',value:paths});return reply(null)}})}
 };
+// Visitor statistics: numbers for develop, nothing yet for the live site.
+db.functions.invoke=async(name,{body}={})=>{
+  if(name!=='statistics')return reply(null);
+  (window.__statistics??=[]).push(body);
+  const empty={seconds:{},clicks:{},points:{}},iso=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+  if(body.site==='main')return reply({total:{},previous:{visitors:0,views:0,seconds:0,single:0},days:[],active:0,first:null,heat:{desktop:empty,tablet:empty,phone:empty}});
+  const days=Array.from({length:body.days},(_,i)=>({date:iso(body.days-1-i),visitors:3+i*7%11,views:8+i*13%23}));
+  const heat={seconds:{start:310,seq:140,leistungen:260,wipe:40,nums:35,preis:120,ablauf:60,about:75,einsatzgebiet:50,faq:95,kontakt:180,foot:20},clicks:{mast:22,start:31,leistungen:27,preis:19,faq:24,kontakt:14,foot:5,panel:6},points:{'mast:17:20':9,'mast:12:18':13,'start:3:31':22,'start:7:31':9,'leistungen:5:12':12,'leistungen:9:20':8,'leistungen:14:27':7,'preis:4:28':19,'faq:10:8':9,'faq:11:14':15,'kontakt:14:30':14,'foot:5:20':5}};
+  return reply({
+    total:{visitors:168,views:402,single:61,seconds:14400,pages:{'/':190,'/calculator/':96,'/bueroreinigung-frankfurt/':61,'/en/':55},entries:{'/':120,'/en/':30,'/bueroreinigung-frankfurt/':18},pageSeconds:{'/':7600,'/calculator/':5200,'/en/':1600},
+      hours:{7:12,8:31,9:44,10:52,11:40,12:28,14:39,16:47,18:55,20:36,21:18},sources:{Google:81,direct:46,WhatsApp:18,MyHammer:14,'gelbeseiten.de':9},campaigns:{'flyer / herbst':7},countries:{DE:141,AT:12,CH:8,LK:7},regions:{'Hessen, DE':88,'Bayern, DE':41},cities:{'Frankfurt am Main, DE':72,'Nuremberg, DE':33,'Offenbach, DE':16,'Vienna, AT':12,'Zurich, CH':8,'Colombo, LK':7,'Darmstadt, DE':6,'Mainz, DE':5},
+      devices:{phone:97,desktop:60,tablet:11},browsers:{Safari:74,Chrome:69,'Samsung Internet':14,other:11},systems:{'iPhone / iPad':70,Android:41,Windows:39,macOS:18},languages:{de:131,en:29,si:8},events:{enquiry_submitted:9,estimate_pdf_downloaded:5},buttons:{WhatsApp:21,'Preis berechnen':34,'Kontakt aufnehmen':17},depth:{25:350,50:260,75:171,100:88}},
+    previous:{visitors:140,views:420,seconds:10900,single:58},days,active:2,first:days[0].date,
+    heat:body.page==='/'?{desktop:heat,tablet:empty,phone:heat}:{desktop:empty,tablet:empty,phone:empty}
+  });
+};

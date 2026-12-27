@@ -541,7 +541,9 @@ All paths start in the project folder.
 | `site-i18n.js` | Translation add-ons and fixes on top of the base file. |
 | `site-i18n-base.js` | Main German to English dictionary and language switching. |
 | `preisrechner-redirect.js` | Sends the old `/preisrechner/` address to `/calculator/`. |
-| `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which forwards to PostHog. |
+| `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which counts them for the admin and, if a key is set, forwards events to PostHog. |
+| `engagement.js` | Measures time per page area, scroll depth and click positions for the heat map. |
+| `admin-statistics.js` | Admin panel "Statistik": visitors, origin, devices and the heat map. |
 
 ### CSS
 

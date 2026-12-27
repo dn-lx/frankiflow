@@ -248,12 +248,17 @@ test('PostHog runtime is privacy-minimized and non-authoritative',()=>{
   assert.match(analytics,/event==='\$pageview'/);
   assert.match(analytics,/history\.pushState/);
   assert.doesNotMatch(analytics,/phc_[A-Za-z0-9]+/);
-  assert.doesNotMatch(analytics,/localStorage|document\.cookie/);
+  // Nothing is stored on the visitor's device; the only thing read is the admin's own "do not count me" switch.
+  const measuring=analytics+read('public/assets/engagement.js');
+  assert.doesNotMatch(measuring,/setItem|sessionStorage|indexedDB|document\.cookie/);
+  assert.deepEqual(measuring.match(/localStorage[^)]*\)/g),["localStorage.getItem('frankiflow-no-statistics')"]);
+  assert.doesNotMatch(measuring,/\.value\b|FormData/);
   for(const forbidden of ['customer_name','customer_email','customer_phone','requestMessage','customerAddress']){
     assert.doesNotMatch(analytics,new RegExp(forbidden));
   }
   assert.doesNotMatch(netlify,/us\.i\.posthog\.com/);
-  assert.match(privacy,/Nutzungsanalyse mit PostHog/);
+  assert.match(privacy,/Besucherstatistik und Heatmap/);
+  assert.match(privacy,/IP-Adresse wird nicht gespeichert/);
   assert.match(privacy,/keine Analyse-Cookies/);
-  assert.match(privacy,/serverseitig an PostHog/);
+  assert.match(privacy,/serverseitig an den Analysedienst PostHog/);
 });

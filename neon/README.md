@@ -20,4 +20,6 @@ Neon project `frankiflow`. The `develop` site uses the database branch `develop`
 
 ## Page statistics
 
-Nothing in the website calls Supabase any more. Set `POSTHOG_PROJECT_KEY` in Netlify (and `POSTHOG_HOST` if the PostHog project is not in the EU), or page statistics are dropped.
+The admin panel "Statistik" works without any setup: `/api/analytics` adds every visit to a daily summary in Netlify Blobs (store `frankiflow-visits`, see `netlify/lib/visits.mjs`), separately for the live site and the develop site. Nothing is stored in Neon.
+
+To also send page views and events to PostHog, set `POSTHOG_PROJECT_KEY` in Netlify (and `POSTHOG_HOST` if the PostHog project is not in the EU).
