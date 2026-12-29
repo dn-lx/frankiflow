@@ -224,3 +224,56 @@ button.cta.wide{justify-self:start}button:disabled{opacity:.6;cursor:progress}
 .opening{color:#fff}#site .mast .cta.wa{display:grid;place-items:center;flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--pop);color:var(--on)}.mast .wa svg{width:24px;height:24px}
 
 @media(max-width:1000px){#site:has(#mobilePriceBar) footer.foot{padding-bottom:110px}}
+
+/* ===== Motion: one system for every page =====
+   Entrances rise from below with --ease, as the headings do; feedback on hover and press takes .2 to .35s.
+   Everything that hides or moves content sits behind .go (set by site.js) and behind "no-preference",
+   so the page is complete without JavaScript and still with reduced motion. Nothing here needs hover to be usable. */
+:root{--ease:cubic-bezier(.2,.7,.15,1)}
+.veil::before,.veil::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ice)}.veil::after{inset:auto 0 0}
+@media(prefers-reduced-motion:no-preference){
+ /* Entrances: text and groups fade up, photos open from the bottom like the pictures in the sequence */
+ .go [data-in]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+ .go [data-in].up{opacity:1;transform:none}
+ .go [data-in=mask]{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
+ .go [data-in=mask].up{clip-path:inset(-8px)}
+ .go [data-in=mask]:not(.up) img{transform:scale(1.14)}
+ /* Seams between sections: --a and --b follow the scroll position (site.js) */
+ .go main>section:not(.opening,.seq,.wipe,.ask,.kalk,.legal){position:relative}
+ .go main>section:not(.opening,.seq,.wipe,.ask,.kalk,.legal)::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:var(--accent);clip-path:inset(0 calc(100% - var(--b,0)*100%) 0 calc(var(--a,0)*100%));pointer-events:none}
+ .go main>section.serv::before,.go main>section.proc::before,.go main>section.area::before{background:var(--ice)}
+ /* Depth: room for the enquiry photo to travel */
+ .go .askcopy{overflow:hidden}.go .askcopy>img{top:-8%;height:116%}
+ /* Buttons: lean towards the mouse (site.js), arrow moves on, press gives way */
+ .cta,#site .cta,#panel .cta{transition:translate .35s var(--ease),scale .18s var(--ease),filter .2s}
+ #site .cta span,#panel .cta span,.others span b{transition:transform .3s var(--ease)}.others span b{display:inline-block}
+ #site .cta:active,#panel .cta:active,.cbar:active{scale:.97}.chips input:active+span{scale:.96}.menu:active,.credit:active{scale:.9}
+ .chips span{transition:background .25s,color .25s,border-color .25s,scale .18s var(--ease)}.menu,.credit{transition:scale .18s var(--ease)}
+ #site .mast .wa svg{transition:transform .3s var(--ease)}
+ .tcalc input[type=range]::-webkit-slider-thumb,.wrange input::-webkit-slider-thumb{transition:transform .2s}
+ .tcalc input[type=range]:active::-webkit-slider-thumb,.wrange input:active::-webkit-slider-thumb{transform:scale(1.15)}
+ @media(hover:hover){
+  #site .cta:hover span,#panel .cta:hover span,.others a:hover b{transform:translate(3px,-3px)}
+  #site .mast .wa:hover svg{transform:scale(1.1)}
+ }
+ /* Messages arrive, a sent enquiry is ticked off */
+ .notice:not([hidden]){animation:kin .4s var(--ease)}
+ .notice.success::before{animation:tick .45s .2s var(--ease) both}
+}
+@keyframes tick{from{clip-path:inset(0 100% 0 0)}}
+.notice.success{position:relative;padding-left:48px}
+.notice.success::before{content:"";position:absolute;left:18px;top:18px;width:15px;height:8px;border:solid #016b70;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+/* Links: the underline fades in and moves up instead of switching on */
+.mast nav a,.more,.foot a,.legalrow button,.ask dd a{text-decoration:underline transparent;text-underline-offset:9px;transition:text-decoration-color .25s,text-underline-offset .25s}
+.qs summary,.langs button{transition:color .2s}.tres strong{display:inline-block}
+@media(hover:hover){.cta:hover{filter:brightness(1.07)}.langs button:not([aria-pressed=true]):hover{color:#8df9f1}}
+@media(hover:hover) and (pointer:fine){.wipe .stage{cursor:ew-resize}.wipe input[type=range]{cursor:grab}}
+.wrange input:active,.tcalc input[type=range]:active{cursor:grabbing}
+/* Without JavaScript nothing can be opened or scrolled through, so those parts are laid open (pre.js sets .js before the first paint). */
+html:not(.js) .seq,html:not(.js) .wipe{height:auto}html:not(.js) .wipe{--x:50%}
+html:not(.js) .lines{display:block}html:not(.js) .line{clip-path:none;transform:none}
+html:not(.js) .pans{flex-direction:column;height:auto}html:not(.js) .pan{flex:none;height:440px;cursor:default}
+html:not(.js) .pan>img{left:0;width:100%;transform:none}html:not(.js) .pan h3{left:22px;right:auto;bottom:200px}
+html:not(.js) .pan h3 button{writing-mode:horizontal-tb;transform:none;padding:0;width:auto;min-height:44px;font-size:clamp(21px,6.2vw,30px);cursor:default}
+html:not(.js) .pbody{visibility:visible;left:22px;right:22px;bottom:22px;height:168px}html:not(.js) .pbody p{min-width:0}
+html:not(.js) .rbody{grid-template-rows:1fr}

@@ -4,12 +4,12 @@ const site=$('#site'),curtainBox=$('#arrival'),dialog=$('#panel'),motionPref=mat
 let en=document.documentElement.lang==='en';const t=(d,e)=>en?e:d;
 let MAIL='info@frankiflow.de',WA='https://wa.link/9knp7y';
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const actions={};
+const actions={},EASE='cubic-bezier(.2,.7,.15,1)';
 
 /* ---------- Dialog ---------- */
 function modal(title,html){
  dialog.innerHTML=`<div class="panelHead"><h2 id="modalHeading">${title}</h2><button type="button" data-action="close" aria-label="${t('Schließen','Close')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>${html}`;
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ if(!dialog.open){dialog.showModal();if(!motionPref.matches)dialog.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:240,easing:EASE})}dialog.scrollTop=0;
 }
 actions.close=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
@@ -132,10 +132,14 @@ function displayIntro(){
  openCurtain();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!curtainBox.hidden)dismissIntro()});
-motionPref.addEventListener('change',()=>{const c=$('.cine img');if(c)c.style.transform='';if(!curtainBox.hidden)dismissIntro()});
+motionPref.addEventListener('change',()=>{const c=$('.cine img');if(c)c.style.transform='';release();if(!curtainBox.hidden)dismissIntro();onScroll()});
 
 /* ---------- Scroll scenes ---------- */
-let bar,scenes=[],cleanup=[],ticking=false;
+let bar,scenes=[],cleanup=[],waiting=[],ticking=false;
+// What enters on scroll besides the headings (data-rise in the markup). Calculator, enquiry form and navigation are left out on purpose.
+const REVEAL='.serv .head p,.pans,.teas>div>p,.about .row,.areatxt>p,.faq>div>p,.qs details,.tasks>p,.tgrid>div,.prose aside,.others a,.galgrid figure',MASK='.others a,.galgrid figure';
+// Safe to call again when the admin area has added content.
+function stage(){const fresh=$$(REVEAL,site).filter(el=>!el.hasAttribute('data-in'));fresh.forEach(el=>el.setAttribute('data-in',el.matches(MASK)?'mask':''));waiting.push(...fresh)}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const travel=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 function onScroll(){
@@ -153,7 +157,17 @@ function mount(){
  cleanup.forEach(f=>f());cleanup=[];scenes=[];
  bar=$('.opening .mast').cloneNode(true);bar.classList.add('bar');bar.inert=true;site.append(bar);
  setPhotoMotion();
- let waiting=$$('[data-rise]');scenes.push(()=>{waiting=waiting.filter(el=>{if(el.getBoundingClientRect().top>innerHeight*.88)return true;el.classList.add('up')})});
+ waiting=$$('[data-rise]');stage();
+ // Whatever arrives in the same frame follows one after the other; what is already above the window appears at once.
+ scenes.push(()=>{let n=0;waiting=waiting.filter(el=>{if(!el.isConnected)return false;const r=el.getBoundingClientRect();if(r.top>innerHeight*.88)return true;if(r.bottom>0&&n<6)el.style.transitionDelay=n++*70+'ms';el.classList.add('up')})});
+ // Depth: the opening photo and the enquiry photo move more slowly than the page.
+ const back=$('.cine')||$('.subpic'),deep=$$('.askcopy>img');
+ scenes.push(()=>{const off=motionPref.matches;
+  if(back)back.style.transform=off||scrollY<=0?'':`translate3d(0,${(Math.min(scrollY,innerHeight*1.2)*.2).toFixed(1)}px,0)`;
+  deep.forEach(m=>{const r=m.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform=off?'':`translate3d(0,${(clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1)*-6).toFixed(2)}%,0)`})});
+ // Seams: a line passes along the upper edge of a section while that edge crosses the window, like the blade further up.
+ const seams=$$('main>section:not(.opening,.seq,.wipe,.ask,.kalk,.legal)');
+ scenes.push(()=>seams.forEach(s=>{const p=motionPref.matches?0:clamp(1-s.getBoundingClientRect().top/innerHeight);if(s.seam===p)return;s.seam=p;s.style.setProperty('--a',clamp((p-.45)/.55).toFixed(3));s.style.setProperty('--b',clamp(p/.55).toFixed(3))}));
 
  const seq=$('.seq');if(seq){
   const shots=$$('.shot',seq),lines=$$('.line',seq),ticks=$$('.ticks i',seq);
@@ -169,6 +183,10 @@ function mount(){
   const range=$('input',wipe);let held=false;
   const set=v=>{wipe.style.setProperty('--x',v+'%');range.setAttribute('aria-valuetext',Math.round(v)+' %')};
   on(range,'input',()=>{held=true;set(+range.value)});
+  // With a mouse the blade can also be pulled across the picture itself.
+  const glass=$('.stage',wipe),pull=e=>{const b=glass.getBoundingClientRect(),v=clamp((e.clientX-b.left)/b.width)*100;held=true;range.value=v;set(v)};
+  on(glass,'pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||e.target===range)return;e.preventDefault();glass.setPointerCapture(e.pointerId);pull(e)});
+  on(glass,'pointermove',e=>{if(glass.hasPointerCapture(e.pointerId))pull(e)});
   scenes.push(()=>{const p=travel(wipe);if(p===0||p===1)held=false;if(!held){const v=clamp((p-.08)/.74)*100;range.value=v;set(v)}});
  }
  watch($$('.nums dd'),(el,io)=>{el.classList.add('in');io.unobserve(el)},{threshold:.5});
@@ -184,6 +202,7 @@ function mount(){
   if(!/^\d{5}$/.test(v)){o.textContent=t('Bitte geben Sie eine fünfstellige Postleitzahl ein.','Please enter a five-digit postcode.');return}
   const f=/^(60|61|63|65)/.test(v),n=/^(90|91)/.test(v),core=/^(60[2-5]|659[2-3])/.test(v)||/^904/.test(v);
   o.innerHTML=(f||n?(core?t(`Ja. ${f?'Frankfurt am Main':'Nürnberg'} gehört zu unserem Einsatzgebiet.`,`Yes. ${f?'Frankfurt am Main':'Nuremberg'} is in our service area.`):t(`Das liegt im Raum ${f?'Frankfurt':'Nürnberg'}. Im Umland arbeiten wir nach Absprache.`,`That is in the ${f?'Frankfurt':'Nuremberg'} region. We cover the surrounding area by arrangement.`)):t('Das liegt außerhalb unseres üblichen Gebiets. Fragen Sie uns gerne persönlich.','That is outside our usual area. Feel free to ask us.'))+` <a href="#kontakt">${t('Anfrage senden','Send an enquiry')} ↗</a>`;
+  if(!motionPref.matches)o.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE});
   const p=$('#quoteForm [name=postcode]');if(p)p.value=v});
 
  on($('#quoteForm'),'submit',sendEnquiry);
@@ -197,7 +216,7 @@ function mount(){
 /* Texts, contact data and visibility from the admin area */
 let settings;
 async function adminSettings(fresh){
- try{settings??=await import('/assets/js/settings.js');if(fresh)settings.refresh();const contact=await settings.applySettings(en);if(contact){MAIL=contact.mail;WA=contact.wa;onScroll()}}catch(e){console.warn('Admin settings unavailable',e)}
+ try{settings??=await import('/assets/js/settings.js');if(fresh)settings.refresh();const contact=await settings.applySettings(en);stage();if(contact){MAIL=contact.mail;WA=contact.wa}onScroll()}catch(e){console.warn('Admin settings unavailable',e)}
 }
 import('/assets/on-return.js').then(m=>m.onReturn(()=>adminSettings(true)));
 function choose(key){const s=$('#quoteForm [name=service_key]');if(s&&key&&[...s.options].some(o=>o.value===key))s.value=key}
@@ -249,11 +268,29 @@ function toHash(hash,behavior=smooth()){
  if(el.id!=='start'){el.tabIndex=-1;el.focus({preventScroll:true})}return true;
 }
 const keepPlace=()=>history.replaceState({y:scrollY},'');
+// A page is fetched as soon as a visitor points at or touches its link, so the change itself only lasts as long as the veil.
+const pages=new Map();
+function fetchPage(url){
+ const k=url.pathname+url.search;
+ if(!pages.has(k)){pages.set(k,fetch(k).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}));pages.get(k).catch(()=>pages.delete(k));setTimeout(()=>pages.delete(k),30000)}
+ return pages.get(k);
+}
+const inSite=a=>a&&!a.target&&a.origin===location.origin&&!a.hasAttribute('download');
+let intent;
+document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href]');clearTimeout(intent);if(inSite(a)&&a.pathname!==location.pathname)intent=setTimeout(()=>fetchPage(new URL(a.href)),90)},{passive:true});
+// The heading of the new page rises while the veil lifts.
+function arrive(){
+ if(motionPref.matches)return;
+ const lines=$$('.opening h1 b'),up=[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],o={duration:900,delay:140,easing:EASE,fill:'backwards'};
+ lines.forEach((b,i)=>b.animate([{transform:'translateY(108%)'},{transform:'none'}],{...o,delay:140+i*90}));
+ if(!lines.length)$('.opening h1')?.animate(up,o);
+ $$('.opening .intro,.opening .actions').forEach((el,i)=>el.animate(up,{...o,duration:700,delay:300+i*90}));
+}
 async function go(href,{keep=false,pop=false,y=0}={}){
  const url=new URL(href,location.href),id=++turn;if(!pop)keepPlace();
  const veil=motionPref.matches||keep?null:document.body.appendChild(Object.assign(document.createElement('div'),{className:'veil'}));
  try{
-  const [html]=await Promise.all([fetch(url.pathname+url.search).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}),veil&&veil.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished]);
+  const [html]=await Promise.all([fetchPage(url),veil&&veil.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished]);
   if(id!==turn)return veil?.remove();
   const next=new DOMParser().parseFromString(html,'text/html'),place=scrollY;
   if(dialog.open)dialog.close();
@@ -263,21 +300,33 @@ async function go(href,{keep=false,pop=false,y=0}={}){
   $$(meta,document.head).forEach(n=>n.remove());document.head.append(...$$(meta,next.head));$('.skip').textContent=$('.skip',next).textContent;
   site.innerHTML=$('#site',next).innerHTML;
   if(!pop)history.pushState({y:0},'',url);shown=url.pathname;mount();
-  if(keep){scrollTo(0,place);$('.opening .langs [aria-pressed=true]').focus({preventScroll:true})}
+  if(keep){scrollTo(0,place);$('.opening .langs [aria-pressed=true]').focus({preventScroll:true});if(!motionPref.matches)$('main').animate([{opacity:.35},{opacity:1}],{duration:280,easing:'ease-out'})}
   else if(pop)scrollTo(0,y);
   else if(!toHash(url.hash,'auto')){scrollTo(0,0);const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
   onScroll();
+  if(veil)arrive();
   if(veil)veil.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:480,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>veil.remove());
  }catch(e){location.href=url.href}
 }
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.origin!==location.origin||a.hasAttribute('download'))return;
+ const a=e.target.closest('a[href]');if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!inSite(a))return;
  if(dialog.contains(a)&&dialog.open)dialog.close();
  if(a.pathname===location.pathname){if(a.hash||a.pathname){e.preventDefault();choose(new URLSearchParams(a.search).get('service'));keepPlace();if(a.hash&&a.hash!==location.hash)history.pushState({y:0},'',a.hash==='#start'?location.pathname:a.hash);if(!a.hash||!toHash(a.hash))scrollTo({top:0,behavior:smooth()})}return}
  e.preventDefault();go(a.href);
 });
 addEventListener('popstate',e=>{const y=e.state?.y||0;if(location.pathname!==shown)go(location.href,{pop:true,y});else if(e.state)scrollTo(0,y);else toHash(location.hash,'auto')});
 addEventListener('pagehide',keepPlace);
+
+/* ---------- Cursor: a button leans a few pixels towards the mouse. Never on touch, never with reduced motion. ---------- */
+const mouse=matchMedia('(hover:hover) and (pointer:fine)');let pulled,lean=[0,0];
+function release(){if(pulled)pulled.style.translate='';pulled=null;lean=[0,0]}
+document.addEventListener('pointermove',e=>{
+ const b=e.pointerType==='mouse'&&mouse.matches&&!motionPref.matches&&!activeIntro?e.target.closest?.('.cta:not(:disabled)'):null;
+ if(b!==pulled)release();if(!b)return;
+ const r=b.getBoundingClientRect(),x=clamp((e.clientX-(r.left-lean[0]+r.width/2))/(r.width/2),-1,1)*5,y=clamp((e.clientY-(r.top-lean[1]+r.height/2))/(r.height/2),-1,1)*4;
+ pulled=b;lean=[x,y];b.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',release);addEventListener('blur',release);
 
 /* ---------- Start ---------- */
 mount();document.documentElement.classList.add('go');
