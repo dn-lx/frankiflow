@@ -50,10 +50,12 @@ const track=(name,data={})=>window.frankiflowAnalytics?.capture(name,{service_ke
 /* ---------- Home page ---------- */
 export function teaser(l){
  setLang(l);const box=$('#teaser');if(!box)return;
+ // A changed amount settles into place; the amount itself is written at once, so nothing is read out twice.
+ const show=(id,v)=>{const el=$(id),text=money(v);if(el.textContent===text)return;const first=el.textContent==='–';el.textContent=text;if(!first&&!still.matches)el.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.15,1)'})};
  const run=()=>{
   const key=$('input[name=tservice]:checked',box).value,area=Number($('#tarea').value),freq=freqOf($('#tfreq').value);
   const r=calculatePricing(cfg,{serviceKey:key,windowOnly:false,area,freq,months:1,newCustomer:true,deep:false,equipment:false,vat:false,windows:false,windowArea:0});
-  $('#tareaOut').textContent=area+' m²';$('#tvisit').textContent=money(r.visitTotal);$('#tmonth').textContent=money(r.monthly);$('#tfirst').textContent=money(r.firstMonth);$('#tfirst').parentElement.hidden=!r.promoPct;
+  $('#tareaOut').textContent=area+' m²';show('#tvisit',r.visitTotal);show('#tmonth',r.monthly);show('#tfirst',r.firstMonth);$('#tfirst').parentElement.hidden=!r.promoPct;
   return {serviceKey:key,areaSqm:area,frequency:freq.key};
  };
  box.addEventListener('input',()=>save(run()));

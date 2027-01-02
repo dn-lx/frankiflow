@@ -36,7 +36,7 @@ function footer(l){const t=(d,e)=>l?e:d,c=X.contact;return `<footer class="foot"
 <div><h3>${t('Kontakt','Contact')}</h3><a href="tel:${c.tel}">${c.phone}</a><a href="mailto:${c.mail}">${c.mail}</a><a href="${c.wa}" target="_blank" rel="noopener">WhatsApp</a><span>${SEO.hours.text[l]}</span><a href="${SEO.google.profile}" target="_blank" rel="noopener">${t('Google-Profil','Google profile')} ↗</a><a href="${SEO.google.review}" target="_blank" rel="noopener">${t('Bei Google bewerten','Review us on Google')} ↗</a></div>
 </div>
 <p class="giant" aria-hidden="true">${(l?'More than cleaning.':'Mehr als Reinigung.').split(' ').map(w=>`<span><b>${w}</b></span>`).join(' ')}</p>
-<div class="legalrow"><span>© 2026 FrankiFlow. ${t('Mehr als Reinigung.','More than cleaning.')}</span><span>${t('Betriebsnummer','Company no.')} 4323852</span><a href="${l?'/en':''}/impressum/">${t('Impressum','Legal notice')}</a><a href="${l?'/en':''}/datenschutz/">${t('Datenschutz','Privacy policy')}</a><a href="${l?'/en':''}/company-policy/">Company Policy</a><button type="button" data-action="credit">${t('Bildnachweise','Photo credits')}</button></div>
+<div class="legalrow"><span>© 2026 FrankiFlow. ${t('Mehr als Reinigung.','More than cleaning.')}</span><span>${t('Betriebsnummer','Company no.')} 4323852</span><a href="${l?'/en':''}/impressum/">${t('Impressum','Legal notice')}</a><a href="${l?'/en':''}/datenschutz/">${t('Datenschutz','Privacy policy')}</a><a href="${l?'/en':''}/company-policy/">Company Policy</a><button type="button" data-action="credit">${t('Bildnachweise','Photo credits')}</button><a class="madeby" href="https://dnlx.net/" target="_blank" rel="noopener">${t('Webentwicklung: DNLX','Website by DNLX')}</a></div>
 </footer>`}
 
 // Structured data: one business entry that every page points to.
@@ -59,6 +59,7 @@ ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:type" content="website"><meta property="og:site_name" content="FrankiFlow"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U+p}"><meta property="og:image" content="${U}/assets/img/og.jpg"><meta property="og:image:alt" content="FrankiFlow – ${t('Gebäudereinigung & Objektbetreuung','Building cleaning & property care').replace('&','&amp;')}"><meta property="og:locale" content="${t('de_DE','en_GB')}"><meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="/assets/img/favicon.ico">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+${page==='home'?'<link rel="preload" href="/assets/score.mp3" as="fetch" crossorigin>':''}
 <link rel="stylesheet" href="/assets/site.css?v=${V}">
 <script src="/assets/js/pre.js?v=${V}"></script>
 <script defer src="/assets/js/gsap.min.js"></script>
@@ -74,14 +75,12 @@ ${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}
 </body>
 </html>`}
 
-const replay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5V1L0 6l5 5V7a8 8 0 1 1-1 8l-2 .6A10 10 0 1 0 5 5M10 8v8l6-4z"/></svg>';
 function hero(l){const t=(d,e)=>l?e:d;return `<section class="opening" id="start">${header(l,'home')}
 <div class="hero"><div class="cine"><img alt="" src="/assets/img/hero-1600.webp" srcset="/assets/img/hero-900.webp 900w,/assets/img/hero-1600.webp 1600w,/assets/img/hero-2560.webp 2560w" sizes="(max-width:680px) 190vw,100vw" fetchpriority="high"></div>
 <div class="copy"><h1>${X.h1[l].split('|').map(v=>`<span><b>${v}</b></span>`).join('')}</h1><p class="intro">${X.intro[l]}</p><div class="actions">
 <a class="cta" href="#kontakt">${t('Anfrage planen','Plan enquiry')} ${arrow}</a><a class="more" href="#leistungen">${t('Leistungen','Services')} ↗</a></div></div>
 <div class="rail"><div class="cities">Frankfurt am Main <i></i> ${t('Nürnberg','Nuremberg')}</div>
-<div class="skyTools"><button type="button" class="again" data-action="intro">${replay} Intro</button>
-<button type="button" class="credit" data-action="credit" aria-label="${t('Bildnachweis','Photo credit')}" title="${t('Bildnachweis','Photo credit')}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg></button></div></div></div></section>`}
+<div class="skyTools"><button type="button" class="credit" data-action="credit" aria-label="${t('Bildnachweis','Photo credit')}" title="${t('Bildnachweis','Photo credit')}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg></button></div></div></div></section>`}
 
 const mapSvg=(()=>{const el={a:{},setAttribute(k,v){this.a[k]=v},innerHTML:''};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'content/map.cjs'),'utf8'),{document:{currentScript:{previousElementSibling:el}}});return l=>{let h=el.innerHTML;if(l)h=h.replace('>Nürnberg<','>Nuremberg<');return `<svg class="map" viewBox="0 0 860 480" role="img" aria-label="${l?'Map: Frankfurt am Main and Nuremberg with the river Main':'Karte: Frankfurt am Main und Nürnberg mit dem Main'}">${h}</svg>`}})();
 const about=['DE_about','EN_about'].map(k=>[...C.live[k].matchAll(/<summary><span>([\s\S]*?)<\/span><\/summary><div class="about-accordion-copy">([\s\S]*?)<\/div><\/details>/g)].map(m=>({h:m[1],b:m[2].trim()})));
@@ -155,6 +154,9 @@ for(const l of [0,1]){const e=l?'en/':'';page(e,homePage(l));for(let i=0;i<servi
 put('404.html',doc({l:0,page:'legal',path:'/404.html',alt:'/en/',title:'Seite nicht gefunden | FrankiFlow',desc:'Seite nicht gefunden',noindex:true,main:`<main id="main">${subhero(0,'legal',{h1:'Diese Seite gibt es nicht.',lead:'Vielleicht wurde sie verschoben. Zurück zur Startseite oder direkt zum Preisrechner. · This page does not exist.',img:'stairwell',actions:`<a class="cta" href="/">Zur Startseite ${arrow}</a><a class="more" href="/calculator/">Preisrechner ↗</a>`})}</main>`}));
 put('robots.txt',`User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${X.site}/sitemap.xml\n`);
 put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u,i)=>{const n=urls.length/2,de=X.site+urls[i%n],en=X.site+urls[i%n+n],a=(h,x)=>`<xhtml:link rel="alternate" hreflang="${h}" href="${x}"/>`;return `<url><loc>${X.site+u}</loc>${a('de-DE',de)}${a('en',en)}${a('x-default',de)}</url>`}).join('\n')}\n</urlset>\n`);
+// Public ownership proofs, not secrets: Google Search Console and IndexNow (Bing).
+put('google8c271aedd694e512.html','google-site-verification: google8c271aedd694e512.html');
+put('425cd8336f3e2dc6810b103052d1db67.txt','425cd8336f3e2dc6810b103052d1db67');
 put('assets/site.css',css);
 for(const f in scripts)put('assets/js/'+f,scripts[f]);
 if(stale.length){console.error('Run "npm run site": out of date in public/: '+stale.join(', '));process.exit(1)}

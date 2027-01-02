@@ -2,6 +2,7 @@ try{
   await import('./admin-base.js');
   await import('./admin-logo-size.js');
   await import('./admin-cms-v2.js');
+  await import('./admin-statistics.js');
 }catch(error){
   // Without this the page would wait for ever when the connection library cannot be loaded.
   console.error(error);

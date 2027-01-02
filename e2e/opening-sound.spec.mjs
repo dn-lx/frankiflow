@@ -25,3 +25,20 @@ test('the opening starts by itself and the music joins it at the first click', a
   if (music) await expect.poll(() => page.evaluate(() => window.starts.some(([, offset]) => offset > 0 && offset < 6.3))).toBe(true);
   await openingFinished(page);
 });
+
+test('the opening does not wait for the rest of the page and has no replay button', async ({ page }) => {
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const ready = performance.now(), box = document.querySelector('#arrival');
+    new MutationObserver(() => {
+      const shown = box.querySelector('output')?.textContent;
+      if (shown && shown !== '0 %') window.openingWait ??= performance.now() - ready;
+    }).observe(box, { subtree: true, childList: true, characterData: true });
+  }));
+  // This picture further down the page never arrives; the opening has to start and finish without it.
+  await page.route('**/assets/img/hero-*', () => {});
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('[data-action="intro"]')).toHaveCount(0);
+  await openingFinished(page);
+  // Waiting for the whole page would take the full four seconds allowed to slow connections.
+  expect(await page.evaluate(() => window.openingWait)).toBeLessThan(3900);
+});

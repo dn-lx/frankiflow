@@ -49,7 +49,7 @@ test('every panel fits the screen in both languages, without the retired service
   await open(page);
   for(const lang of ['de','en']){
     await page.locator(`#topActions [data-lang=${lang}]`).click();
-    for(const panel of ['dashboard','leads','site','photos','pricing','checklists','config']){
+    for(const panel of ['dashboard','leads','statistics','site','photos','pricing','checklists','config']){
       await go(page,panel);await shot(page,`${panel}-${lang}`);
       const found=await page.evaluate(()=>({wide:document.documentElement.scrollWidth-innerWidth,text:document.body.innerText,values:[...document.querySelectorAll('input,textarea')].map(x=>x.value).join(' ')}));
       expect(found.wide,`${panel} ${lang}`).toBeLessThanOrEqual(0);
@@ -147,4 +147,34 @@ test('a notice appears when the connection library cannot be loaded',async({page
   await blockExternalNetwork(page);await page.route('**/assets/backend.js*',route=>route.abort());
   await page.goto('/admin/');
   await expect(page.locator('#loginNotice')).toContainText('konnte nicht geladen werden');
+});
+
+test('statistics: live and develop separately, periods, heat map on the real page',async({page})=>{
+  test.slow();
+  await open(page);await go(page,'statistics');
+  const panel=page.locator('[data-panel-view=statistics]');
+  await expect(panel.locator('#statNumbers .empty')).toContainText('Live-Website');
+  await panel.locator('[data-value=develop]').click();
+  await expect(panel.locator('.kpi strong').first()).toHaveText('168');
+  await expect(panel).toContainText('Frankfurt am Main');await expect(panel).toContainText('Österreich');
+  await shot(page,'statistics-numbers');
+  await panel.locator('[data-value="365"]').click();
+  await expect.poll(()=>page.evaluate(()=>window.__statistics.at(-1))).toEqual({site:'develop',days:365,page:'/'});
+  const heat=page.frameLocator('#heatFrame');
+  await expect(heat.locator('#heat i').first()).toBeAttached();
+  await expect(heat.locator('h1')).toBeAttached();
+  const spot=await heat.locator('#heat i').last().evaluate(el=>({y:el.getBoundingClientRect().top+scrollY,end:document.getElementById('start').getBoundingClientRect().bottom+scrollY}));
+  expect(spot.y).toBeLessThan(spot.end);
+  await panel.locator('#statHeat').scrollIntoViewIfNeeded();await panel.locator('#heatStage').scrollIntoViewIfNeeded();await shot(page,'statistics-heat');
+  await panel.locator('[data-value=time]').click();
+  await expect(heat.locator('#heat section')).toHaveCount(12);
+  expect(await panel.locator('.card').evaluateAll(cards=>cards.filter(x=>x.offsetWidth&&x.scrollWidth>x.clientWidth+1).map(x=>x.innerText.slice(0,40)))).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+  await panel.locator('[data-area=kontakt]').click();await shot(page,'statistics-time');
+  await panel.locator('[data-value=desktop]').click();await expect(heat.locator('#heat section')).toHaveCount(12);await shot(page,'statistics-time-desktop');
+  await panel.locator('#heatPage').selectOption('/calculator/');
+  await expect(panel.locator('#heatTable .empty')).toBeVisible();
+  await panel.locator('#statOwn').check();
+  expect(await page.evaluate(()=>localStorage.getItem('frankiflow-no-statistics'))).toBe('1');
+  expect(page.problems).toEqual([]);
 });

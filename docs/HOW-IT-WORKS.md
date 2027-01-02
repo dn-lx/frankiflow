@@ -100,7 +100,7 @@ Only the names are listed here. **Never write their values into any file.** Netl
 | --- | --- |
 | `NEXT_PUBLIC_NEON_DATA_API_URL` | Address of the database API. The build writes it into `config.js`. |
 | `NEON_AUTH_URL` | Address of the login service. |
-| `DATABASE_URL` | Direct database access for the email function. |
+| `DATABASE_URL` | Direct database access for the email function. Must belong to the same Neon branch as the address above, otherwise the build stops. |
 | `RESEND_API_KEY` | Permission to send email. |
 
 ### What happens when code is published
@@ -110,7 +110,7 @@ flowchart LR
   A["You or an agent push code to GitHub"] --> B["Netlify notices the push"]
   B --> C["Build step: scripts/inject-config.mjs"]
   C -->|"writes the database address into config.js"| D["Publishes the public folder"]
-  C -->|"variable missing"| X["Build fails"]
+  C -->|"variable missing or wrong Neon branch"| X["Build fails"]
   D --> E["Website is live for that branch"]
 ```
 
@@ -541,7 +541,9 @@ All paths start in the project folder.
 | `site-i18n.js` | Translation add-ons and fixes on top of the base file. |
 | `site-i18n-base.js` | Main German to English dictionary and language switching. |
 | `preisrechner-redirect.js` | Sends the old `/preisrechner/` address to `/calculator/`. |
-| `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which forwards to PostHog. |
+| `posthog.js` | Anonymous page statistics. Sends to `/api/analytics`, which counts them for the admin and, if a key is set, forwards events to PostHog. |
+| `engagement.js` | Measures time per page area, scroll depth and click positions for the heat map. |
+| `admin-statistics.js` | Admin panel "Statistik": visitors, origin, devices and the heat map. |
 
 ### CSS
 
