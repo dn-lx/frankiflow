@@ -110,7 +110,7 @@ flowchart LR
   A["You or an agent push code to GitHub"] --> B["Netlify notices the push"]
   B --> C["Build step: scripts/inject-config.mjs"]
   C -->|"writes the database address into config.js"| D["Publishes the public folder"]
-  C -->|"variable missing"| X["Build fails"]
+  C -->|"variable missing or wrong Neon branch"| X["Build fails"]
   D --> E["Website is live for that branch"]
 ```
 
