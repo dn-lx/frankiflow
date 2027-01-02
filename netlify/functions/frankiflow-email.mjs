@@ -9,7 +9,9 @@ const db=()=>neon(env("DATABASE_URL"));
 const DEFAULT_FROM="FrankiFlow <info@frankiflow.de>";
 const DEFAULT_REPLY_TO="info@frankiflow.de";
 const CONTACT_FROM="FrankiFlow Anfrage <anfrage@frankiflow.de>";
-const ADMIN_EMAIL="info@frankiflow.de";
+// The mail app's own address for the info@ mailbox. Mail to info@frankiflow.de goes through
+// IONOS, whose forwarding to the mail app is sometimes refused, and the enquiry is then lost.
+const ADMIN_EMAIL="info@inbound.frankiflow.de";
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 function money(v,lang="de"){return new Intl.NumberFormat(lang==="de"?"de-DE":"en-IE",{style:"currency",currency:"EUR"}).format(Number(v)||0)}
 function monthLabel(v,lang){if(!v)return"";const d=new Date(`${v}T12:00:00Z`);return new Intl.DateTimeFormat(lang==="de"?"de-DE":"en-GB",{month:"long",year:"numeric",timeZone:"UTC"}).format(d)}

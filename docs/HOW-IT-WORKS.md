@@ -429,6 +429,8 @@ There are two forms that do this:
 
 If the email fails, **the enquiry is still saved**. The admin can see it.
 
+The email to the owner goes to `info@inbound.frankiflow.de`. That is the mail app's own address for the `info@frankiflow.de` mailbox. Mail to `info@frankiflow.de` itself goes to IONOS first, and Amazon sometimes refuses what IONOS forwards ("IP address blacklisted by recipient").
+
 ### 7.3 The admin signs in and reads enquiries
 
 ```mermaid
