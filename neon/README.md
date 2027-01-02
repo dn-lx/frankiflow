@@ -14,8 +14,10 @@ Neon project `frankiflow`. The `develop` site uses the database branch `develop`
 
 ## To finish before testing everything
 
-1. Netlify environment variables, for the `develop` branch only: `DATABASE_URL` (owner connection string of the
-   Neon `develop` branch) and `RESEND_API_KEY`. Without them enquiries are saved but no email is sent.
+1. Netlify environment variables, one value per site: `DATABASE_URL` and `RESEND_API_KEY`. `DATABASE_URL` is the owner
+   connection string of the Neon branch `develop` for the `develop` site and of the Neon branch `main` for the live site.
+   The build stops if it belongs to another branch than `NEXT_PUBLIC_NEON_DATA_API_URL`. Until January 2027 the live site
+   used the `develop` value, so live enquiries were saved but no email was sent.
 2. Create the admin user in Neon Console > Auth (branch `develop`), then run `neon/link-admin.sql -v email=...`.
 
 ## Page statistics

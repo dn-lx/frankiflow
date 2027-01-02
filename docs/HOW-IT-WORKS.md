@@ -100,7 +100,7 @@ Only the names are listed here. **Never write their values into any file.** Netl
 | --- | --- |
 | `NEXT_PUBLIC_NEON_DATA_API_URL` | Address of the database API. The build writes it into `config.js`. |
 | `NEON_AUTH_URL` | Address of the login service. |
-| `DATABASE_URL` | Direct database access for the email function. |
+| `DATABASE_URL` | Direct database access for the email function. Must belong to the same Neon branch as the address above, otherwise the build stops. |
 | `RESEND_API_KEY` | Permission to send email. |
 
 ### What happens when code is published

@@ -1,8 +1,10 @@
 // Netlify build step: writes this deploy's database address into the browser configuration.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { assertSameDatabase } from './same-database.mjs';
 
 const url = process.env.NEXT_PUBLIC_NEON_DATA_API_URL;
 if (!url?.startsWith('https://')) throw new Error('NEXT_PUBLIC_NEON_DATA_API_URL is not set for this deploy.');
+assertSameDatabase(url, process.env.DATABASE_URL);
 
 const file = new URL('../public/assets/config.js', import.meta.url);
 const source = readFileSync(file, 'utf8');
